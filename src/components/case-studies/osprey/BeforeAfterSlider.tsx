@@ -88,9 +88,13 @@ export function BeforeAfterSlider({
         <div className="absolute inset-0 w-full h-full pointer-events-none">
           <ImageSlot
             label={afterLabel}
+            caption={caption}
             aspectRatio={aspectRatio}
             src={afterSrc}
             alignment="right"
+            objectFit="contain"
+            objectPosition="top"
+            inSlider
             className="w-full h-full"
           />
           {/* After Tag */}
@@ -110,9 +114,13 @@ export function BeforeAfterSlider({
         >
           <ImageSlot
             label={beforeLabel}
+            caption={caption}
             aspectRatio={aspectRatio}
             src={beforeSrc}
             alignment="left"
+            objectFit="contain"
+            objectPosition="top"
+            inSlider
             className="w-full h-full"
           />
           {/* Before Tag */}

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 
 export interface ImageSlotProps {
   label: string;
@@ -13,6 +13,8 @@ export interface ImageSlotProps {
   objectPosition?: "top" | "center" | "bottom";
   scrollable?: boolean;
   maxScrollHeight?: string;
+  inSlider?: boolean;
+  alt?: string;
 }
 
 export function ImageSlot({
@@ -25,45 +27,50 @@ export function ImageSlot({
   objectFit = "cover",
   objectPosition = "top",
   scrollable = false,
-  maxScrollHeight = "520px",
+  maxScrollHeight,
+  inSlider = false,
+  alt,
 }: ImageSlotProps) {
   const hasImage = Boolean(src && src.trim().length > 0);
   const isAutoRatio = aspectRatio === "auto";
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [isOverflowing, setIsOverflowing] = useState(false);
+
+  const effectiveMaxHeight = maxScrollHeight || (scrollable ? "520px" : "820px");
+  const showScrollHeader = scrollable || isOverflowing;
+
+  const checkOverflow = useCallback(() => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    setIsOverflowing(el.scrollHeight > el.clientHeight + 4);
+  }, []);
+
+  useEffect(() => {
+    if (!hasImage || inSlider) return;
+    checkOverflow();
+    const el = scrollContainerRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(checkOverflow);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [hasImage, inSlider, checkOverflow, src, effectiveMaxHeight]);
 
   return (
     <figure className={`w-full flex flex-col gap-2.5 ${className}`}>
       <div
         className={`w-full relative overflow-hidden rounded-xl transition-all duration-300 ${
           isAutoRatio && !hasImage ? "aspect-[16/10]" : ""
-        }`}
-        style={scrollable ? undefined : isAutoRatio ? undefined : { aspectRatio }}
+        } ${inSlider ? "h-full" : ""}`}
+        style={
+          !hasImage || inSlider
+            ? isAutoRatio
+              ? undefined
+              : { aspectRatio }
+            : undefined
+        }
       >
         {hasImage ? (
-          scrollable ? (
-            <div
-              className="w-full relative rounded-xl overflow-hidden bg-[#16140F] shadow-[0_16px_40px_rgba(0,0,0,0.45)] border border-[rgba(242,238,230,0.1)] flex flex-col"
-              style={{ maxHeight: maxScrollHeight }}
-            >
-              <div className="flex items-center justify-between px-3.5 py-2 bg-[#12110E] border-b border-[rgba(242,238,230,0.08)] shrink-0 z-10">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[rgba(242,238,230,0.2)]" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[rgba(242,238,230,0.2)]" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[rgba(242,238,230,0.2)]" />
-                </div>
-                <span className="text-[0.68rem] font-mono text-[#8C877D] tracking-wider uppercase">
-                  Scroll to view full page
-                </span>
-              </div>
-              <div className="w-full overflow-y-auto flex-1 overscroll-contain">
-                <img
-                  src={src}
-                  alt={caption || label}
-                  className="w-full h-auto block"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-          ) : (
+          inSlider ? (
             <div
               className={`w-full relative rounded-xl overflow-hidden bg-[#16140F] shadow-[0_16px_40px_rgba(0,0,0,0.45)] border border-[rgba(242,238,230,0.1)] ${
                 isAutoRatio ? "h-auto" : "h-full"
@@ -71,7 +78,7 @@ export function ImageSlot({
             >
               <img
                 src={src}
-                alt={caption || label}
+                alt={alt || caption || label}
                 className={`w-full block ${
                   isAutoRatio
                     ? "h-auto"
@@ -87,6 +94,36 @@ export function ImageSlot({
                 }`}
                 loading="lazy"
               />
+            </div>
+          ) : (
+            <div
+              className="w-full relative rounded-xl overflow-hidden bg-[#16140F] shadow-[0_16px_40px_rgba(0,0,0,0.45)] border border-[rgba(242,238,230,0.1)] flex flex-col"
+              style={{ maxHeight: effectiveMaxHeight }}
+            >
+              {showScrollHeader && (
+                <div className="flex items-center justify-between px-3.5 py-2 bg-[#12110E] border-b border-[rgba(242,238,230,0.08)] shrink-0 z-10">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[rgba(242,238,230,0.2)]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[rgba(242,238,230,0.2)]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[rgba(242,238,230,0.2)]" />
+                  </div>
+                  <span className="text-[0.68rem] font-mono text-[#8C877D] tracking-wider uppercase">
+                    Scroll to view full page
+                  </span>
+                </div>
+              )}
+              <div
+                ref={scrollContainerRef}
+                className="w-full overflow-y-auto flex-1 overscroll-contain"
+              >
+                <img
+                  src={src}
+                  alt={alt || caption || label}
+                  onLoad={checkOverflow}
+                  className="w-full h-auto block"
+                  loading="lazy"
+                />
+              </div>
             </div>
           )
         ) : (

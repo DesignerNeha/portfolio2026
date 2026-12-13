@@ -676,7 +676,7 @@ export function NonaCaseStudy({
           <div className="w-full">
             <ImageSlot
               label="Dynamic Auto-Cart"
-              aspectRatio="16/10"
+              aspectRatio="auto"
               src={nonaImages.dynamicAutoCart}
               caption="Decision 2: Cart summary showing automated calculations per size, total pieces ordered, and instant invoice estimate."
             />
@@ -843,25 +843,29 @@ export function NonaCaseStudy({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <ImageSlot
               label="Business Dashboard Home"
-              aspectRatio="16/10"
+              aspectRatio="auto"
+              maxScrollHeight="340px"
               src={nonaImages.dashboardHome}
               caption="Decision 11: Business Dashboard Home — Self-service operational workspace for tracking orders and inventory."
             />
             <ImageSlot
               label="Buyer Management"
-              aspectRatio="16/10"
+              aspectRatio="auto"
+              maxScrollHeight="340px"
               src={nonaImages.buyerManagement}
               caption="Decision 11: Buyer Management — Team members, ordering permissions, and client relationships."
             />
             <ImageSlot
               label="Invoice Tracking"
-              aspectRatio="16/10"
+              aspectRatio="auto"
+              maxScrollHeight="340px"
               src={nonaImages.invoiceTracking}
               caption="Decision 11: Invoice Tracking — Clear payment histories, credit terms, and GST-compliant invoices."
             />
             <ImageSlot
               label="Order Management"
-              aspectRatio="16/10"
+              aspectRatio="auto"
+              maxScrollHeight="340px"
               src={nonaImages.adminPanel}
               caption="Decision 11: Order Management — Central tracking for wholesale orders, fulfillment stages, and status updates."
             />

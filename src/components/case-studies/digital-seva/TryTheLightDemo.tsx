@@ -136,7 +136,7 @@ export function TryTheLightDemo() {
           <div className={`transition-all duration-300 ${getPastelFilterClass()}`}>
             <ImageSlot
               label="First version (pastel)"
-              aspectRatio="16/10"
+              aspectRatio="auto"
               src={digitalSevaImages.firstVersionPastel}
               caption="First version: Soft pastel palette tested in varying light levels."
             />
@@ -160,7 +160,7 @@ export function TryTheLightDemo() {
           <div className={`transition-all duration-300 ${getFinalFilterClass()}`}>
             <ImageSlot
               label="Final version (bright)"
-              aspectRatio="16/10"
+              aspectRatio="auto"
               src={digitalSevaImages.finalVersionBright}
               caption="Final version: High-contrast bright palette holding contrast outdoors."
             />

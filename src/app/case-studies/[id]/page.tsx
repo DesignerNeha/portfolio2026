@@ -11,6 +11,7 @@ import OspreyCaseStudy from "@/components/case-studies/osprey/OspreyCaseStudy";
 import HondaPdiCaseStudy from "@/components/case-studies/honda/HondaPdiCaseStudy";
 import DigitalSevaCaseStudy from "@/components/case-studies/digital-seva/DigitalSevaCaseStudy";
 import NonaCaseStudy from "@/components/case-studies/nona-lifestyle/NonaCaseStudy";
+import MistakeMonsterCaseStudy from "@/components/case-studies/mistake-monster/MistakeMonsterCaseStudy";
 
 interface CaseStudyEnriched {
   id: string;
@@ -817,6 +818,7 @@ const aliasMap: Record<string, string> = {
   kovaCase: "kova",
   ospreyCase: "fuso-hawk",
   blinkplayCase: "blinkplay",
+  mistakeMonsterCase: "mistake-monster",
 };
 
 export default function CaseStudyPage({ params }: { params: Promise<{ id: string }> }) {
@@ -863,6 +865,17 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
         prevCaseName="Digital Seva"
         prevCaseUrl="seva"
         nextCaseName="KOVA Health Portal"
+        nextCaseUrl="kova"
+      />
+    );
+  }
+
+  if (targetId === "mistake-monster") {
+    return (
+      <MistakeMonsterCaseStudy
+        prevCaseName="BlinkPlay - A short form drama platform"
+        prevCaseUrl="blinkplay"
+        nextCaseName="KOVA AI Tool & Agent Platform"
         nextCaseUrl="kova"
       />
     );
@@ -1879,16 +1892,16 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
                               {img.heading}
                             </h3>
                           )}
-                          <div className={`relative w-full ${study.id === 'honda-booking' ? 'aspect-[3/4]' : 'aspect-[4/3]'} rounded-2xl overflow-hidden border border-[var(--border)]/30`} style={{ backgroundColor: "var(--section-bg-alt)", boxShadow: "0 20px 40px rgba(0,0,0,0.1)" }}>
+                          <div className={`relative w-full ${study.id === 'honda-booking' ? 'aspect-[3/4]' : 'max-h-[600px] overflow-y-auto overscroll-contain'} rounded-2xl border border-[var(--border)]/30`} style={{ backgroundColor: "var(--section-bg-alt)", boxShadow: "0 20px 40px rgba(0,0,0,0.1)" }}>
                             
                             {img.src === "placeholder" ? (
-                               <div className="w-full h-full flex items-center justify-center bg-[var(--section-bg-alt)]">
+                               <div className="w-full aspect-[4/3] flex items-center justify-center bg-[var(--section-bg-alt)]">
                                  <p className="text-[var(--text-muted)] font-mono text-sm tracking-widest text-center px-4">
                                    [IMAGE PLACEHOLDER: {img.heading}]
                                  </p>
                                </div>
                             ) : (
-                               <img src={img.src} alt={img.heading || `Final UI Screenshot ${idx + 1}`} className={`w-full h-full block ${study.id === 'honda-booking' ? 'object-contain py-4' : 'object-cover object-top'}`} />
+                               <img src={img.src} alt={img.heading || `Final UI Screenshot ${idx + 1}`} className={`w-full block ${study.id === 'honda-booking' ? 'h-full object-contain py-4' : 'h-auto'}`} />
                             )}
 
                           </div>
@@ -1995,16 +2008,16 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
                             {img.heading}
                           </h3>
                         )}
-                        <div className={`relative w-full ${study.id === 'honda-booking' ? 'aspect-[3/4]' : 'aspect-[4/3]'} rounded-2xl overflow-hidden border border-[var(--border)]/30`} style={{ backgroundColor: "var(--background)", boxShadow: "0 20px 40px rgba(0,0,0,0.1)" }}>
+                        <div className={`relative w-full ${study.id === 'honda-booking' ? 'aspect-[3/4]' : 'max-h-[600px] overflow-y-auto overscroll-contain'} rounded-2xl border border-[var(--border)]/30`} style={{ backgroundColor: "var(--background)", boxShadow: "0 20px 40px rgba(0,0,0,0.1)" }}>
                           
                           {img.src === "placeholder" ? (
-                             <div className="w-full h-full flex items-center justify-center bg-[var(--background)]">
+                             <div className="w-full aspect-[4/3] flex items-center justify-center bg-[var(--background)]">
                                <p className="text-[var(--text-muted)] font-mono text-sm tracking-widest text-center px-4">
                                  [IMAGE PLACEHOLDER: {img.heading}]
                                </p>
                              </div>
                           ) : (
-                             <img src={img.src} alt={img.heading || `Final UI Screenshot ${idx + 1}`} className={`w-full h-full block ${study.id === 'honda-booking' ? 'object-contain py-4' : 'object-cover object-top'}`} />
+                             <img src={img.src} alt={img.heading || `Final UI Screenshot ${idx + 1}`} className={`w-full block ${study.id === 'honda-booking' ? 'h-full object-contain py-4' : 'h-auto'}`} />
                           )}
 
                         </div>

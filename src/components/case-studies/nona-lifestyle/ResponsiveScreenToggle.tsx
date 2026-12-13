@@ -102,18 +102,21 @@ export function ResponsiveScreenToggle() {
             <ImageSlot
               label="Product & Grid on mobile"
               aspectRatio="auto"
+              maxScrollHeight="520px"
               src={nonaImages.gridMobile}
               caption="1. Mobile Grid: Touch-optimized size inputs and live price tally for ordering directly on the shop floor."
             />
             <ImageSlot
               label="Category on mobile"
               aspectRatio="auto"
+              maxScrollHeight="520px"
               src={nonaImages.categoryMobile}
               caption="2. Mobile Category: Fast-scrolling wholesale product feed with bulk pricing and stock status."
             />
             <ImageSlot
               label="Cart on mobile"
               aspectRatio="auto"
+              maxScrollHeight="520px"
               src={nonaImages.cartMobile}
               caption="3. Mobile Cart: Sticky total and clean breakdown by size before checkout."
             />

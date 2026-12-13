@@ -156,7 +156,7 @@ export function PdiRoleSwitcher() {
             <div className="w-full">
               <ImageSlot
                 label={activeRole.slotLabel}
-                aspectRatio="16/9"
+                aspectRatio="auto"
                 src={pdiImages.adminChecklist || activeRole.src}
                 caption="HMSI Admin portal: Web-based checklist & per-model rule manager."
               />

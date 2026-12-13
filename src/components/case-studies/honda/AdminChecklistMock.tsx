@@ -20,17 +20,17 @@ export function AdminChecklistMock() {
         </p>
       </div>
 
-      {/* Visual Slots: 2 Admin Screens Side-by-Side in 16:9 */}
+      {/* Visual Slots: 2 Admin Screens Side-by-Side */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
         <ImageSlot
           label="Admin checklist configuration"
-          aspectRatio="16/9"
+          aspectRatio="auto"
           src={pdiImages.adminPerModelCheckpoints}
           caption="1. Admin checklist: Central repository of inspection checkpoints and per-model assignment rules."
         />
         <ImageSlot
           label="Admin vehicle tracking"
-          aspectRatio="16/9"
+          aspectRatio="auto"
           src={pdiImages.adminVehicleTracking}
           caption="2. Vehicle tracking: Pan-India monitoring of showroom PDI throughput and pending repair cycles."
         />

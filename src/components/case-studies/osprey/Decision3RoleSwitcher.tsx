@@ -131,7 +131,8 @@ export function Decision3RoleSwitcher() {
       <div className="w-full">
         <ImageSlot
           label={activeRole.slotLabel}
-          aspectRatio="16/10"
+          aspectRatio="auto"
+          maxScrollHeight="640px"
           src={ospreyImages[activeRole.slotKey]}
           caption={`Adapting to ${activeRole.name}: ${activeRole.keyFeature}. The persistent layout and approval timeline stay anchored while role-specific tools swap dynamically.`}
         />

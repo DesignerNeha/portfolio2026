@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import { motion, useInView, useAnimation, useMotionValue, useSpring, useTransform } from "framer-motion";
 
 // Interactive Count-Up component
@@ -117,14 +118,17 @@ export function About() {
           viewport={{ once: true, margin: "-100px" }}
           className="space-y-3 sm:space-y-3.5 max-w-[560px] w-full mx-auto flex flex-col justify-start"
         >
-          <motion.p
+          <motion.div
             variants={fadeUp}
-            className="font-serif text-[clamp(1rem,1.8vw,1.2rem)] leading-[1.6] text-[var(--foreground)]"
+            className="flex flex-col gap-3.5"
           >
-            "Hi, I'm Neha — a Senior UI/UX Designer who turns messy [enterprise / automotive / GovTech / B2B] workflows into interfaces people actually want to use. <span className="text-[0.85em] text-[var(--text-muted)]">Over 4+ years, I've designed role-based dashboards for automotive giants like Honda and Mitsubishi FUSO, helped build a national digital services portal used by first-time digital users across India, and shaped B2B commerce experiences that handle bulk pricing, custom quotes, and multi-stage manufacturing tracking. I care less about how a screen looks in isolation and more about whether it holds up once real stakeholders, real data, and real edge cases show up. Based in Gurugram, currently exploring hybrid roles where I can keep doing exactly that."</span>
-          </motion.p>
-
-        
+            <p className="font-serif text-[1.25rem] sm:text-[1.375rem] font-medium leading-[1.4] text-[var(--foreground)]">
+              Hi, I’m Neha, a Senior UI/UX Designer who turns messy enterprise, automotive, GovTech and B2B workflows into interfaces people actually want to use.
+            </p>
+            <p className="text-[1.05rem] sm:text-[1.0625rem] leading-[1.6] text-[var(--foreground)] font-normal">
+              With 5 years of experience, I’ve designed role-based dashboards for automotive giants like Honda and Mitsubishi FUSO, helped build a national digital services portal used by first-time digital users across India, and shaped B2B commerce experiences that handle bulk pricing, custom quotes, and multi-stage manufacturing tracking. I care less about how a screen looks in isolation and more about whether it holds up once real stakeholders, real data, and real edge cases show up. Based in Gurugram, currently exploring hybrid roles where I can keep doing exactly that.
+            </p>
+          </motion.div>
 
           {/* Stats Counters Grid */}
           <motion.div
@@ -132,8 +136,8 @@ export function About() {
             className="grid grid-cols-3 gap-[1px] bg-[var(--border)] border border-[var(--border)] rounded-lg overflow-hidden mt-3 sm:mt-4"
           >
             <div className="bg-[var(--background)] p-2.5 sm:p-3.5 text-center">
-              <Counter target={4.5} suffix="+" decimals={1} />
-              <div className="text-[0.65rem] sm:text-xs uppercase tracking-[1px] sm:tracking-[1.5px] text-[var(--text-muted)] font-medium mt-0.5">Years Exp</div>
+              <Counter target={5} suffix="" />
+              <div className="text-[0.65rem] sm:text-xs uppercase tracking-[1px] sm:tracking-[1.5px] text-[var(--text-muted)] font-medium mt-0.5">Years exp</div>
             </div>
             <div className="bg-[var(--background)] p-2.5 sm:p-3.5 text-center">
               <Counter target={10} suffix="+" />
@@ -146,13 +150,13 @@ export function About() {
           </motion.div>
         </motion.div>
 
-        {/* Right Column Interactive SVG Avatar */}
+        {/* Right Column Photo */}
         <motion.div 
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col items-center justify-start w-full max-w-[280px] sm:max-w-[310px] mx-auto lg:pt-0"
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col items-center justify-start w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[420px] mx-auto lg:pt-0"
         >
           <motion.div
             ref={avatarRef}
@@ -162,83 +166,28 @@ export function About() {
               rotateX,
               rotateY,
               transformStyle: "preserve-3d",
-              perspective: 800
+              perspective: 800,
             }}
-            className="relative cursor-default w-full flex justify-center"
+            className="relative cursor-default aspect-square w-[280px] sm:w-[340px] lg:w-[380px] rounded-full overflow-hidden border-[5px] border-white bg-[#16140F] shadow-[0_30px_70px_-10px_rgba(0,0,0,0.85),0_18px_36px_-8px_rgba(0,0,0,0.6),0_0_28px_rgba(255,255,255,0.18)] group"
           >
-            <svg width="100%" height="auto" viewBox="20 65 300 285" className="block w-full max-w-[300px] mx-auto">
-              {/* Floor Shadow */}
-              <ellipse cx="170" cy="330" rx="130" ry="16" fill="rgba(22,20,15,0.08)" className="dark:fill-white/5" />
-
-              {/* Table / Desk */}
-              <rect x="40" y="290" width="260" height="14" rx="7" fill="var(--foreground)" />
-              <rect x="60" y="304" width="12" height="40" rx="4" fill="var(--foreground)" />
-              <rect x="268" y="304" width="12" height="40" rx="4" fill="var(--foreground)" />
-
-              {/* Floating body and designer elements */}
-              <g style={{ animation: "floatY 4s ease-in-out infinite", transformOrigin: "170px 200px" }}>
-                {/* Body/Sweater */}
-                <path d="M 120 200 Q 118 160 140 150 L 200 150 Q 222 160 220 200 L 224 262 Q 224 278 208 280 L 132 280 Q 116 278 116 262 Z" fill="#BF4B0A" />
-                <path d="M 150 150 Q 170 168 190 150 L 186 176 Q 170 186 154 176 Z" fill="#A8420A" />
-
-                {/* Head / Neck */}
-                <circle cx="170" cy="118" r="34" fill="#E8B08C" />
-
-                {/* Hair */}
-                <path d="M 136 112 Q 132 74 170 72 Q 208 74 204 112 Q 204 92 192 88 Q 176 96 148 92 Q 138 96 136 112 Z" fill="#2A1E14" />
-                <path d="M 136 112 Q 128 130 136 142 L 142 138 Q 138 124 140 112 Z" fill="#2A1E14" />
-                <path d="M 204 112 Q 212 130 204 142 L 198 138 Q 202 124 200 112 Z" fill="#2A1E14" />
-
-                {/* Blinking eyes group */}
-                <g style={{ animation: "blinkEyes 4.5s ease-in-out infinite", transformOrigin: "170px 116px" }}>
-                  <circle cx="157" cy="116" r="3.4" fill="#16140F" />
-                  <circle cx="183" cy="116" r="3.4" fill="#16140F" />
-                </g>
-
-                {/* Face details (eyebrows & smile) */}
-                <path d="M 150 106 Q 157 102 163 106" stroke="#2A1E14" strokeWidth="2" fill="none" strokeLinecap="round" />
-                <path d="M 177 106 Q 183 102 190 106" stroke="#2A1E14" strokeWidth="2" fill="none" strokeLinecap="round" />
-                <path d="M 160 132 Q 170 140 180 132" stroke="#A8420A" strokeWidth="2.6" fill="none" strokeLinecap="round" />
-                {/* Blushing checks */}
-                <circle cx="146" cy="126" r="5" fill="rgba(191,75,10,0.35)" />
-                <circle cx="194" cy="126" r="5" fill="rgba(191,75,10,0.35)" />
-
-                {/* Typing hands */}
-                <g style={{ animation: "typeHands 0.55s ease-in-out infinite" }}>
-                  <path d="M 128 210 Q 116 236 138 252 L 152 258" stroke="#E8B08C" strokeWidth="13" fill="none" strokeLinecap="round" />
-                  <path d="M 212 210 Q 224 236 202 252 L 188 258" stroke="#E8B08C" strokeWidth="13" fill="none" strokeLinecap="round" />
-                </g>
-              </g>
-
-              {/* Laptop Screen & keyboard base */}
-              <path d="M 118 290 L 132 246 Q 134 240 140 240 L 200 240 Q 206 240 208 246 L 222 290 Z" fill="#3A362C" />
-              <path d="M 126 286 L 137 250 Q 138 246 143 246 L 197 246 Q 202 246 203 250 L 214 286 Z" fill="#4C9A8A" />
-              <rect x="112" y="288" width="116" height="6" rx="3" fill="#2A2720" />
-
-              {/* Coffee Cup and rising steam */}
-              <g>
-                <rect x="248" y="252" width="26" height="34" rx="4" fill="var(--background)" stroke="var(--foreground)" strokeWidth="2.5" />
-                <path d="M 254 268 Q 261 262 268 268" stroke="#BF4B0A" strokeWidth="2.5" fill="none" />
-                {/* Steaming waves */}
-                <path d="M 253 246 Q 258 238 263 246" stroke="var(--text-muted)" strokeWidth="2" fill="none" style={{ animation: "steam 2.4s ease-out infinite" }} />
-                <path d="M 261 246 Q 266 238 271 246" stroke="var(--text-muted)" strokeWidth="2" fill="none" style={{ animation: "steam 2.4s ease-out infinite 0.9s" }} />
-              </g>
-
-              {/* Floating browser window sketch (left) */}
-              <g style={{ animation: "floatY 3.4s ease-in-out infinite 0.6s" }}>
-                <rect x="58" y="150" width="52" height="36" rx="6" fill="var(--background)" stroke="var(--foreground)" strokeWidth="2" />
-                <rect x="66" y="160" width="24" height="4" rx="2" fill="#BF4B0A" />
-                <rect x="66" y="169" width="34" height="4" rx="2" fill="var(--border)" />
-              </g>
-
-              {/* Floating green success badge (right) */}
-              <g style={{ animation: "floatY 3.8s ease-in-out infinite 1.4s" }}>
-                <circle cx="278" cy="150" r="20" fill="#A0A83C" />
-                <path d="M 270 150 L 276 156 L 288 143" stroke="#F2EEE6" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-              </g>
-            </svg>
+            <div className="w-full h-full transition-transform duration-500 group-hover:scale-105">
+              <Image
+                src="/neha_photo.jpeg"
+                alt="Neha Sharma — Senior UI/UX Designer"
+                width={960}
+                height={1280}
+                style={{
+                  transform: "scale(2.35)",
+                  transformOrigin: "52.6% 52.2%",
+                }}
+                className="w-full h-full object-cover object-top block"
+                priority
+              />
+            </div>
+            {/* Subtle 3D inner depth shadow */}
+            <div className="absolute inset-0 rounded-full shadow-[inset_0_4px_12px_rgba(0,0,0,0.4)] pointer-events-none" />
           </motion.div>
-          <div className="text-center font-serif italic text-sm sm:text-base text-[var(--text-muted-dark)] mt-2">
+          <div className="text-center font-serif italic text-sm sm:text-base text-[var(--text-muted-dark)] mt-4">
             happiest when the flow finally clicks ☕
           </div>
         </motion.div>

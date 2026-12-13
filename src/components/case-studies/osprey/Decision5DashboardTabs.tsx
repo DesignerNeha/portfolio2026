@@ -75,7 +75,8 @@ export function Decision5DashboardTabs() {
           {activeTab === "budget" && (
             <ImageSlot
               label="QM dashboard: Budget monitoring"
-              aspectRatio="16/9"
+              aspectRatio="auto"
+              maxScrollHeight="600px"
               src={ospreyImages.qmDashboardBudget}
               caption="Tab 1: Budget monitoring shows allocated campaign expenditure, cost burn, and warranty claim tracking in real time."
             />
@@ -83,7 +84,8 @@ export function Decision5DashboardTabs() {
           {activeTab === "parts" && (
             <ImageSlot
               label="QM dashboard: Part details"
-              aspectRatio="16/9"
+              aspectRatio="auto"
+              maxScrollHeight="600px"
               src={ospreyImages.qmDashboardPartDetails}
               caption="Tab 2: Part details presents replacement kit inventories, superseded part codes, and supplier delivery readiness."
             />
@@ -91,7 +93,8 @@ export function Decision5DashboardTabs() {
           {activeTab === "prep" && (
             <ImageSlot
               label="QM dashboard: Field fix preparation status"
-              aspectRatio="16/9"
+              aspectRatio="auto"
+              maxScrollHeight="600px"
               src={ospreyImages.qmDashboardPrepStatus}
               caption="Tab 3: Field fix preparation status tracks bulletin readiness, technician training guides, and market sign-offs."
             />

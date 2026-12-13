@@ -243,14 +243,16 @@ export function Decision4HeaderSearch() {
         {viewMode === "quick" ? (
           <ImageSlot
             label="header search"
-            aspectRatio="16/11"
+            aspectRatio="auto"
+            maxScrollHeight="640px"
             src={ospreyImages.headerSearch}
             caption="Quick search in the persistent header answers 'I know what I'm looking for' in a single keystroke from any page."
           />
         ) : (
           <ImageSlot
             label="full search screen"
-            aspectRatio="16/12"
+            aspectRatio="auto"
+            maxScrollHeight="640px"
             src={ospreyImages.fullSearchScreen}
             caption="Full search screen answers 'I only know part of it' with comprehensive filters: region, vehicle model, date range, and role stage."
           />

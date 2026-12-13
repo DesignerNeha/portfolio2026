@@ -7,6 +7,12 @@ import { Sun, Moon } from "lucide-react";
 import ImageSlot from "../osprey/ImageSlot";
 import BeforeAfterSlider from "../osprey/BeforeAfterSlider";
 import { digitalSevaImages } from "./digitalseva-images";
+import {
+  challengeCards,
+  decision1Cards,
+  iitDelhiTesting,
+  reflectionLessons,
+} from "./digitalseva-content";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -101,6 +107,398 @@ export function DigitalSevaCaseStudy({
       reveals.forEach((el) => el.classList.add("in"));
     }
   }, []);
+
+  // Dynamic sections: section numbers come from array index
+  const sections = [
+    {
+      id: "overview",
+      title: "Overview: Essential utility and civic services for rural India",
+      content: (
+        <div className="flex flex-col gap-3 text-[1.05rem] text-[#B5B0A4] leading-relaxed">
+          <p>
+            Through this portal, village-level entrepreneurs (VLEs) help rural people use everyday services such as electricity and water bill payments and government form submissions. Citizens do not have to travel to city offices or work through digital systems on their own.
+          </p>
+          <p>
+            I designed the screens, IIT Delhi tested them with users, and I changed the design based on what they found. The portal is live today.
+          </p>
+        </div>
+      ),
+    },
+    {
+      id: "the-challenge",
+      title: "The challenge: Reliable digital access outside traditional office environments",
+      content: (
+        <>
+          {/* Large Quote Card */}
+          <div className="p-7 sm:p-9 rounded-2xl bg-[#16140F] border border-[rgba(242,238,230,0.1)] relative overflow-hidden">
+            <div className="absolute top-4 left-4 text-6xl font-serif text-[#BF4B0A]/15 select-none pointer-events-none">
+              &ldquo;
+            </div>
+            <p className="text-[1.18rem] sm:text-[1.32rem] text-[#F2EEE6] font-medium leading-relaxed relative z-10 italic">
+              Rural India has had limited direct access to digital government and utility services, so people travel long distances or depend on unorganised help.
+            </p>
+          </div>
+
+          {/* Three Challenge Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {challengeCards.map((card, idx) => (
+              <div
+                key={idx}
+                className="p-6 rounded-2xl bg-[#16140F] border border-[rgba(242,238,230,0.08)] flex flex-col gap-2"
+              >
+                <span className="text-[0.75rem] font-mono uppercase tracking-wider text-[#BF4B0A] font-semibold">
+                  {card.title}
+                </span>
+                <p className="text-[0.96rem] text-[#B5B0A4] leading-relaxed">
+                  {card.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </>
+      ),
+    },
+    {
+      id: "who-i-designed-for",
+      title: "Who I designed for: The Village Level Entrepreneur (VLE)",
+      content: (
+        <div className="p-7 sm:p-8 rounded-2xl bg-[#16140F] border border-[rgba(242,238,230,0.08)] flex flex-col gap-4">
+          <div className="flex items-center gap-3.5 border-b border-[rgba(242,238,230,0.08)] pb-4">
+            <div className="w-12 h-12 rounded-full bg-[#1F1912] border border-[#BF4B0A]/40 text-[#BF4B0A] flex items-center justify-center font-mono font-bold text-base">
+              VLE
+            </div>
+            <div>
+              <h3 className="text-[1.2rem] font-bold text-[#F2EEE6]">
+                Village Level Entrepreneur (VLE)
+              </h3>
+              <span className="text-[0.84rem] text-[#8C877D] font-mono">
+                Primary Operator &amp; Civic Bridge
+              </span>
+            </div>
+          </div>
+
+          <p className="text-[1.05rem] text-[#D4CEBF] leading-relaxed">
+            A VLE is a local agent who serves citizens from a rural centre, often outdoors and often with people who are not used to digital screens. So I designed for clarity first, not for trends.
+          </p>
+        </div>
+      ),
+    },
+    {
+      id: "landing-page",
+      title: "Landing page: A unified entrance for every rural entrepreneur",
+      content: (
+        <>
+          <p className="text-[1.05rem] text-[#B5B0A4] leading-relaxed">
+            The landing page is where a VLE enters the portal. I designed it in the same visual language as the rest of the portal, so what people see first matches what they use next.
+          </p>
+
+          <div className="w-full pt-2">
+            <ImageSlot
+              label="Landing page"
+              scrollable
+              maxScrollHeight="640px"
+              src={digitalSevaImages.landingPageFull}
+              caption={digitalSevaImages.landingPageFullCaption}
+            />
+          </div>
+        </>
+      ),
+    },
+    {
+      id: "login-screen",
+      title: "Login screen: Simple and secure authentication for rural kiosks",
+      content: (
+        <>
+          <p className="text-[1.05rem] text-[#B5B0A4] leading-relaxed">
+            The login screen gives VLEs a focused, distraction-free sign-in to begin their work day. I kept the layout clean with high-contrast inputs so entrepreneurs can enter their credentials reliably even in bright ambient light.
+          </p>
+
+          <div className="w-full pt-2">
+            <ImageSlot
+              label="Login screen"
+              aspectRatio="auto"
+              src={digitalSevaImages.loginScreen}
+              caption={digitalSevaImages.loginScreenCaption}
+            />
+          </div>
+        </>
+      ),
+    },
+    {
+      id: "first-design",
+      title: "The first design: Light and pastel tones before usability testing",
+      content: (
+        <>
+          <div className="flex flex-col gap-3 text-[1.05rem] text-[#B5B0A4] leading-relaxed">
+            <p>
+              I started with light, pastel colours and a soft look.
+            </p>
+          </div>
+
+          <div className="w-full">
+            <ImageSlot
+              label="First version with pastel colours"
+              aspectRatio="auto"
+              src={digitalSevaImages.firstVersionPastel}
+              caption="Initial design version: Soft pastel aesthetic tested before field evaluation."
+            />
+          </div>
+
+          <p className="text-[0.98rem] text-[#D4CEBF] leading-relaxed italic">
+            This was my first design. Then it was tested.
+          </p>
+        </>
+      ),
+    },
+    {
+      id: "decision-1",
+      title: "Decision 1: Bright colours and larger text for outdoor readability",
+      content: (
+        <>
+          {/* Three Decision Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {decision1Cards.map((card, idx) => (
+              <div
+                key={idx}
+                className="p-6 rounded-2xl bg-[#16140F] border border-[rgba(242,238,230,0.08)] flex flex-col gap-2"
+              >
+                <span className="text-[0.75rem] font-mono uppercase tracking-wider text-[#BF4B0A] font-semibold">
+                  {card.label}
+                </span>
+                <p className="text-[0.96rem] text-[#B5B0A4] leading-relaxed">
+                  {card.text}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* What IIT Delhi tested */}
+          <div className="p-6 rounded-2xl bg-[#16140F] border border-[rgba(242,238,230,0.08)] flex flex-col gap-4">
+            <div className="flex flex-col gap-1">
+              <span className="text-[0.75rem] font-mono uppercase tracking-wider text-[#BF4B0A] font-semibold">
+                Testing
+              </span>
+              <h3 className="text-[1.15rem] font-bold text-[#F2EEE6]">
+                What IIT Delhi tested
+              </h3>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <span className="text-[0.8rem] font-mono uppercase tracking-wider text-[#8C877D]">
+                Methods
+              </span>
+              <ul className="flex flex-wrap gap-2">
+                {iitDelhiTesting.methods.map((method, idx) => (
+                  <li
+                    key={idx}
+                    className="text-[0.85rem] font-mono px-3 py-1 rounded-full bg-[#181611] border border-[rgba(242,238,230,0.08)] text-[#D4CEBF]"
+                  >
+                    {method}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {iitDelhiTesting.findings && iitDelhiTesting.findings.length > 0 && (
+              <div className="flex flex-col gap-2">
+                <span className="text-[0.8rem] font-mono uppercase tracking-wider text-[#8C877D]">
+                  Findings
+                </span>
+                <ul className="list-disc list-inside space-y-1 text-[0.95rem] text-[#B5B0A4]">
+                  {iitDelhiTesting.findings.map((finding, idx) => (
+                    <li key={idx}>{finding}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <p className="text-[0.95rem] text-[#D4CEBF] leading-relaxed pt-2 border-t border-[rgba(242,238,230,0.06)]">
+              Testing was run by IIT Delhi. I designed the screens and made the changes.
+            </p>
+          </div>
+
+          {/* BeforeAfterSlider: Pastel vs Bright Version */}
+          <div className="pt-2">
+            <BeforeAfterSlider
+              beforeLabel="pastel version"
+              afterLabel="bright version"
+              beforeSrc={digitalSevaImages.pastelColorsVersion}
+              afterSrc={digitalSevaImages.brightColorsVersion}
+              aspectRatio="6/5"
+              caption="Before: pastel version, After: bright version. Tested outdoor readability in day, night and sunlight."
+            />
+          </div>
+        </>
+      ),
+    },
+    {
+      id: "decision-2",
+      title: "Decision 2: One home for every service",
+      content: (
+        <>
+          <div className="flex flex-col gap-3 text-[1.05rem] text-[#B5B0A4] leading-relaxed">
+            <p>
+              The home screen puts the things a VLE needs in one place: the wallet balance, favourite services, all services, recent transactions and important updates.
+            </p>
+            <p>
+              <strong className="text-[#F2EEE6] font-semibold">Why it works:</strong> a VLE does not have to hunt through menus to start a task.
+            </p>
+          </div>
+
+          <div className="w-full pt-2">
+            <ImageSlot
+              label="Homepage / Service Selection Screen"
+              aspectRatio="auto"
+              src={digitalSevaImages.homeServiceSelection}
+              caption="Decision 2: Unified dashboard layout organizing high-frequency utility billers, wallet balance, and recent receipts on a single screen."
+            />
+          </div>
+        </>
+      ),
+    },
+    {
+      id: "decision-3",
+      title: "Decision 3: A short, safe path to pay a bill",
+      content: (
+        <>
+          <div className="flex flex-col gap-3 text-[1.05rem] text-[#B5B0A4] leading-relaxed">
+            <p>
+              Paying a bill follows a short path: choose the service, check the bill details, pay by wallet, then confirm with a password.
+            </p>
+            <p>
+              <strong className="text-[#F2EEE6] font-semibold">Why it works:</strong> the password step adds trust to a payment, and every step has one clear action.
+            </p>
+          </div>
+
+          {/* Sample Data Badge */}
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#BF4B0A]" />
+            <span className="text-[0.7rem] font-mono uppercase px-2 py-0.5 rounded bg-[rgba(191,75,10,0.15)] border border-[rgba(191,75,10,0.3)] text-[#F2EEE6]">
+              Sample data
+            </span>
+            <span className="text-[0.78rem] text-[#8C877D] font-mono">
+              Screens show sample account numbers and values.
+            </span>
+          </div>
+
+          {/* Two Steps with Connecting Indicator */}
+          <div className="flex flex-col gap-8 pt-2">
+            {/* Step 1: Bill Payment Flow */}
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center gap-2 text-[0.82rem] font-mono text-[#BF4B0A] font-semibold uppercase tracking-wider">
+                <span>Step 1 of 2</span>
+                <span>•</span>
+                <span className="text-[#F2EEE6]">Check bill details</span>
+              </div>
+              <ImageSlot
+                label="Bill Payment Flow"
+                aspectRatio="auto"
+                src={digitalSevaImages.billPaymentFlow}
+                caption="Decision 3: Step 1 — Clean utility provider confirmation with instant account lookup."
+              />
+            </div>
+
+            {/* Connecting Transition Arrow */}
+            <div className="flex items-center justify-center text-[#BF4B0A]" aria-hidden="true">
+              <div className="p-2 rounded-full bg-[#16140F] border border-[rgba(242,238,230,0.1)]">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <polyline points="19 12 12 19 5 12" />
+                </svg>
+              </div>
+            </div>
+
+            {/* Step 2: Pay by Wallet Confirmation */}
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center gap-2 text-[0.82rem] font-mono text-[#BF4B0A] font-semibold uppercase tracking-wider">
+                <span>Step 2 of 2</span>
+                <span>•</span>
+                <span className="text-[#F2EEE6]">Pay by wallet &amp; confirm password</span>
+              </div>
+              <ImageSlot
+                label="Pay by wallet"
+                aspectRatio="auto"
+                src={digitalSevaImages.payByWallet}
+                caption="Decision 3: Step 2 — Wallet balance debit with mandatory password confirmation to prevent accidental transfers."
+              />
+            </div>
+          </div>
+        </>
+      ),
+    },
+    {
+      id: "other-screens",
+      title: "Other screens: Additional workflows across the live portal",
+      content: (
+        <>
+          <p className="text-[1.05rem] text-[#B5B0A4] leading-relaxed">
+            Beyond bill payments and home navigation, I designed screens for transaction passbooks, service receipts, operator settings and updates. Together, they create a cohesive, dependable tool for daily rural commerce.
+          </p>
+
+          <div className="w-full pt-2">
+            <ImageSlot
+              label="Other screens collage"
+              aspectRatio="auto"
+              src={digitalSevaImages.otherScreensCollage}
+              caption={digitalSevaImages.otherScreensCollageCaption}
+            />
+          </div>
+        </>
+      ),
+    },
+    {
+      id: "outcome-and-reflection",
+      title: "Outcome and reflection",
+      content: (
+        <>
+          {/* Status Badge */}
+          <div className="flex items-center gap-2.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#BF4B0A]" />
+            <span className="text-[0.88rem] font-mono text-[#F2EEE6]">
+              Status: <strong className="text-[#BF4B0A]">The portal is live today.</strong>
+            </span>
+          </div>
+
+          {/* What The Design Delivers */}
+          <div className="p-7 rounded-2xl bg-[#16140F] border border-[rgba(242,238,230,0.08)] flex flex-col gap-3">
+            <span className="text-[0.75rem] font-mono uppercase tracking-wider text-[#BF4B0A] font-semibold">
+              What the design delivers
+            </span>
+            <p className="text-[1.05rem] text-[#F2EEE6] leading-relaxed">
+              A colour theme and text size chosen after real testing in different lights; one home screen for many services; a short, clear path to pay a bill; and a visual style that feels familiar and official.
+            </p>
+          </div>
+
+          {/* Honest Note */}
+          <div className="p-6 rounded-2xl bg-[#16140F] border border-[rgba(242,238,230,0.08)] flex flex-col gap-2">
+            <span className="text-[0.75rem] font-mono uppercase tracking-wider text-[#8C877D] font-semibold">
+              Honest note
+            </span>
+            <p className="text-[0.98rem] text-[#B5B0A4] leading-relaxed">
+              This was client work and I do not have measured results, so I have not put numbers on it. Everything above describes what the design does, not a percentage.
+            </p>
+          </div>
+
+          {/* What I Learned: Two Lessons */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {reflectionLessons.map((lesson, idx) => (
+              <div
+                key={idx}
+                className="p-6 rounded-2xl bg-[#16140F] border border-[rgba(242,238,230,0.08)] flex flex-col gap-2"
+              >
+                <span className="text-[0.75rem] font-mono uppercase tracking-wider text-[#BF4B0A] font-semibold">
+                  {lesson.label}
+                </span>
+                <p className="text-[0.98rem] text-[#B5B0A4] leading-relaxed">
+                  {lesson.text}
+                </p>
+              </div>
+            ))}
+          </div>
+        </>
+      ),
+    },
+  ];
 
   return (
     <div
@@ -236,7 +634,7 @@ export function DigitalSevaCaseStudy({
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 p-4 rounded-xl bg-[#16140F] border border-[rgba(242,238,230,0.08)] text-[0.82rem] font-mono text-[#8C877D]">
             <div>
               <span className="text-[0.68rem] uppercase tracking-wider text-[#A6A095] block">Client</span>
-              <span className="text-[#F2EEE6] font-semibold">CSC e-Governance</span>
+              <span className="text-[#F2EEE6] font-semibold">CSC e-Governance Services India Ltd.</span>
             </div>
             <div>
               <span className="text-[0.68rem] uppercase tracking-wider text-[#A6A095] block">Role</span>
@@ -248,7 +646,7 @@ export function DigitalSevaCaseStudy({
             </div>
             <div>
               <span className="text-[0.68rem] uppercase tracking-wider text-[#A6A095] block">Collaboration</span>
-              <span className="text-[#F2EEE6]">IIT Delhi (Testing)</span>
+              <span className="text-[#F2EEE6]">IIT Delhi (usability testing)</span>
             </div>
             <div>
               <span className="text-[0.68rem] uppercase tracking-wider text-[#A6A095] block">Platform</span>
@@ -302,465 +700,28 @@ export function DigitalSevaCaseStudy({
           </div>
         </header>
 
-        {/* =========================================================
-            01 OVERVIEW
-           ========================================================= */}
-        <section id="section-01" className="reveal flex flex-col gap-6 text-left">
-          <div className="flex items-center gap-3">
-            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[#BF4B0A]">
-              01
-            </span>
-            <h2 className="text-[1.8rem] sm:text-[2.2rem] font-bold text-[#F2EEE6] tracking-tight">
-              Overview: Essential utility and civic services for rural India
-            </h2>
-          </div>
-
-          <div className="flex flex-col gap-3 text-[1.05rem] text-[#B5B0A4] leading-relaxed">
-            <p>
-              Through this portal, village-level entrepreneurs (VLEs) help rural people use everyday services such as electricity and water bill payments and government form submissions. Citizens do not have to travel to city offices or work through digital systems on their own.
-            </p>
-            <p>
-              I designed the screens, IIT Delhi tested them with users, and I changed the design based on what they found. The portal is live today.
-            </p>
-          </div>
-        </section>
-
-        {/* =========================================================
-            02 THE CHALLENGE
-           ========================================================= */}
-        <section id="section-02" className="reveal flex flex-col gap-6 text-left">
-          <div className="flex items-center gap-3">
-            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[#BF4B0A]">
-              02
-            </span>
-            <h2 className="text-[1.8rem] sm:text-[2.2rem] font-bold text-[#F2EEE6] tracking-tight">
-              The challenge: Reliable digital access outside traditional office environments
-            </h2>
-          </div>
-
-          {/* Large Quote Card */}
-          <div className="p-7 sm:p-9 rounded-2xl bg-[#16140F] border border-[rgba(242,238,230,0.1)] relative overflow-hidden">
-            <div className="absolute top-4 left-4 text-6xl font-serif text-[#BF4B0A]/15 select-none pointer-events-none">
-              &ldquo;
-            </div>
-            <p className="text-[1.18rem] sm:text-[1.32rem] text-[#F2EEE6] font-medium leading-relaxed relative z-10 italic">
-              Rural India has had limited direct access to digital government and utility services, so people travel long distances or depend on unorganised help.
-            </p>
-          </div>
-
-          {/* Three Challenge Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="p-6 rounded-2xl bg-[#16140F] border border-[rgba(242,238,230,0.08)] flex flex-col gap-2">
-              <span className="text-[0.75rem] font-mono uppercase tracking-wider text-[#BF4B0A] font-semibold">
-                One portal for many services
-              </span>
-              <p className="text-[0.96rem] text-[#B5B0A4] leading-relaxed">
-                CSC&apos;s network of VLEs already existed, but there was no single easy-to-use portal to deliver many services.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#16140F] border border-[rgba(242,238,230,0.08)] flex flex-col gap-2">
-              <span className="text-[0.75rem] font-mono uppercase tracking-wider text-[#BF4B0A] font-semibold">
-                Users who are new to digital tools
-              </span>
-              <p className="text-[0.96rem] text-[#B5B0A4] leading-relaxed">
-                VLEs work in rural areas, often on low-end devices, with different levels of digital skill.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#16140F] border border-[rgba(242,238,230,0.08)] flex flex-col gap-2">
-              <span className="text-[0.75rem] font-mono uppercase tracking-wider text-[#BF4B0A] font-semibold">
-                Where it is used
-              </span>
-              <p className="text-[0.96rem] text-[#B5B0A4] leading-relaxed">
-                Most CSC centres in rural areas do not have a proper building or office, so the portal is often used outdoors in strong sunlight.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* =========================================================
-            03 WHO I DESIGNED FOR
-           ========================================================= */}
-        <section id="section-03" className="reveal flex flex-col gap-6 text-left">
-          <div className="flex items-center gap-3">
-            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[#BF4B0A]">
-              03
-            </span>
-            <h2 className="text-[1.8rem] sm:text-[2.2rem] font-bold text-[#F2EEE6] tracking-tight">
-              Who I designed for: The Village Level Entrepreneur (VLE)
-            </h2>
-          </div>
-
-          {/* Single Focused Persona Card */}
-          <div className="p-7 sm:p-8 rounded-2xl bg-[#16140F] border border-[rgba(242,238,230,0.08)] flex flex-col gap-4">
-            <div className="flex items-center gap-3.5 border-b border-[rgba(242,238,230,0.08)] pb-4">
-              <div className="w-12 h-12 rounded-full bg-[#1F1912] border border-[#BF4B0A]/40 text-[#BF4B0A] flex items-center justify-center font-mono font-bold text-base">
-                VLE
-              </div>
-              <div>
-                <h3 className="text-[1.2rem] font-bold text-[#F2EEE6]">
-                  Village Level Entrepreneur (VLE)
-                </h3>
-                <span className="text-[0.84rem] text-[#8C877D] font-mono">
-                  Primary Operator &amp; Civic Bridge
+        {/* Dynamic Sections Rendered from Array */}
+        {sections.map((section, idx) => {
+          const numStr = String(idx + 1).padStart(2, "0");
+          return (
+            <section
+              key={section.id}
+              id={`section-${numStr}`}
+              className="reveal flex flex-col gap-6 text-left"
+            >
+              <div className="flex items-center gap-3">
+                <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[#BF4B0A]">
+                  {numStr}
                 </span>
+                <h2 className="text-[1.8rem] sm:text-[2.2rem] font-bold text-[#F2EEE6] tracking-tight">
+                  {section.title}
+                </h2>
               </div>
-            </div>
 
-            <p className="text-[1.05rem] text-[#D4CEBF] leading-relaxed">
-              A VLE is a local agent who serves citizens from a rural centre, often outdoors and often with people who are not used to digital screens. So I designed for clarity first, not for trends.
-            </p>
-          </div>
-        </section>
-
-        {/* =========================================================
-            04 LANDING PAGE
-           ========================================================= */}
-        <section id="section-04" className="reveal flex flex-col gap-6 text-left">
-          <div className="flex items-center gap-3">
-            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[#BF4B0A]">
-              04
-            </span>
-            <h2 className="text-[1.8rem] sm:text-[2.2rem] font-bold text-[#F2EEE6] tracking-tight">
-              Landing page: A unified entrance for every rural entrepreneur
-            </h2>
-          </div>
-
-          <p className="text-[1.05rem] text-[#B5B0A4] leading-relaxed">
-            The landing page is where a VLE enters the portal. I designed it in the same visual language as the rest of the portal, so what people see first matches what they use next.
-          </p>
-
-          {/* Full Width Landing Page Slot */}
-          <div className="w-full pt-2">
-            <ImageSlot
-              label="Landing page"
-              scrollable
-              maxScrollHeight="640px"
-              src={digitalSevaImages.landingPageFull}
-              caption={digitalSevaImages.landingPageFullCaption}
-            />
-          </div>
-        </section>
-
-        {/* =========================================================
-            05 LOGIN SCREEN
-           ========================================================= */}
-        <section id="section-05" className="reveal flex flex-col gap-6 text-left">
-          <div className="flex items-center gap-3">
-            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[#BF4B0A]">
-              05
-            </span>
-            <h2 className="text-[1.8rem] sm:text-[2.2rem] font-bold text-[#F2EEE6] tracking-tight">
-              Login screen: Simple and secure authentication for rural kiosks
-            </h2>
-          </div>
-
-          <p className="text-[1.05rem] text-[#B5B0A4] leading-relaxed">
-            The login screen gives VLEs a focused, distraction-free sign-in to begin their work day. I kept the layout clean with high-contrast inputs so entrepreneurs can enter their credentials reliably even in bright ambient light.
-          </p>
-
-          {/* Login Screen Slot */}
-          <div className="w-full pt-2">
-            <ImageSlot
-              label="Login screen"
-              aspectRatio="auto"
-              src={digitalSevaImages.loginScreen}
-              caption={digitalSevaImages.loginScreenCaption}
-            />
-          </div>
-        </section>
-
-        {/* =========================================================
-            06 THE FIRST DESIGN: LIGHT AND PASTEL
-           ========================================================= */}
-        <section id="section-06" className="reveal flex flex-col gap-6 text-left">
-          <div className="flex items-center gap-3">
-            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[#BF4B0A]">
-              06
-            </span>
-            <h2 className="text-[1.8rem] sm:text-[2.2rem] font-bold text-[#F2EEE6] tracking-tight">
-              The first design: Light and pastel tones before usability testing
-            </h2>
-          </div>
-
-          <div className="flex flex-col gap-3 text-[1.05rem] text-[#B5B0A4] leading-relaxed">
-            <p>
-              I started with light, pastel colours and a soft look.
-            </p>
-          </div>
-
-          {/* First Version Slot */}
-          <div className="w-full">
-            <ImageSlot
-              label="First version with pastel colours"
-              aspectRatio="auto"
-              src={digitalSevaImages.firstVersionPastel}
-              caption="Initial design version: Soft pastel aesthetic tested before field evaluation."
-            />
-          </div>
-
-          <p className="text-[0.98rem] text-[#D4CEBF] leading-relaxed italic">
-            This was my first design. Then it was tested.
-          </p>
-        </section>
-
-        {/* =========================================================
-            07 DECISION 1: BRIGHT COLOURS AND LARGER TEXT
-           ========================================================= */}
-        <section id="section-07" className="reveal flex flex-col gap-6 text-left">
-          <div className="flex items-center gap-3">
-            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[#BF4B0A]">
-              07
-            </span>
-            <h2 className="text-[1.8rem] sm:text-[2.2rem] font-bold text-[#F2EEE6] tracking-tight">
-              Decision 1: Bright colours and larger text for outdoor readability
-            </h2>
-          </div>
-
-          {/* Three Decision Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="p-6 rounded-2xl bg-[#16140F] border border-[rgba(242,238,230,0.08)] flex flex-col gap-2">
-              <span className="text-[0.75rem] font-mono uppercase tracking-wider text-[#BF4B0A] font-semibold">
-                The problem
-              </span>
-              <p className="text-[0.96rem] text-[#B5B0A4] leading-relaxed">
-                Soft pastel colours and small text were easy to read indoors, but washed out and hard to read in direct sunlight.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#16140F] border border-[rgba(242,238,230,0.08)] flex flex-col gap-2">
-              <span className="text-[0.75rem] font-mono uppercase tracking-wider text-[#BF4B0A] font-semibold">
-                What I did
-              </span>
-              <p className="text-[0.96rem] text-[#B5B0A4] leading-relaxed">
-                After IIT Delhi&apos;s tests, I changed the colour theme to bright colours and increased font sizes across the portal.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#16140F] border border-[rgba(242,238,230,0.08)] flex flex-col gap-2">
-              <span className="text-[0.75rem] font-mono uppercase tracking-wider text-[#BF4B0A] font-semibold">
-                Why it works
-              </span>
-              <p className="text-[0.96rem] text-[#B5B0A4] leading-relaxed">
-                Stronger colours and larger labels stay clearly visible outdoors without leaning in or shading the screen.
-              </p>
-            </div>
-          </div>
-
-          {/* BeforeAfterSlider: Pastel vs Bright Version */}
-          <div className="pt-2">
-            <BeforeAfterSlider
-              beforeLabel="Pastel version"
-              afterLabel="Bright version"
-              beforeSrc={digitalSevaImages.pastelColorsVersion}
-              afterSrc={digitalSevaImages.brightColorsVersion}
-              aspectRatio="16/10"
-              caption="Before and after testing: Transitioning from soft pastel tones to a high-contrast bright palette with increased font sizes for outdoor readability."
-            />
-          </div>
-        </section>
-
-        {/* =========================================================
-            08 DECISION 2: ONE HOME FOR EVERY SERVICE
-           ========================================================= */}
-        <section id="section-08" className="reveal flex flex-col gap-6 text-left">
-          <div className="flex items-center gap-3">
-            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[#BF4B0A]">
-              08
-            </span>
-            <h2 className="text-[1.8rem] sm:text-[2.2rem] font-bold text-[#F2EEE6] tracking-tight">
-              Decision 2: One home for every service
-            </h2>
-          </div>
-
-          <div className="flex flex-col gap-3 text-[1.05rem] text-[#B5B0A4] leading-relaxed">
-            <p>
-              The home screen puts the things a VLE needs in one place: the wallet balance, favourite services, all services, recent transactions and important updates.
-            </p>
-            <p>
-              <strong className="text-[#F2EEE6] font-semibold">Why it works:</strong> a VLE does not have to hunt through menus to start a task.
-            </p>
-          </div>
-
-          {/* Homepage / Service Selection Screenshot */}
-          <div className="w-full pt-2">
-            <ImageSlot
-              label="Homepage / Service Selection Screen"
-              aspectRatio="auto"
-              src={digitalSevaImages.homeServiceSelection}
-              caption="Decision 2: Unified dashboard layout organizing high-frequency utility billers, wallet balance, and recent receipts on a single screen."
-            />
-          </div>
-        </section>
-
-        {/* =========================================================
-            09 DECISION 3: A SHORT, SAFE PATH TO PAY A BILL
-           ========================================================= */}
-        <section id="section-09" className="reveal flex flex-col gap-6 text-left">
-          <div className="flex items-center gap-3">
-            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[#BF4B0A]">
-              09
-            </span>
-            <h2 className="text-[1.8rem] sm:text-[2.2rem] font-bold text-[#F2EEE6] tracking-tight">
-              Decision 3: A short, safe path to pay a bill
-            </h2>
-          </div>
-
-          <div className="flex flex-col gap-3 text-[1.05rem] text-[#B5B0A4] leading-relaxed">
-            <p>
-              Paying a bill follows a short path: choose the service, check the bill details, pay by wallet, then confirm with a password.
-            </p>
-            <p>
-              <strong className="text-[#F2EEE6] font-semibold">Why it works:</strong> the password step adds trust to a payment, and every step has one clear action.
-            </p>
-          </div>
-
-          {/* Sample Data Badge */}
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#BF4B0A]" />
-            <span className="text-[0.7rem] font-mono uppercase px-2 py-0.5 rounded bg-[rgba(191,75,10,0.15)] border border-[rgba(191,75,10,0.3)] text-[#F2EEE6]">
-              Sample data
-            </span>
-            <span className="text-[0.78rem] text-[#8C877D] font-mono">
-              Screens show sample account numbers and values.
-            </span>
-          </div>
-
-          {/* Two Steps with Connecting Indicator */}
-          <div className="flex flex-col gap-8 pt-2">
-            {/* Step 1: Bill Payment Flow */}
-            <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-2 text-[0.82rem] font-mono text-[#BF4B0A] font-semibold uppercase tracking-wider">
-                <span>Step 1 of 2</span>
-                <span>•</span>
-                <span className="text-[#F2EEE6]">Check bill details</span>
-              </div>
-              <ImageSlot
-                label="Bill Payment Flow"
-                aspectRatio="auto"
-                src={digitalSevaImages.billPaymentFlow}
-                caption="Decision 3: Step 1 — Clean utility provider confirmation with instant account lookup."
-              />
-            </div>
-
-            {/* Connecting Transition Arrow */}
-            <div className="flex items-center justify-center text-[#BF4B0A]" aria-hidden="true">
-              <div className="p-2 rounded-full bg-[#16140F] border border-[rgba(242,238,230,0.1)]">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <line x1="12" y1="5" x2="12" y2="19" />
-                  <polyline points="19 12 12 19 5 12" />
-                </svg>
-              </div>
-            </div>
-
-            {/* Step 2: Pay by Wallet Confirmation */}
-            <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-2 text-[0.82rem] font-mono text-[#BF4B0A] font-semibold uppercase tracking-wider">
-                <span>Step 2 of 2</span>
-                <span>•</span>
-                <span className="text-[#F2EEE6]">Pay by wallet &amp; confirm password</span>
-              </div>
-              <ImageSlot
-                label="Pay by wallet"
-                aspectRatio="auto"
-                src={digitalSevaImages.payByWallet}
-                caption="Decision 3: Step 2 — Wallet balance debit with mandatory password confirmation to prevent accidental transfers."
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* =========================================================
-            10 OTHER SCREENS
-           ========================================================= */}
-        <section id="section-10" className="reveal flex flex-col gap-6 text-left">
-          <div className="flex items-center gap-3">
-            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[#BF4B0A]">
-              10
-            </span>
-            <h2 className="text-[1.8rem] sm:text-[2.2rem] font-bold text-[#F2EEE6] tracking-tight">
-              Other screens: Additional workflows across the live portal
-            </h2>
-          </div>
-
-          <p className="text-[1.05rem] text-[#B5B0A4] leading-relaxed">
-            Beyond bill payments and home navigation, I designed screens for transaction passbooks, service receipts, operator settings and updates. Together, they create a cohesive, dependable tool for daily rural commerce.
-          </p>
-
-          {/* Full Width Collage Slot */}
-          <div className="w-full pt-2">
-            <ImageSlot
-              label="Other screens collage"
-              aspectRatio="auto"
-              src={digitalSevaImages.otherScreensCollage}
-              caption={digitalSevaImages.otherScreensCollageCaption}
-            />
-          </div>
-        </section>
-
-        {/* =========================================================
-            11 OUTCOME AND REFLECTION
-           ========================================================= */}
-        <section id="section-11" className="reveal flex flex-col gap-8 text-left border-t border-[rgba(242,238,230,0.08)] pt-12">
-          <div className="flex items-center gap-3">
-            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[#BF4B0A]">
-              11
-            </span>
-            <h2 className="text-[1.8rem] sm:text-[2.2rem] font-bold text-[#F2EEE6] tracking-tight">
-              Outcome and reflection
-            </h2>
-          </div>
-
-          {/* Status Badge */}
-          <div className="flex items-center gap-2.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#BF4B0A]" />
-            <span className="text-[0.88rem] font-mono text-[#F2EEE6]">
-              Status: <strong className="text-[#BF4B0A]">The portal is live today.</strong>
-            </span>
-          </div>
-
-          {/* What The Design Delivers */}
-          <div className="p-7 rounded-2xl bg-[#16140F] border border-[rgba(242,238,230,0.08)] flex flex-col gap-3">
-            <span className="text-[0.75rem] font-mono uppercase tracking-wider text-[#BF4B0A] font-semibold">
-              What the design delivers
-            </span>
-            <p className="text-[1.05rem] text-[#F2EEE6] leading-relaxed">
-              A colour theme and text size chosen after real testing in different lights; one home screen for many services; a short, clear path to pay a bill; and a visual style that feels familiar and official.
-            </p>
-          </div>
-
-          {/* Honest Note */}
-          <div className="p-6 rounded-2xl bg-[#16140F] border border-[rgba(242,238,230,0.08)] flex flex-col gap-2">
-            <span className="text-[0.75rem] font-mono uppercase tracking-wider text-[#8C877D] font-semibold">
-              Honest note
-            </span>
-            <p className="text-[0.98rem] text-[#B5B0A4] leading-relaxed">
-              This was client work and I do not have measured results, so I have not put numbers on it. Everything above describes what the design does, not a percentage.
-            </p>
-          </div>
-
-          {/* What I Learned: Two Lessons */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="p-6 rounded-2xl bg-[#16140F] border border-[rgba(242,238,230,0.08)] flex flex-col gap-2">
-              <span className="text-[0.75rem] font-mono uppercase tracking-wider text-[#BF4B0A] font-semibold">
-                Lesson 1
-              </span>
-              <p className="text-[0.98rem] text-[#B5B0A4] leading-relaxed">
-                Designing for a place matters as much as designing for people. My first colours worked on my screen and not in sunlight, and testing in real light changed that.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#16140F] border border-[rgba(242,238,230,0.08)] flex flex-col gap-2">
-              <span className="text-[0.75rem] font-mono uppercase tracking-wider text-[#BF4B0A] font-semibold">
-                Lesson 2
-              </span>
-              <p className="text-[0.98rem] text-[#B5B0A4] leading-relaxed">
-                Test early. IIT Delhi&apos;s tests changed my colours and text size.
-              </p>
-            </div>
-          </div>
-        </section>
+              {section.content}
+            </section>
+          );
+        })}
 
         {/* =========================================================
             BOTTOM NAVIGATION: PREVIOUS / NEXT PROJECT

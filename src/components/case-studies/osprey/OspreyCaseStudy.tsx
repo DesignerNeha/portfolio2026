@@ -9,7 +9,6 @@ import BeforeAfterSlider from "./BeforeAfterSlider";
 import Decision3RoleSwitcher from "./Decision3RoleSwitcher";
 import Decision4HeaderSearch from "./Decision4HeaderSearch";
 import Decision5DashboardTabs from "./Decision5DashboardTabs";
-import Decision6ContrastToggle from "./Decision6ContrastToggle";
 import Decision8LogoStepper from "./Decision8LogoStepper";
 import WorkflowDiagram from "./WorkflowDiagram";
 import HorizontalTimeline from "./HorizontalTimeline";
@@ -265,7 +264,7 @@ export function OspreyCaseStudy({
               afterLabel="New Osprey Portal UI"
               beforeSrc={ospreyImages.heroBeforeOld}
               afterSrc={ospreyImages.heroAfterNew}
-              aspectRatio="24/9"
+              aspectRatio="14/10"
               caption="Drag to compare FUSO's legacy manual interface against the redesigned, role-adaptive Osprey portal."
             />
           </div>
@@ -353,19 +352,19 @@ export function OspreyCaseStudy({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <ImageSlot
               label="old creation form"
-              aspectRatio="4/3"
+              aspectRatio="auto"
               src={ospreyImages.oldCreationForm}
               caption="First step alone had 11 manual fields that already lived in FALCON."
             />
             <ImageSlot
               label="old field fix list"
-              aspectRatio="4/3"
+              aspectRatio="auto"
               src={ospreyImages.oldFieldFixList}
               caption="12 to 13 columns with tables nested inside tables."
             />
             <ImageSlot
               label="old dashboard"
-              aspectRatio="4/3"
+              aspectRatio="auto"
               src={ospreyImages.oldDashboard}
               caption="Old dashboard needed a paragraph of small print to explain its own chart labels."
             />
@@ -474,7 +473,7 @@ export function OspreyCaseStudy({
               afterLabel="new Create Field Fix (step 1 of 4)"
               beforeSrc={ospreyImages.oldCreationForm}
               afterSrc={ospreyImages.newCreateFieldFix}
-              aspectRatio="16/9"
+              aspectRatio="5/4"
               caption="Before: 11 fields typed by hand with zero database integration. After: 4-step wizard pulling live FALCON data once a CFT number is selected."
             />
           </div>
@@ -566,14 +565,14 @@ export function OspreyCaseStudy({
             {cftActiveScreen === "create" ? (
               <ImageSlot
                 label="Create CFT Number"
-                aspectRatio="16/10"
+                aspectRatio="auto"
                 src={ospreyImages.newCreateCftNumber}
                 caption="Create CFT Number screen: Enter CFT number, country, and vehicle model — segment code and region fill in on their own, and reference codes generate automatically."
               />
             ) : (
               <ImageSlot
                 label="CFT Master Records"
-                aspectRatio="16/10"
+                aspectRatio="auto"
                 src={ospreyImages.cftMasterRecords}
                 caption="CFT Master Records screen: Every record on one centralized screen with search, date filter, live sync status, and page-by-page pagination."
               />
@@ -740,7 +739,7 @@ export function OspreyCaseStudy({
           <div className="w-full">
             <ImageSlot
               label="each role dashboard"
-              aspectRatio="16/9"
+              aspectRatio="auto"
               src={ospreyImages.roleDashboards}
               caption="Custom dashboards for each of FUSO's 7 roles, showing prioritized operational signals instead of generic charts."
             />
@@ -794,9 +793,6 @@ export function OspreyCaseStudy({
               </p>
             </div>
           </div>
-
-          {/* Interaction: Contrast Toggle (no contrast ratios stated) */}
-          <Decision6ContrastToggle />
         </section>
 
         {/* --- 11 Decision 7 --- */}

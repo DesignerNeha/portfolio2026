@@ -14,6 +14,7 @@ interface ProjectCardData {
   image?: string;
   mobileImages?: string[];
   rawImage?: boolean;
+  peekBottom?: boolean;
   description: string;
   ctaText?: string;
   link?: string;
@@ -77,6 +78,19 @@ const selfLearningProjects: ProjectCardData[] = [
     ctaText: "View Prototype",
     link: "https://www.figma.com/proto/WAUU3LyJDX658QYqz2fvDu/Short-Form-Drama-application?node-id=20-75&t=jDDxnTvv6c8hSuct-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A8",
     external: true,
+  },
+  {
+    id: "mistake-monster",
+    num: "02",
+    title: "Mistake Monster - A kids' learning app",
+    caseId: "mistakeMonsterCase",
+    tags: ["Kids Learning", "Concept", "Mobile UX", "2026"],
+    gradient: "linear-gradient(135deg, #1B1140, #3A1F7A)",
+    image: "/mistake-monster-card-mockup.png",
+    peekBottom: true,
+    description: "A learning app concept where the child catches a monster's deliberate mistakes in numbers, words and history. Kind feedback, parental consent and a grown-up area. Not tested with children yet.",
+    ctaText: "View Case Study",
+    link: "/case-studies/mistake-monster",
   },
 ];
 
@@ -181,7 +195,12 @@ const ProjectCard = ({ project, index }: { project: ProjectCardData; index: numb
         </div>
 
         {/* Image Side (Bottom) - Mockups */}
-        <div className="relative h-[220px] sm:h-[300px] w-full mt-auto overflow-hidden flex items-end justify-center px-2 sm:px-6 pt-4 sm:pt-6" style={{ transform: "translateZ(30px)" }}>
+        <div
+          className={`relative w-full mt-auto overflow-hidden flex items-end justify-center px-2 sm:px-6 ${
+            project.peekBottom ? "h-auto pt-2 sm:pt-4" : "h-[220px] sm:h-[300px] pt-4 sm:pt-6"
+          }`}
+          style={{ transform: "translateZ(30px)" }}
+        >
           {project.mobileImages ? (
             <div className="flex gap-2.5 sm:gap-6 justify-center items-end h-[130%] w-full relative top-8 sm:top-10">
               {project.mobileImages.map((img, i) => (
@@ -209,7 +228,18 @@ const ProjectCard = ({ project, index }: { project: ProjectCardData; index: numb
               ))}
             </div>
           ) : project.image ? (
-            project.rawImage ? (
+            project.peekBottom ? (
+              <div className="relative w-full overflow-hidden flex items-end justify-center">
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  width={2800}
+                  height={1400}
+                  className="w-full h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+              </div>
+            ) : project.rawImage ? (
               <motion.div
                 className="relative w-full h-[110%] mt-auto flex flex-col justify-end"
                 initial={{ y: 20 }}
