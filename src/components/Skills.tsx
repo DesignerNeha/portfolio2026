@@ -172,10 +172,10 @@ export function About() {
           >
             <div className="w-full h-full transition-transform duration-500 group-hover:scale-105">
               <Image
-                src="/neha_photo.jpeg"
+                src="/neha-photo.avif"
                 alt="Neha Sharma — Senior UI/UX Designer"
-                width={960}
-                height={1280}
+                width={1752}
+                height={2336}
                 style={{
                   transform: "scale(2.35)",
                   transformOrigin: "52.6% 52.2%",
