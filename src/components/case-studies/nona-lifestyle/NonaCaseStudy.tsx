@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import PortfolioLink from "@/components/case-studies/PortfolioLink";
 import ImageSlot from "../osprey/ImageSlot";
 import { nonaImages } from "./nona-images";
 import RoleSelector from "./RoleSelector";
@@ -84,13 +85,12 @@ export function NonaCaseStudy({
           borderBottom: "1px solid rgba(31, 26, 20, 0.112)",
         }}
       >
-        <Link
-          href="/read#work"
+        <PortfolioLink
           className="text-[0.88rem] sm:text-[0.92rem] font-semibold text-[#BF4B0A] inline-flex items-center gap-2 hover:opacity-80 transition-opacity"
         >
           ← <span className="hidden sm:inline">Back to portfolio</span>
           <span className="sm:hidden">Portfolio</span>
-        </Link>
+        </PortfolioLink>
 
         <div className="flex items-center gap-3 sm:gap-6">
           <span className="hidden sm:inline text-[0.92rem] font-medium text-[#5E554C]">
@@ -157,7 +157,7 @@ export function NonaCaseStudy({
         {/* =========================================================
             ONE-VIEW HERO (fits above the fold at 1440x900)
            ========================================================= */}
-        <header className="reveal flex flex-col gap-6 text-left pt-2 sm:pt-4">
+        <header className="cs-hero reveal flex flex-col gap-6 text-left pt-2 sm:pt-4">
           {/* Top Chips */}
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[0.72rem] font-mono px-3 py-1 rounded-full bg-[#EEF8FD] border border-[rgba(31,26,20,0.14)] text-[#5E554C]">
@@ -172,7 +172,7 @@ export function NonaCaseStudy({
           </div>
 
           {/* Title & One-Liner */}
-          <div className="flex flex-col gap-3">
+          <div className="cs-hero-title flex flex-col gap-3">
             <h1 className="text-[2.6rem] sm:text-[3.5rem] md:text-[4.2rem] font-bold tracking-tight text-[#1F1A14] leading-[1.08]">
               NONA Lifestyle
             </h1>
@@ -182,7 +182,7 @@ export function NonaCaseStudy({
           </div>
 
           {/* Meta Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 p-4 rounded-xl bg-[#FFFFFF] border border-[rgba(31,26,20,0.112)] text-[0.82rem] font-mono text-[#6B6158]">
+          <div className="cs-meta grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 p-4 rounded-xl bg-[#FFFFFF] border border-[rgba(31,26,20,0.112)] text-[0.82rem] font-mono text-[#6B6158]">
             <div>
               <span className="text-[0.68rem] uppercase tracking-wider text-[#6B6158] block">Role</span>
               <span className="text-[#1F1A14] font-semibold">UI/UX Designer</span>

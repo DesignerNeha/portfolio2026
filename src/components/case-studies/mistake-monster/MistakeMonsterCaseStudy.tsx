@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
+import PortfolioLink from "@/components/case-studies/PortfolioLink";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -286,13 +287,12 @@ export function MistakeMonsterCaseStudy({
           borderBottom: "1px solid var(--nav-border)",
         }}
       >
-        <Link
-          href="/read#work"
+        <PortfolioLink
           className="text-[0.88rem] sm:text-[0.92rem] font-semibold text-[#BF4B0A] inline-flex items-center gap-2 hover:opacity-80 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] rounded-md px-1"
         >
           ← <span className="hidden sm:inline">Back to portfolio</span>
           <span className="sm:hidden">Portfolio</span>
-        </Link>
+        </PortfolioLink>
 
         <div className="flex items-center gap-3 sm:gap-6">
           <span className="hidden sm:inline text-[0.92rem] font-medium text-[var(--text-muted)]">
@@ -370,7 +370,7 @@ export function MistakeMonsterCaseStudy({
           initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col gap-6 text-left pt-2 sm:pt-4"
+          className="cs-hero flex flex-col gap-6 text-left pt-2 sm:pt-4"
         >
           {/* Tags + Early Honest Concept Callout */}
           <div className="flex flex-wrap items-center gap-2">
@@ -388,7 +388,7 @@ export function MistakeMonsterCaseStudy({
           </div>
 
           {/* Title, Tagline & One-Line Summary */}
-          <div className="flex flex-col gap-3">
+          <div className="cs-hero-title flex flex-col gap-3">
             <p className="text-[1.05rem] sm:text-[1.18rem] font-semibold tracking-wide text-[#1F1A14]">
               Catch the mistake.
             </p>
@@ -401,7 +401,7 @@ export function MistakeMonsterCaseStudy({
           </div>
 
           {/* Spec Row */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 p-4 sm:p-5 rounded-xl bg-[var(--spec-bg)] border border-[var(--border)] text-[0.84rem]">
+          <div className="cs-meta grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 p-4 sm:p-5 rounded-xl bg-[var(--spec-bg)] border border-[var(--border)] text-[0.84rem]">
             {heroSpecs.map((spec) => (
               <div key={spec.label} className="flex flex-col gap-1">
                 <span className="text-[0.7rem] font-mono uppercase tracking-wider text-[var(--text-muted)] font-semibold">
@@ -1047,12 +1047,11 @@ export function MistakeMonsterCaseStudy({
             </span>
           </Link>
 
-          <Link
-            href="/read#work"
+          <PortfolioLink
             className="px-4 py-2 rounded-full text-xs uppercase tracking-wider font-mono text-[var(--text-muted-dark)] hover:text-[var(--foreground)] border border-[var(--border)] hover:border-[#BF4B0A] transition-all focus-visible:outline-2 focus-visible:outline-[var(--color-primary)]"
           >
             All Projects
-          </Link>
+          </PortfolioLink>
 
           <Link
             href={`/case-studies/${nextCaseUrl}`}

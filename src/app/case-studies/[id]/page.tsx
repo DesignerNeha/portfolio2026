@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, use, useRef } from "react";
 import Link from "next/link";
+import PortfolioLink from "@/components/case-studies/PortfolioLink";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import RoleSelector from "@/components/case-studies/nona-lifestyle/RoleSelector";
@@ -937,12 +938,11 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
           borderBottom: "1px solid var(--nav-border)",
         }}
       >
-        <Link
-          href="/read#work"
+        <PortfolioLink
           className="text-[0.85rem] sm:text-[0.9rem] font-semibold text-[#BF4B0A] inline-flex items-center gap-2 hover:opacity-80 transition-opacity"
         >
           ← <span className="hidden sm:inline">Back to portfolio</span><span className="sm:hidden">Portfolio</span>
-        </Link>
+        </PortfolioLink>
         <div className="flex items-center gap-3 sm:gap-6">
           <span
             className="hidden sm:inline font-serif text-[1.1rem] sm:text-[1.2rem] text-[var(--foreground)]"
@@ -995,12 +995,11 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
             </span>
           )}
 
-          <Link
-            href="/read#work"
+          <PortfolioLink
             className="flex items-center gap-1 text-[0.72rem] font-semibold uppercase tracking-[1px] text-[var(--foreground)] px-3 py-2 rounded-full bg-[var(--card-bg)] hover:text-[#BF4B0A]"
           >
             Home
-          </Link>
+          </PortfolioLink>
 
           {study.prototypeUrl && (
             <a

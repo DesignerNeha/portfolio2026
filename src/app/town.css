@@ -237,18 +237,49 @@
   line-height: 1.6;
   color: #4A4038;
 }
+/* -- name line at the bottom: a soft frosted strip so it reads clearly -- */
 .landing-foot {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 1rem;
+  bottom: 1.1rem;
   z-index: 2;
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  padding: 0 1rem;
+}
+.landing-name {
+  margin: 0;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.2rem 0.6rem;
+  padding: 0.45rem 1.1rem 0.5rem;
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(31, 26, 20, 0.85);
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(20, 60, 40, 0.18);
   font-family: var(--font-spec), ui-monospace, monospace;
-  font-size: 0.72rem;
-  letter-spacing: 1px;
-  color: #1F2A14; /* dark on the grass: reads clearly */
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  color: #3F372F;
+}
+.landing-name strong {
+  font-family: var(--font-pixel), var(--font-spec), monospace;
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: #1F1A14;
+}
+.landing-name-sep { color: #8A7F73; }
+@media (max-width: 640px) {
+  .landing-foot { bottom: 0.8rem; }
+  .landing-name { font-size: 0.68rem; padding: 0.4rem 0.9rem 0.45rem; border-radius: 14px; }
+  .landing-name strong { flex-basis: 100%; text-align: center; font-size: 1.1rem; }
+  .landing-name-sep:first-of-type { display: none; }
 }
 
 /* Tall or narrow screens: the text sits on top, the land below it */
