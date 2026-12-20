@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import PortfolioLink from "@/components/case-studies/PortfolioLink";
 import ImageSlot from "./ImageSlot";
 import BeforeAfterSlider from "./BeforeAfterSlider";
 import Decision3RoleSwitcher from "./Decision3RoleSwitcher";
@@ -92,13 +93,12 @@ export function OspreyCaseStudy({
           borderBottom: "1px solid rgba(31, 26, 20, 0.112)",
         }}
       >
-        <Link
-          href="/read#work"
+        <PortfolioLink
           className="text-[0.88rem] sm:text-[0.92rem] font-semibold text-[#BF4B0A] inline-flex items-center gap-2 hover:opacity-80 transition-opacity"
         >
           ← <span className="hidden sm:inline">Back to portfolio</span>
           <span className="sm:hidden">Portfolio</span>
-        </Link>
+        </PortfolioLink>
 
         <div className="flex items-center gap-3 sm:gap-6">
           <span className="hidden sm:inline text-[0.92rem] font-medium text-[#5E554C]">
@@ -145,12 +145,11 @@ export function OspreyCaseStudy({
             </span>
           )}
 
-          <Link
-            href="/read#work"
+          <PortfolioLink
             className="text-[0.78rem] font-semibold uppercase tracking-wider text-[#1F1A14] px-4 py-2 rounded-full bg-[#EEF8FD] hover:text-[#BF4B0A]"
           >
             Home
-          </Link>
+          </PortfolioLink>
 
           {nextCaseUrl ? (
             <Link
@@ -174,7 +173,7 @@ export function OspreyCaseStudy({
            ============================================================== */}
         <section
           aria-labelledby="hero-title"
-          className="w-full pt-1 pb-1 flex flex-col gap-3 sm:gap-3.5"
+          className="cs-hero w-full pt-1 pb-1 flex flex-col gap-3 sm:gap-3.5"
         >
           {/* Header Chips */}
           <div className="flex flex-wrap items-center gap-2">
@@ -190,7 +189,7 @@ export function OspreyCaseStudy({
           </div>
 
           {/* Title & One-liner */}
-          <div className="flex flex-col gap-2">
+          <div className="cs-hero-title flex flex-col gap-2">
             <h1
               id="hero-title"
               className="text-[2rem] sm:text-[2.6rem] md:text-[3rem] font-bold text-[#1F1A14] tracking-tight leading-[1.1]"
@@ -203,7 +202,7 @@ export function OspreyCaseStudy({
           </div>
 
           {/* Meta Strip */}
-          <div className="w-full py-3 px-4 rounded-xl bg-[#FFFFFF] border border-[rgba(31,26,20,0.112)] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-[0.82rem]">
+          <div className="cs-meta w-full py-3 px-4 rounded-xl bg-[#FFFFFF] border border-[rgba(31,26,20,0.112)] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-[0.82rem]">
             <div>
               <span className="text-[0.68rem] uppercase tracking-wider text-[#6B6158] block">Role</span>
               <span className="font-medium text-[#1F1A14]">Senior UI/UX Designer</span>

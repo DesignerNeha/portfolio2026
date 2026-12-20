@@ -789,3 +789,19 @@ html, body { background: #EEF8FD; }
 }
 /* the About bubble sits above her head and wraps inside the picture */
 .rd-about-avatar .av-bubble { width: max-content; max-width: 250px; white-space: normal; text-align: center; }
+
+/* -- case study opening: room to breathe --
+   tags · title + summary · details strip · first visuals, evenly spaced */
+.cs-skin main { padding-top: 5.5rem; }
+.cs-skin .cs-hero { gap: 1.5rem; padding-top: 0; }
+.cs-skin .cs-hero > * { margin-top: 0; margin-bottom: 0; }
+.cs-skin .cs-hero-title { gap: 0.9rem; }
+.cs-skin .cs-hero-title > * { margin-top: 0; margin-bottom: 0; }
+.cs-skin .cs-meta { padding: 1.1rem 1.2rem; gap: 1rem 1.5rem; }
+.cs-skin .cs-meta > div { display: flex; flex-direction: column; gap: 0.4rem; }
+@media (min-width: 640px) {
+  .cs-skin main { padding-top: 7.5rem; }
+  .cs-skin .cs-hero { gap: 2.25rem; }
+  .cs-skin .cs-hero-title { gap: 1.1rem; }
+  .cs-skin .cs-meta { padding: 1.4rem 1.75rem; gap: 1.4rem 2.25rem; }
+}

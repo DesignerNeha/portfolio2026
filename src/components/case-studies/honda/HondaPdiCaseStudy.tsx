@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import PortfolioLink from "@/components/case-studies/PortfolioLink";
 import ImageSlot from "../osprey/ImageSlot";
 import PhoneSlot from "./PhoneSlot";
 import PdiHeroSlider from "./PdiHeroSlider";
@@ -91,12 +92,11 @@ export function HondaPdiCaseStudy({
           borderBottom: "1px solid rgba(31, 26, 20, 0.112)",
         }}
       >
-        <Link
-          href="/read#work"
+        <PortfolioLink
           className="text-xs uppercase tracking-[2px] text-[#5E554C] hover:text-[#BF4B0A] transition-colors duration-200 flex items-center gap-2 font-medium"
         >
           <span>←</span> Back to portfolio
-        </Link>
+        </PortfolioLink>
 
         <div className="flex items-center gap-4">
           <span className="text-xs font-mono tracking-wider text-[#6B6158]">
@@ -127,7 +127,7 @@ export function HondaPdiCaseStudy({
         {/* =========================================================
             00 ONE-VIEW HERO (Fitted above the fold at 1440x900)
            ========================================================= */}
-        <header className="w-full flex flex-col pt-1 sm:pt-2">
+        <header className="cs-hero w-full flex flex-col pt-1 sm:pt-2">
           {/* Header Chips */}
           <div className="flex flex-wrap items-center gap-2 mb-2">
             <span className="px-2.5 py-0.5 rounded-full text-[0.7rem] font-semibold uppercase tracking-wider bg-[#1F1A14] text-[#FFFFFF] shadow-sm">
@@ -142,15 +142,17 @@ export function HondaPdiCaseStudy({
           </div>
 
           {/* Main Title & One-liner */}
-          <h1 className="text-[2rem] sm:text-[2.5rem] md:text-[2.85rem] font-bold tracking-tight text-[#1F1A14] leading-[1.08] mb-1.5">
-            Honda PDI Automation
-          </h1>
-          <p className="text-[0.96rem] sm:text-[1.05rem] text-[#5E554C] max-w-3xl leading-snug mb-3 font-normal">
-            I turned a crowded paper checksheet into a guided inspection inside the My Honda app, so Honda dealers check every new vehicle one clear part at a time.
-          </p>
+          <div className="cs-hero-title flex flex-col">
+            <h1 className="text-[2rem] sm:text-[2.5rem] md:text-[2.85rem] font-bold tracking-tight text-[#1F1A14] leading-[1.08] mb-1.5">
+              Honda PDI Automation
+            </h1>
+            <p className="text-[0.96rem] sm:text-[1.05rem] text-[#5E554C] max-w-3xl leading-snug mb-3 font-normal">
+              I turned a crowded paper checksheet into a guided inspection inside the My Honda app, so Honda dealers check every new vehicle one clear part at a time.
+            </p>
+          </div>
 
           {/* Meta Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 p-2.5 rounded-xl bg-[#FFFFFF] border border-[rgba(31,26,20,0.14)] text-xs mb-3.5">
+          <div className="cs-meta grid grid-cols-2 sm:grid-cols-5 gap-2.5 p-2.5 rounded-xl bg-[#FFFFFF] border border-[rgba(31,26,20,0.14)] text-xs mb-3.5">
             <div>
               <span className="text-[0.66rem] uppercase tracking-wider text-[#6B6158] block">Role</span>
               <span className="font-medium text-[#1F1A14]">Senior UI/UX Designer, only designer</span>
@@ -879,12 +881,11 @@ export function HondaPdiCaseStudy({
             </span>
           </Link>
 
-          <Link
-            href="/read#work"
+          <PortfolioLink
             className="px-4 py-2 rounded-full text-xs uppercase tracking-wider font-mono text-[#6B6158] hover:text-[#1F1A14] border border-[rgba(31,26,20,0.14)] hover:border-[rgba(31,26,20,0.35)] transition-all"
           >
             All Projects
-          </Link>
+          </PortfolioLink>
 
           <Link
             href={`/case-studies/${nextCaseUrl}`}

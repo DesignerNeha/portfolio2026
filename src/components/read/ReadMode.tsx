@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Avatar, { AVATAR_DIR, Bubble, POSES, WalkCycle } from "./Avatar";
 import { Landscape } from "../pixel/Scenes";
+import { rememberPortfolioMode } from "../case-studies/PortfolioLink";
 import { IdeaBlock, IdeaCounter, useIdeaCount, TOTAL_IDEAS } from "../pixel/Ideas";
 
 /* ------------------------------------------------------------------ data */
@@ -496,6 +497,8 @@ function Outro() {
 /* ------------------------------------------------------------------ page */
 
 export default function ReadMode() {
+  // case studies opened from here lead back here
+  useEffect(() => rememberPortfolioMode("read"), []);
   const [toast, setToast] = useState<string | null>(null);
 
   // easter egg: type "hire"

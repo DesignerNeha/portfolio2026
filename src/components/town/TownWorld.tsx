@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { GROUND, Fence, Lamp, Signpost } from "./scenery";
 import { CloudLayer, Mountains, FAR_RANGE, NEAR_RANGE, Hills, Street, Foreground, TreeDefs, Tree, Pine } from "./world";
 import { DepthDefs, RoofSign } from "./depth";
+import { rememberPortfolioMode } from "@/components/case-studies/PortfolioLink";
 import { TownIdeaBlock, IdeaCounter } from "@/components/pixel/Ideas";
 import { AVATAR_DIR, Bubble, WalkCycle, WALK_FRAME } from "@/components/read/Avatar";
 import {
@@ -354,6 +355,8 @@ function Layer({
 // ============================================================== Component
 
 export default function TownWorld() {
+  // case studies opened from the town lead back to the town
+  useEffect(() => rememberPortfolioMode("town"), []);
   const router = useRouter();
   const [ready, setReady] = useState(false);
   const [started, setStarted] = useState(false);

@@ -53,7 +53,15 @@ export default function Landing() {
         </nav>
       </section>
 
-      <footer className="landing-foot">Neha Sharma · Senior UI/UX Designer · Gurugram</footer>
+      <footer className="landing-foot">
+        <p className="landing-name">
+          <strong>Neha Sharma</strong>
+          <span className="landing-name-sep" aria-hidden="true">·</span>
+          <span>Senior UI/UX Designer</span>
+          <span className="landing-name-sep" aria-hidden="true">·</span>
+          <span>Gurugram, India</span>
+        </p>
+      </footer>
     </main>
   );
 }
