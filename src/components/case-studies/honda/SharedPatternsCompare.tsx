@@ -12,12 +12,12 @@ export function SharedPatternsCompare() {
   );
 
   return (
-    <div className="w-full bg-[#16140F] border border-[rgba(242,238,230,0.12)] rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-xl text-[#F2EEE6]">
+    <div className="w-full bg-[#FFFFFF] border border-[rgba(31,26,20,0.168)] rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-xl text-[#1F1A14]">
       {/* Header & Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-2.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626]" />
-          <span className="text-[0.78rem] font-mono uppercase tracking-wider text-[#DC2626] font-semibold">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#1F1A14]" />
+          <span className="text-[0.78rem] font-mono uppercase tracking-wider text-[#1F1A14] font-semibold">
             Design Language Continuity
           </span>
         </div>
@@ -27,20 +27,20 @@ export function SharedPatternsCompare() {
           onClick={() => setShowPatterns(!showPatterns)}
           className={`py-1.5 px-4 rounded-lg text-[0.82rem] font-medium transition-all cursor-pointer flex items-center gap-2 ${
             showPatterns
-              ? "bg-[#DC2626] text-[#F2EEE6] shadow-md shadow-[rgba(220,38,38,0.3)]"
-              : "bg-[#12110E] border border-[rgba(242,238,230,0.15)] text-[#B5B0A4] hover:text-[#F2EEE6]"
+              ? "bg-[#1F1A14] text-[#FFFFFF] shadow-md shadow-[rgba(31,26,20,0.15)]"
+              : "bg-[#EEF8FD] border border-[rgba(31,26,20,0.21)] text-[#5E554C] hover:text-[#1F1A14]"
           }`}
         >
           <span
             className={`w-2 h-2 rounded-full ${
-              showPatterns ? "bg-white" : "bg-[#8C877D]"
+              showPatterns ? "bg-white" : "bg-[#776C61]"
             }`}
           />
           <span>Show shared patterns</span>
         </button>
       </div>
 
-      <p className="text-[0.85rem] text-[#B5B0A4] text-left">
+      <p className="text-[0.85rem] text-[#5E554C] text-left">
         The PDI module inherits the existing My Honda typography, header styling, button hierarchy, and navigation tabs so dealership teams feel instantly at home.
       </p>
 
@@ -55,7 +55,7 @@ export function SharedPatternsCompare() {
           />
           {/* Shared pattern highlights only visible when enabled and image is present */}
           {showPatterns && hasBothScreens && (
-            <div className="absolute inset-0 border-2 border-dashed border-[#DC2626] rounded-[38px] pointer-events-none animate-pulse" />
+            <div className="absolute inset-0 border-2 border-dashed border-[#1F1A14] rounded-[38px] pointer-events-none animate-pulse" />
           )}
         </div>
 
@@ -67,7 +67,7 @@ export function SharedPatternsCompare() {
             className="w-[260px] sm:w-[280px]"
           />
           {showPatterns && hasBothScreens && (
-            <div className="absolute inset-0 border-2 border-dashed border-[#DC2626] rounded-[38px] pointer-events-none animate-pulse" />
+            <div className="absolute inset-0 border-2 border-dashed border-[#1F1A14] rounded-[38px] pointer-events-none animate-pulse" />
           )}
         </div>
       </div>

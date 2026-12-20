@@ -28,13 +28,13 @@ export function Decision8LogoStepper() {
   const current = logoSteps[activeStep];
 
   return (
-    <div className="w-full bg-[#16140F] border border-[rgba(242,238,230,0.12)] rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-xl text-[#F2EEE6]">
+    <div className="w-full bg-[#FFFFFF] border border-[rgba(31,26,20,0.168)] rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-xl text-[#1F1A14]">
       {/* Stepper Navigation */}
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#BF4B0A]" />
-            <span className="text-[0.8rem] font-semibold uppercase tracking-wider text-[#BF4B0A]">
+            <span className="text-[0.8rem] font-semibold uppercase tracking-wider text-[#1F1A14]">
               Logo Evolution Stepper: Step {activeStep + 1} of {logoSteps.length}
             </span>
           </div>
@@ -43,7 +43,7 @@ export function Decision8LogoStepper() {
               type="button"
               disabled={activeStep === 0}
               onClick={() => setActiveStep((prev) => Math.max(0, prev - 1))}
-              className="w-8 h-8 rounded-lg bg-[#1C1914] border border-[rgba(242,238,230,0.1)] flex items-center justify-center text-[#F2EEE6] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#25221B] transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-lg bg-[#EEF8FD] border border-[rgba(31,26,20,0.14)] flex items-center justify-center text-[#1F1A14] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#E2F1FA] transition-colors cursor-pointer"
               aria-label="Previous step"
             >
               ←
@@ -52,7 +52,7 @@ export function Decision8LogoStepper() {
               type="button"
               disabled={activeStep === logoSteps.length - 1}
               onClick={() => setActiveStep((prev) => Math.min(logoSteps.length - 1, prev + 1))}
-              className="w-8 h-8 rounded-lg bg-[#1C1914] border border-[rgba(242,238,230,0.1)] flex items-center justify-center text-[#F2EEE6] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#25221B] transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-lg bg-[#EEF8FD] border border-[rgba(31,26,20,0.14)] flex items-center justify-center text-[#1F1A14] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#E2F1FA] transition-colors cursor-pointer"
               aria-label="Next step"
             >
               →
@@ -64,7 +64,7 @@ export function Decision8LogoStepper() {
         <div
           role="tablist"
           aria-label="Logo Creation Steps"
-          className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 rounded-xl bg-[#12110E] border border-[rgba(242,238,230,0.08)]"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 rounded-xl bg-[#EEF8FD] border border-[rgba(31,26,20,0.112)]"
         >
           {logoSteps.map((s, idx) => {
             const isActive = idx === activeStep;
@@ -78,8 +78,8 @@ export function Decision8LogoStepper() {
                 onClick={() => setActiveStep(idx)}
                 className={`py-2 px-3 rounded-lg text-[0.82rem] font-medium transition-all duration-200 cursor-pointer text-center ${
                   isActive
-                    ? "bg-[#BF4B0A] text-[#F2EEE6] shadow-md"
-                    : "text-[#B5B0A4] hover:text-[#F2EEE6] hover:bg-[rgba(242,238,230,0.05)]"
+                    ? "bg-[#BF4B0A] text-[#FFFFFF] shadow-md"
+                    : "text-[#5E554C] hover:text-[#1F1A14] hover:bg-[rgba(31,26,20,0.07)]"
                 }`}
               >
                 {s.step}. {s.title}

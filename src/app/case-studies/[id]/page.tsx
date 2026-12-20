@@ -3,7 +3,6 @@
 import React, { useState, useEffect, use, useRef } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Sun, Moon } from "lucide-react";
 import Image from "next/image";
 import RoleSelector from "@/components/case-studies/nona-lifestyle/RoleSelector";
 import MilestoneTracker from "@/components/case-studies/nona-lifestyle/MilestoneTracker";
@@ -166,8 +165,8 @@ const caseStudiesData: Record<string, CaseStudyEnriched> = {
       { label: "Platform", value: "Web & Desktop App (AI SaaS)" },
       { label: "Tools", value: "Figma · Claude" },
     ],
-    gradient: "linear-gradient(135deg, #16140F, #3A362C)",
-    textColor: "#F2EEE6",
+    gradient: "linear-gradient(135deg, #FFFFFF, #CFE3EF)",
+    textColor: "#1F1A14",
     icon: "🤖",
     heroImage: "/KOVA_Banner.png",
     prototypeUrl: "https://www.figma.com/proto/heM8fusOkge6VnGMEMpE61/KOVA?node-id=1-1469&t=c7LUo3vQylpmjuc8-8&scaling=contain&content-scaling=responsive&page-id=0%3A1&starting-point-node-id=1%3A2729&hide-ui=1",
@@ -276,7 +275,7 @@ const caseStudiesData: Record<string, CaseStudyEnriched> = {
       { label: "Tools", value: "Figma · FigJam · Figma Make" },
     ],
     gradient: "linear-gradient(135deg, #BF4B0A, #E07B3C)",
-    textColor: "#F2EEE6",
+    textColor: "#1F1A14",
     icon: "⚙",
     heroImage: "/Osprey_banner.png",
     overviewP1: "When repairing and maintaining a global fleet of Mitsubishi vehicles, ensuring that field fixes are rigorously vetted, documented, and safely executed across international markets is paramount. The Osprey portal acts as the central nervous system for this massive global operation.",
@@ -476,7 +475,7 @@ const caseStudiesData: Record<string, CaseStudyEnriched> = {
       { label: "Platform", value: "Web portal" }
     ],
     gradient: "linear-gradient(135deg, #A0A83C, #C4CC60)",
-    textColor: "#16140F",
+    textColor: "#FFFFFF",
     icon: "✦",
     heroImage: "/DGSeva_Banner.png",
     
@@ -595,7 +594,7 @@ const caseStudiesData: Record<string, CaseStudyEnriched> = {
       { label: "Tools", value: "Figma · FigJam" },
     ],
     gradient: "linear-gradient(135deg, #4C9A8A, #6FBFAE)",
-    textColor: "#F2EEE6",
+    textColor: "#1F1A14",
     icon: "◆",
     heroImage: "/NONA_Banner.png",
     prototypeUrl: "https://www.figma.com/proto/1uQcL9UfxaNwMaQINRPkPV/Nona-Lifestyle?node-id=123-1192&t=cgGZihr7aPRSqlTl-8&scaling=scale-down-width&content-scaling=fixed&page-id=123%3A1191&starting-point-node-id=123%3A1192&hide-ui=1",
@@ -748,7 +747,7 @@ const caseStudiesData: Record<string, CaseStudyEnriched> = {
       { label: "Tools", value: "Figma · FigJam · ProtoPie" },
     ],
     gradient: "linear-gradient(135deg, #1C1226, #3B1B38)",
-    textColor: "#F2EEE6",
+    textColor: "#1F1A14",
     icon: "🎬",
     overviewP1: "Short-form vertical drama apps are revolutionizing mobile entertainment by breaking full-length narrative series into fast-paced 60-to-90 second cliffhanger episodes. BlinkPlay was conceived to capture this high-intent viewer attention.",
     overviewP2: "I led the product design of BlinkPlay from initial user research to high-fidelity mobile prototypes, focusing on frictionless vertical swipe interactions, high-retention discovery feeds, and micro-transaction paywall mechanics.",
@@ -874,7 +873,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
     return (
       <MistakeMonsterCaseStudy
         prevCaseName="BlinkPlay - A short form drama platform"
-        prevCaseUrl="blinkplay"
+        prevCaseUrl="https://www.figma.com/proto/WAUU3LyJDX658QYqz2fvDu/Short-Form-Drama-application?node-id=20-75&t=jDDxnTvv6c8hSuct-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A8"
         nextCaseName="KOVA AI Tool & Agent Platform"
         nextCaseUrl="kova"
       />
@@ -883,20 +882,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
 
   const [scrollProgress, setScrollProgress] = useState(0);
   const mainRef = useRef<HTMLDivElement>(null);
-  const [theme, setTheme] = useState<"light" | "dark">("dark");
 
-  // Initialize theme from HTML element attribute on mount
-  useEffect(() => {
-    const active = document.documentElement.getAttribute("data-theme") as "light" | "dark";
-    setTheme(active || "dark");
-  }, []);
-
-  const toggleTheme = () => {
-    const next = theme === "light" ? "dark" : "light";
-    setTheme(next);
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("theme", next);
-  };
 
   if (!study) {
     notFound();
@@ -926,7 +912,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
   }, []);
 
   return (
-    <div className="pb-28 sm:pb-16" style={{ backgroundColor: "var(--background)", color: "var(--foreground)", minHeight: "100vh", position: "relative", fontFamily: "var(--font-sans), sans-serif", overflowX: "hidden", width: "100%", maxWidth: "100vw", transition: "background-color 0.2s, color 0.2s" }}>
+    <div className="cs-skin pb-28 sm:pb-16" style={{ backgroundColor: "var(--background)", color: "var(--foreground)", minHeight: "100vh", position: "relative", fontFamily: "var(--font-sans), sans-serif", overflowX: "hidden", width: "100%", maxWidth: "100vw", transition: "background-color 0.2s, color 0.2s" }}>
       {/* Scroll indicator */}
       <div
         id="progressBar"
@@ -935,7 +921,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
           top: 0,
           left: 0,
           height: "3px",
-          backgroundColor: "#BF4B0A",
+          backgroundColor: "#1F1A14",
           width: `${scrollProgress}%`,
           zIndex: 1001,
         }}
@@ -952,7 +938,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
         }}
       >
         <Link
-          href="/"
+          href="/read#work"
           className="text-[0.85rem] sm:text-[0.9rem] font-semibold text-[#BF4B0A] inline-flex items-center gap-2 hover:opacity-80 transition-opacity"
         >
           ← <span className="hidden sm:inline">Back to portfolio</span><span className="sm:hidden">Portfolio</span>
@@ -961,16 +947,9 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
           <span
             className="hidden sm:inline font-serif text-[1.1rem] sm:text-[1.2rem] text-[var(--foreground)]"
           >
-            Case Study <span style={{ color: "#BF4B0A" }}>{study.numStr}</span>
+            Case Study <span style={{ color: "#1F1A14" }}>{study.numStr}</span>
           </span>
           {/* Theme Toggle Trigger */}
-          <button
-            onClick={toggleTheme}
-            className="p-2 rounded-full text-[var(--foreground)] hover:bg-[var(--card-bg)] transition-colors cursor-pointer"
-            aria-label="Toggle visual theme"
-          >
-            {theme === "light" ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
-          </button>
         </div>
         <div className="hidden md:flex items-center gap-4">
           {study.prevCaseUrl && (
@@ -1017,7 +996,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
           )}
 
           <Link
-            href="/"
+            href="/read#work"
             className="flex items-center gap-1 text-[0.72rem] font-semibold uppercase tracking-[1px] text-[var(--foreground)] px-3 py-2 rounded-full bg-[var(--card-bg)] hover:text-[#BF4B0A]"
           >
             Home
@@ -1099,7 +1078,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
           {study.title.includes("&") ? (
             <>
               {study.title.split("&")[0]}
-              <em style={{ color: "#BF4B0A", fontStyle: "italic" }}>&amp;</em>
+              <em style={{ color: "#1F1A14", fontStyle: "italic" }}>&amp;</em>
               {study.title.split("&")[1]}
             </>
           ) : (
@@ -1173,7 +1152,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
         <section className="w-full px-4 md:px-8 xl:px-12 pt-12 pb-20">
           <div className="w-full max-w-[1100px] mx-auto">
             <div className="reveal w-full flex justify-center items-center gap-4 mb-16">
-              <span className="text-sm uppercase tracking-[3px] text-[#BF4B0A] font-bold">01</span>
+              <span className="text-sm uppercase tracking-[3px] text-[#1F1A14] font-bold">01</span>
               <h2 className="font-serif font-normal text-[clamp(2rem,4vw,3.5rem)] text-[var(--foreground)] tracking-tighter text-center leading-none">
                 Overview
               </h2>
@@ -1195,26 +1174,26 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
         <section className="w-full px-4 md:px-8 xl:px-12 py-20" style={{ backgroundColor: "var(--section-bg-alt)", color: "var(--foreground)" }}>
           <div className="w-full max-w-[1100px] mx-auto">
             <div className="reveal w-full flex justify-center items-center gap-4 mb-16">
-              <span className="text-sm uppercase tracking-[3px] text-[#BF4B0A] font-bold">02</span>
+              <span className="text-sm uppercase tracking-[3px] text-[#1F1A14] font-bold">02</span>
               <h2 className="font-serif font-normal text-[clamp(2rem,4vw,3.5rem)] text-[var(--foreground)] tracking-tighter text-center leading-none">
                 {study.challengeTitleOverride ? study.challengeTitleOverride.replace("02 · ", "") : "The User Challenge"}
               </h2>
             </div>
             <div className="w-full flex justify-center mb-16">
               <div className="relative w-full max-w-[900px]">
-                 <div className="absolute -top-12 -left-4 md:-left-8 text-[10rem] text-[#BF4B0A]/10 font-serif leading-none select-none pointer-events-none z-0">
+                 <div className="absolute -top-12 -left-4 md:-left-8 text-[10rem] text-[#1F1A14]/10 font-serif leading-none select-none pointer-events-none z-0">
                     "
                  </div>
                  
                  {/* Decorative Top Accent */}
                  <div className="absolute -top-[10px] left-1/2 -translate-x-1/2 flex items-center gap-4 z-20">
-                    <div className="w-8 md:w-16 h-[1px] bg-gradient-to-r from-transparent to-[#BF4B0A]/80"></div>
+                    <div className="w-8 md:w-16 h-[1px] bg-gradient-to-r from-transparent to-[#1F1A14]/80"></div>
                     <svg width="24" height="24" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M0 0H10V10H0V0Z" fill="#BF4B0A" fillOpacity="0.5"/>
-                      <path d="M15 0H25V10H15V0Z" fill="#BF4B0A"/>
-                      <path d="M30 0H40V10H30V0Z" fill="#BF4B0A" fillOpacity="0.5"/>
+                      <path d="M0 0H10V10H0V0Z" fill="#1F1A14" fillOpacity="0.5"/>
+                      <path d="M15 0H25V10H15V0Z" fill="#1F1A14"/>
+                      <path d="M30 0H40V10H30V0Z" fill="#1F1A14" fillOpacity="0.5"/>
                     </svg>
-                    <div className="w-8 md:w-16 h-[1px] bg-gradient-to-l from-transparent to-[#BF4B0A]/80"></div>
+                    <div className="w-8 md:w-16 h-[1px] bg-gradient-to-l from-transparent to-[#1F1A14]/80"></div>
                  </div>
 
                  <div className="reveal relative z-10 p-8 md:p-12 rounded-3xl bg-[var(--glass-bg)] backdrop-blur-md border border-[var(--glass-border)] shadow-[0_20px_50px_rgba(0,0,0,0.15)] transition-all duration-300 hover:shadow-[0_30px_60px_rgba(0,0,0,0.2)] hover:-translate-y-1 text-center">
@@ -1238,7 +1217,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
             </div>
 
             {study.problemPretext && (
-              <p className="reveal" style={{ fontSize: "1.15rem", color: "#A0A83C", marginBottom: "2.5rem", fontWeight: 500 }}>
+              <p className="reveal" style={{ fontSize: "1.15rem", color: "#5E554C", marginBottom: "2.5rem", fontWeight: 500 }}>
                 {study.problemPretext}
               </p>
             )}
@@ -1246,8 +1225,8 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
             {study.problemCards && study.problemCards.length > 0 && (
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1.5rem" }}>
                 {study.problemCards.map((card) => (
-                  <div key={card.title} className="reveal" style={{ border: "1px solid rgba(242,238,230,0.15)", padding: "1.6rem", borderRadius: "6px" }}>
-                    <div style={{ fontFamily: "var(--font-serif), Georgia, serif", fontSize: "1.4rem", color: "#BF4B0A", marginBottom: "0.6rem" }}>
+                  <div key={card.title} className="reveal" style={{ border: "1px solid rgba(31,26,20,0.21)", padding: "1.6rem", borderRadius: "6px" }}>
+                    <div style={{ fontFamily: "var(--font-serif), Georgia, serif", fontSize: "1.4rem", color: "#1F1A14", marginBottom: "0.6rem" }}>
                       {card.title}
                     </div>
                     <p style={{ fontSize: "0.92rem", color: "var(--text-muted)", lineHeight: 1.55 }}>{card.desc}</p>
@@ -1258,13 +1237,13 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
 
             {study.beforeImage && study.afterImage && (
               <div className="reveal" style={{ marginTop: "4rem" }}>
-                <div style={{ fontSize: "1.15rem", color: "#A0A83C", marginBottom: "1.5rem", fontWeight: 500 }}>
+                <div style={{ fontSize: "1.15rem", color: "#5E554C", marginBottom: "1.5rem", fontWeight: 500 }}>
                   Legacy vs Redesign Comparison
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "2rem" }}>
                   <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
                     <div style={{ fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "2px", color: "var(--text-muted)" }}>Before (Legacy System)</div>
-                    <div style={{ border: "1px solid rgba(242,238,230,0.1)", borderRadius: "12px", overflow: "hidden", backgroundColor: "#000" }}>
+                    <div style={{ border: "1px solid rgba(31,26,20,0.14)", borderRadius: "12px", overflow: "hidden", backgroundColor: "#000" }}>
                       <img src={study.beforeImage} alt="Legacy UI Before" className="w-full h-auto block" />
                     </div>
                     {study.beforeText && (
@@ -1272,7 +1251,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
                     )}
                   </div>
                   <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-                    <div style={{ fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "2px", color: "#A0A83C", fontWeight: 600 }}>After (New Design System)</div>
+                    <div style={{ fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "2px", color: "#5E554C", fontWeight: 600 }}>After (New Design System)</div>
                     <div style={{ border: "1px solid rgba(160,168,60,0.3)", borderRadius: "12px", overflow: "hidden", backgroundColor: "#000", boxShadow: "0 20px 40px rgba(0,0,0,0.4)" }}>
                       <img src={study.afterImage} alt="Redesigned UI After" className="w-full h-auto block" />
                     </div>
@@ -1292,7 +1271,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
           <section className="w-full px-4 md:px-8 xl:px-12 py-20" style={{ backgroundColor: "var(--section-bg-alt)", borderTop: "1px solid var(--border)" }}>
              <div className="reveal relative w-full max-w-[1100px] mx-auto">
                <div className="reveal w-full flex justify-center items-center gap-4 mb-16">
-                  <span className="text-sm uppercase tracking-[3px] text-[#BF4B0A] font-bold">03</span>
+                  <span className="text-sm uppercase tracking-[3px] text-[#1F1A14] font-bold">03</span>
                   <h2 className="font-serif font-normal text-[clamp(2rem,4vw,3.5rem)] text-[var(--foreground)] tracking-tighter text-center leading-none">
                     {study.researchSectionTitle || "Research & Analysis"}
                   </h2>
@@ -1306,8 +1285,8 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
                  </div>
                )}
                {study.researchQuote && (
-                 <div className="w-full max-w-[800px] mx-auto mb-16 relative p-8 md:p-12 rounded-3xl bg-[var(--section-bg-alt)] border-l-[6px] border-[#CC0000] shadow-[0_20px_40px_rgba(0,0,0,0.05)]">
-                   <div className="absolute top-4 left-6 text-[#CC0000] opacity-20 font-serif text-8xl leading-none">"</div>
+                 <div className="w-full max-w-[800px] mx-auto mb-16 relative p-8 md:p-12 rounded-3xl bg-[var(--section-bg-alt)] border-l-[6px] border-[#1F1A14] shadow-[0_20px_40px_rgba(0,0,0,0.05)]">
+                   <div className="absolute top-4 left-6 text-[#1F1A14] opacity-20 font-serif text-8xl leading-none">"</div>
                    <p className="relative z-10 text-[1.2rem] md:text-[1.5rem] font-serif text-[var(--foreground)] leading-relaxed italic text-center px-4 md:px-8">
                      {study.researchQuote}
                    </p>
@@ -1316,9 +1295,9 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
                
                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                  {study.researchItems.map((item, idx) => (
-                   <div key={item.title} className="reveal relative p-8 rounded-2xl bg-[var(--glass-bg)] backdrop-blur-md text-[var(--foreground)] shadow-[0_10px_30px_rgba(0,0,0,0.1)] border border-[var(--glass-border)] group hover:border-[#BF4B0A]/50 transition-all duration-300 hover:-translate-y-2">
+                   <div key={item.title} className="reveal relative p-8 rounded-2xl bg-[var(--glass-bg)] backdrop-blur-md text-[var(--foreground)] shadow-[0_10px_30px_rgba(0,0,0,0.1)] border border-[var(--glass-border)] group hover:border-[#1F1A14]/50 transition-all duration-300 hover:-translate-y-2">
                      <div className="flex items-center gap-4 mb-4">
-                        <div className="w-10 h-10 rounded-full flex items-center justify-center bg-[#BF4B0A]/10 text-[#BF4B0A] font-bold text-sm">
+                        <div className="w-10 h-10 rounded-full flex items-center justify-center bg-[#1F1A14]/10 text-[#FFFFFF] font-bold text-sm">
                            0{idx + 1}
                         </div>
                         <h4 className="text-[1.1rem] font-bold text-[var(--foreground)] group-hover:text-[#BF4B0A] transition-colors">{item.title}</h4>
@@ -1336,7 +1315,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
           <section className="w-full px-4 md:px-8 xl:px-12 py-20" style={{ backgroundColor: "var(--background)", borderTop: "1px solid var(--border)" }}>
              <div className="reveal relative w-full max-w-[1100px] mx-auto">
                <div className="reveal w-full flex justify-center items-center gap-4 mb-16">
-                  <span className="text-sm uppercase tracking-[3px] text-[#BF4B0A] font-bold">04</span>
+                  <span className="text-sm uppercase tracking-[3px] text-[#1F1A14] font-bold">04</span>
                   <h2 className="font-serif font-normal text-[clamp(2rem,4vw,3.5rem)] text-[var(--foreground)] tracking-tighter text-center leading-none">
                     {study.rolesSectionTitle || "Role-Based Workflow"}
                   </h2>
@@ -1345,17 +1324,17 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
                <div className="relative w-full max-w-[1100px] mx-auto">
                   <div className="flex flex-wrap justify-center items-stretch gap-6">
                      {study.userRoles.map((role, idx) => (
-                        <div key={role.role} className="reveal relative p-6 rounded-2xl bg-[var(--glass-bg)] backdrop-blur-md text-[var(--foreground)] shadow-[0_10px_30px_rgba(0,0,0,0.1)] border border-[var(--glass-border)] group transition-all duration-300 hover:shadow-[0_20px_40px_rgba(0,0,0,0.2)] hover:-translate-y-2 hover:border-[#BF4B0A]/50 flex flex-col flex-1 min-w-[280px] max-w-[350px]">
-                           <div className="text-[#A0A83C] font-serif text-4xl italic opacity-20 absolute top-4 right-6 pointer-events-none group-hover:opacity-50 transition-opacity duration-300">
+                        <div key={role.role} className="reveal relative p-6 rounded-2xl bg-[var(--glass-bg)] backdrop-blur-md text-[var(--foreground)] shadow-[0_10px_30px_rgba(0,0,0,0.1)] border border-[var(--glass-border)] group transition-all duration-300 hover:shadow-[0_20px_40px_rgba(0,0,0,0.2)] hover:-translate-y-2 hover:border-[#1F1A14]/50 flex flex-col flex-1 min-w-[280px] max-w-[350px]">
+                           <div className="text-[#5E554C] font-serif text-4xl italic opacity-20 absolute top-4 right-6 pointer-events-none group-hover:opacity-50 transition-opacity duration-300">
                               {(idx + 1).toString().padStart(2, '0')}
                            </div>
-                           <h4 className="text-[1.1rem] font-bold text-[#BF4B0A] mb-3 pr-8">{role.role}</h4>
+                           <h4 className="text-[1.1rem] font-bold text-[#1F1A14] mb-3 pr-8">{role.role}</h4>
                            <p className="text-[0.9rem] text-[var(--text-muted)] leading-relaxed flex-grow">{role.desc}</p>
                            
                            {/* Small connected node indicator to imply pipeline */}
                            <div className="mt-4 flex items-center gap-2">
-                             <div className="w-2 h-2 rounded-full bg-[#BF4B0A] opacity-50 group-hover:opacity-100 transition-opacity" />
-                             <div className="flex-grow h-[1px] bg-gradient-to-r from-[#BF4B0A]/30 to-transparent" />
+                             <div className="w-2 h-2 rounded-full bg-[#1F1A14] opacity-50 group-hover:opacity-100 transition-opacity" />
+                             <div className="flex-grow h-[1px] bg-gradient-to-r from-[#1F1A14]/30 to-transparent" />
                            </div>
                         </div>
                      ))}
@@ -1369,7 +1348,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
           <section className="w-full px-4 md:px-8 xl:px-12 py-20" style={{ backgroundColor: "var(--background)", borderTop: "1px solid var(--border)" }}>
              <div className="reveal relative w-full max-w-[1100px] mx-auto">
                <div className="reveal w-full flex flex-col justify-center items-center gap-2 mb-16">
-                  <span className="text-sm uppercase tracking-[3px] text-[#BF4B0A] font-bold">05</span>
+                  <span className="text-sm uppercase tracking-[3px] text-[#1F1A14] font-bold">05</span>
                   <h2 className="font-serif font-normal text-[clamp(2rem,4vw,3.5rem)] text-[var(--foreground)] tracking-tighter text-center leading-none">
                     From Findings to Decisions
                   </h2>
@@ -1377,7 +1356,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
                
                <div className="flex flex-col gap-8">
                  {study.designDecisions.map((decision, idx) => (
-                   <div key={idx} className="reveal bg-[var(--section-bg-alt)] border border-[var(--border)] rounded-2xl p-8 flex flex-col md:flex-row gap-8 items-start hover:border-[#BF4B0A]/50 transition-colors duration-300">
+                   <div key={idx} className="reveal bg-[var(--section-bg-alt)] border border-[var(--border)] rounded-2xl p-8 flex flex-col md:flex-row gap-8 items-start hover:border-[#1F1A14]/50 transition-colors duration-300">
                      <div className="w-full md:w-[30%]">
                        <h3 className="text-xl font-bold text-[var(--foreground)] leading-tight">{decision.title}</h3>
                      </div>
@@ -1398,7 +1377,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
           <section className="w-full px-4 md:px-8 xl:px-12 py-20" style={{ backgroundColor: "var(--section-bg-alt)", borderTop: "1px solid var(--border)" }}>
              <div className="reveal relative w-full max-w-[1100px] mx-auto">
                <div className="reveal w-full flex flex-col justify-center items-center gap-2 mb-16">
-                  <span className="text-sm uppercase tracking-[3px] text-[#BF4B0A] font-bold">MEET THE BUYERS</span>
+                  <span className="text-sm uppercase tracking-[3px] text-[#1F1A14] font-bold">MEET THE BUYERS</span>
                   <h2 className="font-serif font-normal text-[clamp(2rem,4vw,3.5rem)] text-[var(--foreground)] tracking-tighter text-center leading-none">
                     User Personas
                   </h2>
@@ -1415,9 +1394,9 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
                               <img src={persona.photo} alt={persona.name} className="w-full h-full object-cover" />
                            </div>
                            <h3 className="text-[1.75rem] font-bold sans-serif mb-1 text-[var(--foreground)]">{persona.name}</h3>
-                           <p className="text-[1rem] font-medium text-[#BF4B0A] mb-1">Age {persona.age} • {persona.role}</p>
+                           <p className="text-[1rem] font-medium text-[#1F1A14] mb-1">Age {persona.age} • {persona.role}</p>
                            <p className="text-[0.95rem] text-[var(--text-muted)] mb-8">{persona.businessType}</p>
-                           <div className="w-full text-left pl-4 border-l-[3px] border-[#BF4B0A] mt-auto">
+                           <div className="w-full text-left pl-4 border-l-[3px] border-[#1F1A14] mt-auto">
                               <p className="text-[0.95rem] md:text-[1.05rem] text-[var(--text-muted)] italic leading-relaxed">
                                  "{persona.quote}"
                               </p>
@@ -1431,23 +1410,23 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                               <div>
                                  <div className="flex items-center gap-3 mb-4">
-                                    <div className="w-8 h-8 rounded-full bg-[#A0A83C]/20 flex items-center justify-center text-[#A0A83C] font-bold text-sm">✓</div>
+                                    <div className="w-8 h-8 rounded-full bg-[#1F1A14]/20 flex items-center justify-center text-[#FFFFFF] font-bold text-sm">✓</div>
                                     <h4 className="text-[1.15rem] font-bold text-[var(--foreground)] tracking-wide">Goals</h4>
                                  </div>
                                  <ul className="list-none flex flex-col gap-3">
                                     {persona.goals.map((item, idx) => (
-                                       <li key={idx} className="text-[0.95rem] text-[var(--text-muted)] leading-relaxed relative pl-5 before:content-['•'] before:absolute before:left-0 before:text-[#A0A83C]">{item}</li>
+                                       <li key={idx} className="text-[0.95rem] text-[var(--text-muted)] leading-relaxed relative pl-5 before:content-['•'] before:absolute before:left-0 before:text-[#5E554C]">{item}</li>
                                     ))}
                                  </ul>
                               </div>
                               <div>
                                  <div className="flex items-center gap-3 mb-4">
-                                    <div className="w-8 h-8 rounded-full bg-[#E53935]/20 flex items-center justify-center text-[#E53935] font-bold text-sm">!</div>
+                                    <div className="w-8 h-8 rounded-full bg-[#1F1A14]/20 flex items-center justify-center text-[#FFFFFF] font-bold text-sm">!</div>
                                     <h4 className="text-[1.15rem] font-bold text-[var(--foreground)] tracking-wide">Frustrations</h4>
                                  </div>
                                  <ul className="list-none flex flex-col gap-3">
                                     {persona.frustrations.map((item, idx) => (
-                                       <li key={idx} className="text-[0.95rem] text-[var(--text-muted)] leading-relaxed relative pl-5 before:content-['•'] before:absolute before:left-0 before:text-[#E53935]">{item}</li>
+                                       <li key={idx} className="text-[0.95rem] text-[var(--text-muted)] leading-relaxed relative pl-5 before:content-['•'] before:absolute before:left-0 before:text-[#1F1A14]">{item}</li>
                                     ))}
                                  </ul>
                               </div>
@@ -1457,23 +1436,23 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                               <div>
                                  <div className="flex items-center gap-3 mb-4">
-                                    <div className="w-8 h-8 rounded-full bg-[#BF4B0A]/20 flex items-center justify-center text-[#BF4B0A] font-bold text-sm">↻</div>
+                                    <div className="w-8 h-8 rounded-full bg-[#1F1A14]/20 flex items-center justify-center text-[#FFFFFF] font-bold text-sm">↻</div>
                                     <h4 className="text-[1.15rem] font-bold text-[var(--foreground)] tracking-wide">Behaviors</h4>
                                  </div>
                                  <ul className="list-none flex flex-col gap-3">
                                     {persona.behaviors.map((item, idx) => (
-                                       <li key={idx} className="text-[0.95rem] text-[var(--text-muted)] leading-relaxed relative pl-5 before:content-['•'] before:absolute before:left-0 before:text-[#BF4B0A]">{item}</li>
+                                       <li key={idx} className="text-[0.95rem] text-[var(--text-muted)] leading-relaxed relative pl-5 before:content-['•'] before:absolute before:left-0 before:text-[#1F1A14]">{item}</li>
                                     ))}
                                  </ul>
                               </div>
                               <div>
                                  <div className="flex items-center gap-3 mb-4">
-                                    <div className="w-8 h-8 rounded-full bg-[#6FBFAE]/20 flex items-center justify-center text-[#6FBFAE] font-bold text-sm">✦</div>
+                                    <div className="w-8 h-8 rounded-full bg-[#1F1A14]/20 flex items-center justify-center text-[#FFFFFF] font-bold text-sm">✦</div>
                                     <h4 className="text-[1.15rem] font-bold text-[var(--foreground)] tracking-wide">Needs from Platform</h4>
                                  </div>
                                  <ul className="list-none flex flex-col gap-3">
                                     {persona.needs.map((item, idx) => (
-                                       <li key={idx} className="text-[0.95rem] text-[var(--text-muted)] leading-relaxed relative pl-5 before:content-['•'] before:absolute before:left-0 before:text-[#6FBFAE]">{item}</li>
+                                       <li key={idx} className="text-[0.95rem] text-[var(--text-muted)] leading-relaxed relative pl-5 before:content-['•'] before:absolute before:left-0 before:text-[#5E554C]">{item}</li>
                                     ))}
                                  </ul>
                               </div>
@@ -1493,7 +1472,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
           <section className="w-full px-4 md:px-8 xl:px-12 py-20" style={{ backgroundColor: "var(--background)", borderTop: "1px solid var(--border)" }}>
              <div className="reveal relative w-full max-w-[1100px] mx-auto">
                <div className="reveal w-full flex flex-col justify-center items-center gap-2 mb-16">
-                  <span className="text-sm uppercase tracking-[3px] text-[#BF4B0A] font-bold">ARCHITECTURE</span>
+                  <span className="text-sm uppercase tracking-[3px] text-[#1F1A14] font-bold">ARCHITECTURE</span>
                   <h2 className="font-serif font-normal text-[clamp(2rem,4vw,3.5rem)] text-[var(--foreground)] tracking-tighter text-center leading-none">
                     User Flow
                   </h2>
@@ -1510,7 +1489,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
           <section className="w-full px-4 md:px-8 xl:px-12 py-20" style={{ backgroundColor: "var(--section-bg-alt)", borderTop: "1px solid var(--border)" }}>
              <div className="reveal relative w-full max-w-[1100px] mx-auto">
                <div className="reveal w-full flex flex-col justify-center items-center gap-2 mb-16">
-                  <span className="text-sm uppercase tracking-[3px] text-[#BF4B0A] font-bold">ONBOARDING</span>
+                  <span className="text-sm uppercase tracking-[3px] text-[#1F1A14] font-bold">ONBOARDING</span>
                   <h2 className="font-serif font-normal text-[clamp(2rem,4vw,3.5rem)] text-[var(--foreground)] tracking-tighter text-center leading-none">
                     Onboarding for Three Different Roles
                   </h2>
@@ -1526,16 +1505,16 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
                </div>
 
                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                 <div className="reveal relative p-8 rounded-2xl bg-[var(--glass-bg)] backdrop-blur-md text-[var(--foreground)] shadow-[0_10px_30px_rgba(0,0,0,0.1)] border border-[var(--glass-border)] group hover:border-[#4C9A8A]/50 transition-all duration-300">
-                    <h4 className="text-[1.1rem] font-bold text-[var(--foreground)] mb-2 group-hover:text-[#4C9A8A] transition-colors">Role-Based Signup</h4>
+                 <div className="reveal relative p-8 rounded-2xl bg-[var(--glass-bg)] backdrop-blur-md text-[var(--foreground)] shadow-[0_10px_30px_rgba(0,0,0,0.1)] border border-[var(--glass-border)] group hover:border-[#1F1A14]/50 transition-all duration-300">
+                    <h4 className="text-[1.1rem] font-bold text-[var(--foreground)] mb-2 group-hover:text-[#BF4B0A] transition-colors">Role-Based Signup</h4>
                     <p className="text-[0.95rem] text-[var(--text-muted)] leading-relaxed">Manufacturer, vendor, or buyer: each path leads to a tailored onboarding flow rather than one generic form.</p>
                  </div>
-                 <div className="reveal relative p-8 rounded-2xl bg-[var(--glass-bg)] backdrop-blur-md text-[var(--foreground)] shadow-[0_10px_30px_rgba(0,0,0,0.1)] border border-[var(--glass-border)] group hover:border-[#4C9A8A]/50 transition-all duration-300">
-                    <h4 className="text-[1.1rem] font-bold text-[var(--foreground)] mb-2 group-hover:text-[#4C9A8A] transition-colors">Business Verification Upfront</h4>
+                 <div className="reveal relative p-8 rounded-2xl bg-[var(--glass-bg)] backdrop-blur-md text-[var(--foreground)] shadow-[0_10px_30px_rgba(0,0,0,0.1)] border border-[var(--glass-border)] group hover:border-[#1F1A14]/50 transition-all duration-300">
+                    <h4 className="text-[1.1rem] font-bold text-[var(--foreground)] mb-2 group-hover:text-[#BF4B0A] transition-colors">Business Verification Upfront</h4>
                     <p className="text-[0.95rem] text-[var(--text-muted)] leading-relaxed">GSTIN and business details are captured during registration, not buried in settings — because every transaction on the platform is a high-value B2B commitment.</p>
                  </div>
-                 <div className="reveal relative p-8 rounded-2xl bg-[var(--glass-bg)] backdrop-blur-md text-[var(--foreground)] shadow-[0_10px_30px_rgba(0,0,0,0.1)] border border-[var(--glass-border)] group hover:border-[#4C9A8A]/50 transition-all duration-300">
-                    <h4 className="text-[1.1rem] font-bold text-[var(--foreground)] mb-2 group-hover:text-[#4C9A8A] transition-colors">OTP-Based Trust</h4>
+                 <div className="reveal relative p-8 rounded-2xl bg-[var(--glass-bg)] backdrop-blur-md text-[var(--foreground)] shadow-[0_10px_30px_rgba(0,0,0,0.1)] border border-[var(--glass-border)] group hover:border-[#1F1A14]/50 transition-all duration-300">
+                    <h4 className="text-[1.1rem] font-bold text-[var(--foreground)] mb-2 group-hover:text-[#BF4B0A] transition-colors">OTP-Based Trust</h4>
                     <p className="text-[0.95rem] text-[var(--text-muted)] leading-relaxed">Email or WhatsApp OTP verification keeps onboarding fast without sacrificing account security.</p>
                  </div>
                </div>
@@ -1560,7 +1539,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
           <section className="w-full px-4 md:px-8 xl:px-12 py-20" style={{ backgroundColor: "var(--section-bg-alt)", borderTop: "1px solid var(--border)" }}>
              <div className="reveal relative w-full max-w-[1100px] mx-auto">
                <div className="reveal w-full flex justify-center items-center gap-4 mb-16">
-              <span className="text-sm uppercase tracking-[3px] text-[#BF4B0A] font-bold">03</span>
+              <span className="text-sm uppercase tracking-[3px] text-[#1F1A14] font-bold">03</span>
               <h2 className="font-serif font-normal text-[clamp(2rem,4vw,3.5rem)] text-[var(--foreground)] tracking-tighter text-center leading-none">
                 Heuristic Evaluation
               </h2>
@@ -1577,12 +1556,12 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
                     {/* Left Column */}
                     <div className="flex flex-col justify-around gap-12 text-left w-[28%]">
                        {[study.heuristics[0], study.heuristics[2]].map((h, idx) => (
-                         <div key={h.title} className="reveal relative p-5 rounded-2xl bg-[var(--glass-bg)] backdrop-blur-md text-[var(--foreground)] shadow-[0_10px_30px_rgba(0,0,0,0.1)] border border-[var(--glass-border)] group transition-all duration-300 hover:shadow-[0_20px_40px_rgba(0,0,0,0.2)] hover:-translate-y-2 hover:border-[#BF4B0A]/50">
+                         <div key={h.title} className="reveal relative p-5 rounded-2xl bg-[var(--glass-bg)] backdrop-blur-md text-[var(--foreground)] shadow-[0_10px_30px_rgba(0,0,0,0.1)] border border-[var(--glass-border)] group transition-all duration-300 hover:shadow-[0_20px_40px_rgba(0,0,0,0.2)] hover:-translate-y-2 hover:border-[#1F1A14]/50">
                            <div className="flex items-center justify-between mb-2">
-                             <div className="text-[#BF4B0A] font-bold text-[0.7rem] uppercase tracking-wider">{h.heuristic}</div>
+                             <div className="text-[#1F1A14] font-bold text-[0.7rem] uppercase tracking-wider">{h.heuristic}</div>
                              {h.severity && (
                                <div className="flex items-center gap-1.5">
-                                 <div className={`w-2 h-2 rounded-full ${h.severity === 'High' ? 'bg-[#E53935]' : h.severity === 'Medium' ? 'bg-[#FB8C00]' : 'bg-[#A0A83C]'}`} />
+                                 <div className={`w-2 h-2 rounded-full ${h.severity === 'High' ? 'bg-[#1F1A14]' : h.severity === 'Medium' ? 'bg-[#1F1A14]' : 'bg-[#1F1A14]'}`} />
                                  <span className="text-[0.6rem] uppercase tracking-widest text-[var(--text-muted)]">{h.severity}</span>
                                </div>
                              )}
@@ -1590,9 +1569,9 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
                            <h4 className="text-[1rem] font-bold text-[var(--foreground)] mb-2 group-hover:text-[#BF4B0A] transition-colors">{h.title}</h4>
                            <p className="text-[0.85rem] text-[var(--text-muted)] leading-relaxed">{h.desc}</p>
                            
-                           <div className="absolute top-1/2 -right-8 w-8 border-t-2 border-[var(--border)] border-dashed -z-10 group-hover:border-[#BF4B0A] transition-colors duration-300">
-                             <div className="absolute -top-[5px] -right-[4px] w-0 h-0 border-t-[5px] border-t-transparent border-b-[5px] border-b-transparent border-l-[6px] border-l-[var(--border)] group-hover:border-l-[#BF4B0A] transition-colors duration-300" />
-                             <div className="absolute -top-[4px] left-0 w-2 h-2 rounded-full bg-[#BF4B0A]" />
+                           <div className="absolute top-1/2 -right-8 w-8 border-t-2 border-[var(--border)] border-dashed -z-10 group-hover:border-[#1F1A14] transition-colors duration-300">
+                             <div className="absolute -top-[5px] -right-[4px] w-0 h-0 border-t-[5px] border-t-transparent border-b-[5px] border-b-transparent border-l-[6px] border-l-[var(--border)] group-hover:border-l-[#1F1A14] transition-colors duration-300" />
+                             <div className="absolute -top-[4px] left-0 w-2 h-2 rounded-full bg-[#1F1A14]" />
                            </div>
                          </div>
                        ))}
@@ -1600,18 +1579,18 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
                     
                     {/* Center Image */}
                     <div className="relative w-[44%] flex-shrink-0 z-20 flex items-center">
-                       <img src={study.beforeImage} alt="Heuristic Evaluation" className="w-full h-auto rounded-[16px] border-[4px] border-[#3A362C] shadow-[0_30px_60px_rgba(0,0,0,0.8)]" />
+                       <img src={study.beforeImage} alt="Heuristic Evaluation" className="w-full h-auto rounded-[16px] border-[4px] border-[#D3E3EC] shadow-[0_30px_60px_rgba(0,0,0,0.8)]" />
                     </div>
                     
                     {/* Right Column */}
                     <div className="flex flex-col justify-center gap-12 text-left w-[28%]">
                        {[study.heuristics[1]].map((h, idx) => (
-                         <div key={h.title} className="reveal relative p-5 rounded-2xl bg-[var(--glass-bg)] backdrop-blur-md text-[var(--foreground)] shadow-[0_10px_30px_rgba(0,0,0,0.1)] border border-[var(--glass-border)] group transition-all duration-300 hover:shadow-[0_20px_40px_rgba(0,0,0,0.2)] hover:-translate-y-2 hover:border-[#BF4B0A]/50">
+                         <div key={h.title} className="reveal relative p-5 rounded-2xl bg-[var(--glass-bg)] backdrop-blur-md text-[var(--foreground)] shadow-[0_10px_30px_rgba(0,0,0,0.1)] border border-[var(--glass-border)] group transition-all duration-300 hover:shadow-[0_20px_40px_rgba(0,0,0,0.2)] hover:-translate-y-2 hover:border-[#1F1A14]/50">
                            <div className="flex items-center justify-between mb-2">
-                             <div className="text-[#BF4B0A] font-bold text-[0.7rem] uppercase tracking-wider">{h.heuristic}</div>
+                             <div className="text-[#1F1A14] font-bold text-[0.7rem] uppercase tracking-wider">{h.heuristic}</div>
                              {h.severity && (
                                <div className="flex items-center gap-1.5">
-                                 <div className={`w-2 h-2 rounded-full ${h.severity === 'High' ? 'bg-[#E53935]' : h.severity === 'Medium' ? 'bg-[#FB8C00]' : 'bg-[#A0A83C]'}`} />
+                                 <div className={`w-2 h-2 rounded-full ${h.severity === 'High' ? 'bg-[#1F1A14]' : h.severity === 'Medium' ? 'bg-[#1F1A14]' : 'bg-[#1F1A14]'}`} />
                                  <span className="text-[0.6rem] uppercase tracking-widest text-[var(--text-muted)]">{h.severity}</span>
                                </div>
                              )}
@@ -1619,9 +1598,9 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
                            <h4 className="text-[1rem] font-bold text-[var(--foreground)] mb-2 group-hover:text-[#BF4B0A] transition-colors">{h.title}</h4>
                            <p className="text-[0.85rem] text-[var(--text-muted)] leading-relaxed">{h.desc}</p>
                            
-                           <div className="absolute top-1/2 -left-8 w-8 border-t-2 border-[var(--border)] border-dashed -z-10 group-hover:border-[#BF4B0A] transition-colors duration-300">
-                             <div className="absolute -top-[5px] -left-[4px] w-0 h-0 border-t-[5px] border-t-transparent border-b-[5px] border-b-transparent border-r-[6px] border-r-[var(--border)] group-hover:border-r-[#BF4B0A] transition-colors duration-300" />
-                             <div className="absolute -top-[4px] right-0 w-2 h-2 rounded-full bg-[#BF4B0A]" />
+                           <div className="absolute top-1/2 -left-8 w-8 border-t-2 border-[var(--border)] border-dashed -z-10 group-hover:border-[#1F1A14] transition-colors duration-300">
+                             <div className="absolute -top-[5px] -left-[4px] w-0 h-0 border-t-[5px] border-t-transparent border-b-[5px] border-b-transparent border-r-[6px] border-r-[var(--border)] group-hover:border-r-[#1F1A14] transition-colors duration-300" />
+                             <div className="absolute -top-[4px] right-0 w-2 h-2 rounded-full bg-[#1F1A14]" />
                            </div>
                          </div>
                        ))}
@@ -1631,18 +1610,18 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
 
                {/* Mobile Layout */}
                <div className="lg:hidden flex flex-col gap-8 mt-10">
-                 <div className="relative w-full rounded-[12px] border-[2px] border-[#3A362C] overflow-hidden mb-6">
+                 <div className="relative w-full rounded-[12px] border-[2px] border-[#D3E3EC] overflow-hidden mb-6">
                    <img src={study.beforeImage} alt="Heuristic Evaluation" className="w-full h-auto block" />
                  </div>
                  
                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                    {study.heuristics.map((h, i) => (
-                     <div key={h.title} className="p-5 rounded-2xl bg-[#1D1B16] border border-[#BF4B0A]/30 shadow-lg">
+                     <div key={h.title} className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#1F1A14]/30 shadow-lg">
                        <div className="flex items-center justify-between mb-2">
-                         <div className="text-[#BF4B0A] font-bold text-[0.7rem] uppercase tracking-wider">{h.heuristic}</div>
+                         <div className="text-[#1F1A14] font-bold text-[0.7rem] uppercase tracking-wider">{h.heuristic}</div>
                          {h.severity && (
                            <div className="flex items-center gap-1.5">
-                             <div className={`w-2 h-2 rounded-full ${h.severity === 'High' ? 'bg-[#E53935]' : h.severity === 'Medium' ? 'bg-[#FB8C00]' : 'bg-[#A0A83C]'}`} />
+                             <div className={`w-2 h-2 rounded-full ${h.severity === 'High' ? 'bg-[#1F1A14]' : h.severity === 'Medium' ? 'bg-[#1F1A14]' : 'bg-[#1F1A14]'}`} />
                              <span className="text-[0.6rem] uppercase tracking-widest text-[var(--text-muted)]">{h.severity}</span>
                            </div>
                          )}
@@ -1663,13 +1642,13 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
             <div className="reveal w-full max-w-[1100px] mx-auto">
               {study.componentsSectionTitle && (
                 <div className="reveal w-full flex justify-center items-center gap-4 mb-16">
-              <span className="text-sm uppercase tracking-[3px] text-[#BF4B0A] font-bold">04</span>
+              <span className="text-sm uppercase tracking-[3px] text-[#1F1A14] font-bold">04</span>
               <h2 className="font-serif font-normal text-[clamp(2rem,4vw,3.5rem)] text-[var(--foreground)] tracking-tighter text-center leading-none">
                 {study.componentsSectionTitle}
               </h2>
             </div>
               )}
-              <div style={{ borderRadius: "16px", overflow: "hidden", border: "1px solid rgba(255,255,255,0.1)", boxShadow: "0 25px 50px rgba(0,0,0,0.5)" }}>
+              <div style={{ borderRadius: "16px", overflow: "hidden", border: "1px solid rgba(31,26,20,0.14)", boxShadow: "0 25px 50px rgba(31,26,20,0.16)" }}>
                 <img src={study.componentsImage} alt="Design Components" className="w-full h-auto block" />
               </div>
             </div>
@@ -1683,10 +1662,10 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
             <div className="reveal relative w-full max-w-[1100px] mx-auto p-8 lg:p-10 rounded-[40px] overflow-hidden" style={{ backgroundColor: "var(--section-bg-alt)", boxShadow: "inset 0 0 100px rgba(0,0,0,0.1), 0 30px 60px rgba(0,0,0,0.05)" }}>
               
               {/* Crazy Creative Decorative Background Elements */}
-              <div className="absolute top-8 left-8 w-16 h-16 border-t-2 border-l-2 border-[#BF4B0A]/30" />
-              <div className="absolute bottom-8 right-8 w-16 h-16 border-b-2 border-r-2 border-[#A0A83C]/30" />
-              <div className="absolute top-12 right-12 text-[#A0A83C]/10 text-6xl font-serif italic tracking-widest pointer-events-none">LOGIN</div>
-              <div className="absolute bottom-12 left-12 w-32 h-32 rounded-full border border-[#BF4B0A]/10 border-dashed animate-[spin_20s_linear_infinite] pointer-events-none" />
+              <div className="absolute top-8 left-8 w-16 h-16 border-t-2 border-l-2 border-[#1F1A14]/30" />
+              <div className="absolute bottom-8 right-8 w-16 h-16 border-b-2 border-r-2 border-[#1F1A14]/30" />
+              <div className="absolute top-12 right-12 text-[#5E554C]/10 text-6xl font-serif italic tracking-widest pointer-events-none">LOGIN</div>
+              <div className="absolute bottom-12 left-12 w-32 h-32 rounded-full border border-[#1F1A14]/10 border-dashed animate-[spin_20s_linear_infinite] pointer-events-none" />
               
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full pointer-events-none opacity-[0.03]">
                 <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
@@ -1703,7 +1682,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full blur-[120px] opacity-20 pointer-events-none" style={{ background: "radial-gradient(circle, #BF4B0A 0%, transparent 70%)" }} />
 
               <div className="reveal w-full flex justify-center items-center gap-4 mb-16">
-              <span className="text-sm uppercase tracking-[3px] text-[#BF4B0A] font-bold">05</span>
+              <span className="text-sm uppercase tracking-[3px] text-[#1F1A14] font-bold">05</span>
               <h2 className="font-serif font-normal text-[clamp(2rem,4vw,3.5rem)] text-[var(--foreground)] tracking-tighter text-center leading-none">
                 Login Experience
               </h2>
@@ -1715,18 +1694,18 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
                  {/* Left Column (2 features) */}
                  <div className="flex flex-col justify-center gap-6 text-left w-[30%]">
                    {[study.loginFeatures[0], study.loginFeatures[1]].map((f, i) => (
-                     <div key={f.title} className="reveal relative p-5 rounded-2xl bg-[var(--glass-bg)] backdrop-blur-md text-[var(--foreground)] shadow-[0_10px_30px_rgba(0,0,0,0.1)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.2)] border border-[var(--glass-border)] group hover:border-[#BF4B0A]/50 z-10">
+                     <div key={f.title} className="reveal relative p-5 rounded-2xl bg-[var(--glass-bg)] backdrop-blur-md text-[var(--foreground)] shadow-[0_10px_30px_rgba(0,0,0,0.1)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.2)] border border-[var(--glass-border)] group hover:border-[#1F1A14]/50 z-10">
                        <div className="flex items-start gap-3 mb-1">
-                          <span className="text-[#A0A83C] font-serif text-xl italic pt-[2px]">{(i + 1).toString().padStart(2, '0')}</span>
+                          <span className="text-[#5E554C] font-serif text-xl italic pt-[2px]">{(i + 1).toString().padStart(2, '0')}</span>
                           <h4 className="text-[0.95rem] font-bold uppercase tracking-wider text-[var(--foreground)] mt-1 group-hover:text-[#BF4B0A] transition-colors">{f.title}</h4>
                        </div>
                        <p className="text-[0.85rem] text-[var(--text-muted)] pl-[34px] leading-relaxed">{f.desc}</p>
                        
                        {/* Arrow pointing right */}
                        <svg className="absolute top-1/2 -right-[32px] w-[32px] h-[30px] -translate-y-1/2 overflow-visible -z-10" fill="none">
-                           <path d="M 0 15 L 20 15" stroke="#BF4B0A" strokeWidth="2" strokeDasharray="4 4" className="opacity-40 group-hover:opacity-100 group-hover:animate-dash transition-opacity duration-300" />
-                           <polygon points="18,10 28,15 18,20" fill="#BF4B0A" className="opacity-40 group-hover:opacity-100 group-hover:animate-dash transition-opacity duration-300" />
-                           <circle cx="0" cy="15" r="4" fill="#A0A83C" />
+                           <path d="M 0 15 L 20 15" stroke="#1F1A14" strokeWidth="2" strokeDasharray="4 4" className="opacity-40 group-hover:opacity-100 group-hover:animate-dash transition-opacity duration-300" />
+                           <polygon points="18,10 28,15 18,20" fill="#1F1A14" className="opacity-40 group-hover:opacity-100 group-hover:animate-dash transition-opacity duration-300" />
+                           <circle cx="0" cy="15" r="4" fill="#1F1A14" />
                        </svg>
                      </div>
                    ))}
@@ -1742,18 +1721,18 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
                  {/* Right Column (2 features) */}
                  <div className="flex flex-col justify-center gap-6 text-left w-[30%]">
                    {[study.loginFeatures[2], study.loginFeatures[3]].map((f, i) => (
-                     <div key={f.title} className="reveal relative p-5 rounded-2xl bg-[var(--glass-bg)] backdrop-blur-md text-[var(--foreground)] shadow-[0_10px_30px_rgba(0,0,0,0.1)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.2)] border border-[var(--glass-border)] group hover:border-[#BF4B0A]/50 z-10">
+                     <div key={f.title} className="reveal relative p-5 rounded-2xl bg-[var(--glass-bg)] backdrop-blur-md text-[var(--foreground)] shadow-[0_10px_30px_rgba(0,0,0,0.1)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.2)] border border-[var(--glass-border)] group hover:border-[#1F1A14]/50 z-10">
                        <div className="flex items-start gap-3 mb-1">
-                          <span className="text-[#A0A83C] font-serif text-xl italic pt-[2px]">{(i + 3).toString().padStart(2, '0')}</span>
+                          <span className="text-[#5E554C] font-serif text-xl italic pt-[2px]">{(i + 3).toString().padStart(2, '0')}</span>
                           <h4 className="text-[0.95rem] font-bold uppercase tracking-wider text-[var(--foreground)] mt-1 group-hover:text-[#BF4B0A] transition-colors">{f.title}</h4>
                        </div>
                        <p className="text-[0.85rem] text-[var(--text-muted)] pl-[34px] leading-relaxed">{f.desc}</p>
                        
                        {/* Arrow pointing left */}
                        <svg className="absolute top-1/2 -left-[32px] w-[32px] h-[30px] -translate-y-1/2 overflow-visible -z-10" fill="none">
-                           <path d="M 32 15 L 14 15" stroke="#BF4B0A" strokeWidth="2" strokeDasharray="4 4" className="opacity-40 group-hover:opacity-100 group-hover:animate-dash transition-opacity duration-300" />
-                           <polygon points="16,10 6,15 16,20" fill="#BF4B0A" className="opacity-40 group-hover:opacity-100 group-hover:animate-dash transition-opacity duration-300" />
-                           <circle cx="64" cy="15" r="4" fill="#A0A83C" />
+                           <path d="M 32 15 L 14 15" stroke="#1F1A14" strokeWidth="2" strokeDasharray="4 4" className="opacity-40 group-hover:opacity-100 group-hover:animate-dash transition-opacity duration-300" />
+                           <polygon points="16,10 6,15 16,20" fill="#1F1A14" className="opacity-40 group-hover:opacity-100 group-hover:animate-dash transition-opacity duration-300" />
+                           <circle cx="64" cy="15" r="4" fill="#1F1A14" />
                        </svg>
                      </div>
                    ))}
@@ -1763,15 +1742,15 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
 
               {/* Mobile Layout */}
               <div className="lg:hidden flex flex-col gap-8 mt-10 relative z-10">
-                 <div className="relative w-full rounded-[12px] border-[2px] border-[#3A362C] overflow-hidden mb-6 max-w-[400px] mx-auto shadow-2xl">
+                 <div className="relative w-full rounded-[12px] border-[2px] border-[#D3E3EC] overflow-hidden mb-6 max-w-[400px] mx-auto shadow-2xl">
                    <img src={study.loginImage} alt="Login Interface" className="w-full h-auto block" />
                  </div>
                  
                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                    {study.loginFeatures.map((f, i) => (
-                     <div key={f.title} className="p-5 rounded-2xl bg-[#1D1B16] border border-[#A0A83C]/20 shadow-lg group hover:border-[#BF4B0A]/50 transition-colors">
+                     <div key={f.title} className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#1F1A14]/20 shadow-lg group hover:border-[#1F1A14]/50 transition-colors">
                        <div className="flex items-start gap-3 mb-1">
-                          <span className="text-[#A0A83C] font-serif text-xl italic pt-[2px]">{(i + 1).toString().padStart(2, '0')}</span>
+                          <span className="text-[#5E554C] font-serif text-xl italic pt-[2px]">{(i + 1).toString().padStart(2, '0')}</span>
                           <h4 className="text-[0.95rem] font-bold uppercase tracking-wider text-[var(--foreground)] mt-1 group-hover:text-[#BF4B0A] transition-colors">{f.title}</h4>
                        </div>
                        <p className="text-[0.85rem] text-[var(--text-muted)] pl-[34px] leading-relaxed">{f.desc}</p>
@@ -1790,7 +1769,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
             <div className="w-full max-w-[1100px] mx-auto">
               <div className="reveal w-full flex flex-col items-center mb-16">
                 <div className="flex justify-center items-center gap-4">
-                  <span className="text-sm uppercase tracking-[3px] text-[#BF4B0A] font-bold">08</span>
+                  <span className="text-sm uppercase tracking-[3px] text-[#1F1A14] font-bold">08</span>
                   <h2 className="font-serif font-normal text-[clamp(2rem,4vw,3.5rem)] text-[var(--foreground)] tracking-tighter text-center leading-none">
                     {study.wireframesTitle || "Wireframes"}
                   </h2>
@@ -1831,7 +1810,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
             <div className="w-full max-w-[1100px] mx-auto">
               <div className="reveal w-full flex flex-col items-center mb-16">
                 <div className="flex justify-center items-center gap-4">
-                  <span className="text-sm uppercase tracking-[3px] text-[#BF4B0A] font-bold">{study.id === 'fuso-hawk' ? '06' : '08'}</span>
+                  <span className="text-sm uppercase tracking-[3px] text-[#1F1A14] font-bold">{study.id === 'fuso-hawk' ? '06' : '08'}</span>
                   <h2 className="font-serif font-normal text-[clamp(2rem,4vw,3.5rem)] text-[var(--foreground)] tracking-tighter text-center leading-none">
                     {study.finalUiTitle || "Final UI"}
                   </h2>
@@ -1858,7 +1837,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
                         <div key={idx} className="reveal relative w-full flex flex-col gap-4">
                           {img.heading && (
                             <div className="flex items-center gap-3 px-1">
-                              <span className="w-2.5 h-2.5 rounded-full bg-[#BF4B0A]" />
+                              <span className="w-2.5 h-2.5 rounded-full bg-[#1F1A14]" />
                               <h3 className="font-serif text-2xl md:text-3xl text-[var(--foreground)] tracking-tight">
                                 {img.heading}
                               </h3>
@@ -1925,7 +1904,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
             <section className="w-full px-4 md:px-8 xl:px-12 py-20" style={{ backgroundColor: "var(--background)", borderTop: "1px solid var(--border)" }}>
                <div className="reveal relative w-full max-w-[1100px] mx-auto">
                  <div className="reveal w-full flex flex-col justify-center items-center gap-2 mb-16">
-                    <span className="text-sm uppercase tracking-[3px] text-[#BF4B0A] font-bold">TRACKING</span>
+                    <span className="text-sm uppercase tracking-[3px] text-[#1F1A14] font-bold">TRACKING</span>
                     <h2 className="font-serif font-normal text-[clamp(2rem,4vw,3.5rem)] text-[var(--foreground)] tracking-tighter text-center leading-none">
                       Making the Invisible Visible: Manufacturing Milestones
                     </h2>
@@ -1945,7 +1924,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
             <section className="w-full px-4 md:px-8 xl:px-12 py-20" style={{ backgroundColor: "var(--section-bg-alt)", borderTop: "1px solid var(--border)" }}>
                <div className="reveal relative w-full max-w-[1100px] mx-auto">
                  <div className="reveal w-full flex flex-col justify-center items-center gap-2 mb-16">
-                    <span className="text-sm uppercase tracking-[3px] text-[#BF4B0A] font-bold">CUSTOM REQUESTS</span>
+                    <span className="text-sm uppercase tracking-[3px] text-[#1F1A14] font-bold">CUSTOM REQUESTS</span>
                     <h2 className="font-serif font-normal text-[clamp(2rem,4vw,3.5rem)] text-[var(--foreground)] tracking-tighter text-center leading-none">
                       Designing for the Non-Standard Request
                     </h2>
@@ -1979,7 +1958,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
             <div className="w-full max-w-[1100px] mx-auto">
               <div className="reveal w-full flex flex-col items-center mb-16">
                 <div className="flex justify-center items-center gap-4">
-                  <span className="text-sm uppercase tracking-[3px] text-[#BF4B0A] font-bold">09</span>
+                  <span className="text-sm uppercase tracking-[3px] text-[#1F1A14] font-bold">09</span>
                   <h2 className="font-serif font-normal text-[clamp(2rem,4vw,3.5rem)] text-[var(--foreground)] tracking-tighter text-center leading-none">
                     {study.finalUi2Title || "Final UI - Part 2"}
                   </h2>
@@ -2035,7 +2014,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
           <section className="w-full px-4 md:px-8 xl:px-12 py-20 bg-[var(--background)] border-t border-[var(--border)]">
              <div className="w-full max-w-[1100px] mx-auto">
                <div className="reveal w-full flex flex-col justify-center items-center gap-2 mb-16">
-                  <span className="text-sm uppercase tracking-[3px] text-[#BF4B0A] font-bold">07</span>
+                  <span className="text-sm uppercase tracking-[3px] text-[#1F1A14] font-bold">07</span>
                   <h2 className="font-serif font-normal text-[clamp(2rem,4vw,3.5rem)] text-[var(--foreground)] tracking-tighter text-center leading-none">
                     Outcome & Reflection
                   </h2>
@@ -2045,17 +2024,17 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                    {study.outcomeMetrics.map((metric, idx) => (
                      <div key={idx} className="reveal p-8 rounded-2xl bg-[var(--glass-bg)] border border-[var(--glass-border)] text-center shadow-[0_10px_30px_rgba(0,0,0,0.05)]">
-                       <h3 className="font-serif text-5xl md:text-6xl text-[#BF4B0A] mb-4">{metric.value}</h3>
+                       <h3 className="font-serif text-5xl md:text-6xl text-[#1F1A14] mb-4">{metric.value}</h3>
                        <p className="text-[1.05rem] text-[var(--foreground)] font-medium leading-relaxed">{metric.label}</p>
                      </div>
                    ))}
                  </div>
                  
-                 <div className="reveal w-full p-8 md:p-12 rounded-3xl bg-gradient-to-br from-[var(--section-bg-alt)] to-[var(--background)] border border-[#BF4B0A]/20">
+                 <div className="reveal w-full p-8 md:p-12 rounded-3xl bg-gradient-to-br from-[var(--section-bg-alt)] to-[var(--background)] border border-[#1F1A14]/20">
                    <p className="text-[1.2rem] md:text-[1.5rem] font-serif text-[var(--foreground)] leading-relaxed italic text-center mb-6">
                      "{study.outcomeQuote}"
                    </p>
-                   <p className="text-[1rem] text-[#BF4B0A] font-bold uppercase tracking-widest text-center">
+                   <p className="text-[1rem] text-[#1F1A14] font-bold uppercase tracking-widest text-center">
                      {study.outcomeQuoteAuthor}
                    </p>
                  </div>
@@ -2083,7 +2062,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
               <ul className="flex flex-col gap-4">
                 {study.outcomeBullets.map((bullet, idx) => (
                   <li key={idx} className="flex items-start gap-4 p-4 rounded-xl bg-[var(--glass-bg)] border border-[var(--glass-border)]">
-                    <span className="text-[#CC0000] mt-1">
+                    <span className="text-[#1F1A14] mt-1">
                       <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" /></svg>
                     </span>
                     <span className="text-[var(--foreground)] leading-relaxed">{bullet}</span>

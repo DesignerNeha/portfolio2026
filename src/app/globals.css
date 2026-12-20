@@ -15,9 +15,9 @@
   --color-muted-dark: #6B665C;
   --color-muted-light: #B5B0A4;
   
-  --font-serif: var(--font-serif), Georgia, serif;
-  --font-sans: var(--font-sans), sans-serif;
-  --font-mono: var(--font-sans), monospace;
+  --font-serif: var(--nf-serif), Georgia, serif;
+  --font-sans: var(--nf-sans), sans-serif;
+  --font-mono: var(--nf-sans), monospace;
 }
 
 :root {
@@ -38,8 +38,8 @@
   --spec-bg: #F2EEE6;
   --divider: rgba(22, 20, 15, 0.12);
   --cursor-ring: rgba(191, 75, 10, 0.3);
-  --font-sans: var(--font-sans), sans-serif;
-  --font-serif: var(--font-serif), Georgia, serif;
+  --font-sans: var(--nf-sans), sans-serif;
+  --font-serif: var(--nf-serif), Georgia, serif;
 }
 
 [data-theme='dark'] {

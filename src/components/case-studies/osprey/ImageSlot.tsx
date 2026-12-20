@@ -72,7 +72,7 @@ export function ImageSlot({
         {hasImage ? (
           inSlider ? (
             <div
-              className={`w-full relative rounded-xl overflow-hidden bg-[#16140F] shadow-[0_16px_40px_rgba(0,0,0,0.45)] border border-[rgba(242,238,230,0.1)] ${
+              className={`w-full relative rounded-xl overflow-hidden bg-[#FFFFFF] shadow-[0_16px_40px_rgba(0,0,0,0.45)] border border-[rgba(31,26,20,0.14)] ${
                 isAutoRatio ? "h-auto" : "h-full"
               }`}
             >
@@ -97,24 +97,27 @@ export function ImageSlot({
             </div>
           ) : (
             <div
-              className="w-full relative rounded-xl overflow-hidden bg-[#16140F] shadow-[0_16px_40px_rgba(0,0,0,0.45)] border border-[rgba(242,238,230,0.1)] flex flex-col"
+              className="w-full relative rounded-xl overflow-hidden bg-[#FFFFFF] shadow-[0_16px_40px_rgba(0,0,0,0.45)] border border-[rgba(31,26,20,0.14)] flex flex-col"
               style={{ maxHeight: effectiveMaxHeight }}
             >
               {showScrollHeader && (
-                <div className="flex items-center justify-between px-3.5 py-2 bg-[#12110E] border-b border-[rgba(242,238,230,0.08)] shrink-0 z-10">
+                <div className="flex items-center justify-between px-3.5 py-2 bg-[#EEF8FD] border-b border-[rgba(31,26,20,0.112)] shrink-0 z-10">
                   <div className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[rgba(242,238,230,0.2)]" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[rgba(242,238,230,0.2)]" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[rgba(242,238,230,0.2)]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[rgba(31,26,20,0.28)]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[rgba(31,26,20,0.28)]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[rgba(31,26,20,0.28)]" />
                   </div>
-                  <span className="text-[0.68rem] font-mono text-[#8C877D] tracking-wider uppercase">
+                  <span className="text-[0.68rem] font-mono text-[#6B6158] tracking-wider uppercase">
                     Scroll to view full page
                   </span>
                 </div>
               )}
+              {/* Only a scroll box when the image is taller than the frame.
+                  No overscroll containment: once the image reaches its top or
+                  bottom, the wheel / two-finger scroll carries on to the page. */}
               <div
                 ref={scrollContainerRef}
-                className="w-full overflow-y-auto flex-1 overscroll-contain"
+                className={`w-full flex-1 ${showScrollHeader ? "overflow-y-auto" : "overflow-hidden"}`}
               >
                 <img
                   src={src}
@@ -138,10 +141,10 @@ export function ImageSlot({
                 : "items-center text-center justify-center"
             }`}
             style={{
-              backgroundColor: "#16140F",
+              backgroundColor: "#FFFFFF",
               backgroundImage: `
-                linear-gradient(to right, rgba(242, 238, 230, 0.035) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(242, 238, 230, 0.035) 1px, transparent 1px)
+                linear-gradient(to right, rgba(31, 26, 20, 0.049) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(31, 26, 20, 0.049) 1px, transparent 1px)
               `,
               backgroundSize: "28px 28px",
               border: "1.5px dashed rgba(191, 75, 10, 0.35)",
@@ -157,7 +160,7 @@ export function ImageSlot({
               }`}
             >
               {/* Soft decorative frame icon */}
-              <div className="w-11 h-11 rounded-lg bg-[rgba(191,75,10,0.08)] border border-[rgba(191,75,10,0.2)] flex items-center justify-center mb-2.5 text-[#BF4B0A]">
+              <div className="w-11 h-11 rounded-lg bg-[rgba(31,26,20,0.048)] border border-[rgba(31,26,20,0.18)] flex items-center justify-center mb-2.5 text-[#1F1A14]">
                 <svg
                   width="20"
                   height="20"
@@ -175,10 +178,10 @@ export function ImageSlot({
                 </svg>
               </div>
 
-              <p className="text-[0.92rem] font-medium text-[#E6E1D8] tracking-normal leading-snug">
-                Add screen: <span className="text-[#BF4B0A] font-semibold">{label}</span>
+              <p className="text-[0.92rem] font-medium text-[#3F372F] tracking-normal leading-snug">
+                Add screen: <span className="text-[#1F1A14] font-semibold">{label}</span>
               </p>
-              <span className="text-[0.72rem] text-[#8C877D] tracking-wider uppercase mt-1 font-mono">
+              <span className="text-[0.72rem] text-[#6B6158] tracking-wider uppercase mt-1 font-mono">
                 {aspectRatio} Frame
               </span>
             </div>
@@ -187,7 +190,7 @@ export function ImageSlot({
       </div>
 
       {caption && (
-        <figcaption className="text-[0.88rem] text-[#B5B0A4] leading-relaxed px-1">
+        <figcaption className="text-[0.88rem] text-[#5E554C] leading-relaxed px-1">
           {caption}
         </figcaption>
       )}

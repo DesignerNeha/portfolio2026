@@ -66,31 +66,31 @@ export function Decision1FalconForm() {
   };
 
   return (
-    <div className="w-full bg-[#16140F] border border-[rgba(242,238,230,0.12)] rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-xl text-[#F2EEE6]">
+    <div className="w-full bg-[#FFFFFF] border border-[rgba(31,26,20,0.168)] rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-xl text-[#1F1A14]">
       {/* Top Banner / Sample Data Tag */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[rgba(242,238,230,0.08)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[rgba(31,26,20,0.112)]">
         <div className="flex items-center gap-2.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#BF4B0A] animate-pulse" />
-          <span className="text-[0.8rem] font-semibold uppercase tracking-wider text-[#BF4B0A]">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#1F1A14] animate-pulse" />
+          <span className="text-[0.8rem] font-semibold uppercase tracking-wider text-[#1F1A14]">
             Interactive Demo: FALCON Auto-Fill Flow
           </span>
         </div>
-        <span className="px-2.5 py-1 rounded bg-[rgba(242,238,230,0.06)] border border-[rgba(242,238,230,0.1)] text-[0.75rem] font-mono text-[#B5B0A4]">
+        <span className="px-2.5 py-1 rounded bg-[rgba(31,26,20,0.084)] border border-[rgba(31,26,20,0.14)] text-[0.75rem] font-mono text-[#5E554C]">
           Sample data
         </span>
       </div>
 
       {/* 4-Step Progress Bar */}
       <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between text-[0.8rem] font-medium text-[#B5B0A4]">
-          <span className="text-[#BF4B0A] font-semibold">Step 1 of 4: Campaign Information & Vehicle Scope</span>
+        <div className="flex items-center justify-between text-[0.8rem] font-medium text-[#5E554C]">
+          <span className="text-[#1F1A14] font-semibold">Step 1 of 4: Campaign Information & Vehicle Scope</span>
           <span>Draft in Progress</span>
         </div>
         <div className="w-full grid grid-cols-4 gap-2">
-          <div className="h-2 rounded-full bg-[#BF4B0A]" />
-          <div className="h-2 rounded-full bg-[rgba(242,238,230,0.1)]" />
-          <div className="h-2 rounded-full bg-[rgba(242,238,230,0.1)]" />
-          <div className="h-2 rounded-full bg-[rgba(242,238,230,0.1)]" />
+          <div className="h-2 rounded-full bg-[#1F1A14]" />
+          <div className="h-2 rounded-full bg-[rgba(31,26,20,0.14)]" />
+          <div className="h-2 rounded-full bg-[rgba(31,26,20,0.14)]" />
+          <div className="h-2 rounded-full bg-[rgba(31,26,20,0.14)]" />
         </div>
       </div>
 
@@ -98,15 +98,15 @@ export function Decision1FalconForm() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
         {/* CFT Picker Field */}
         <div className="flex flex-col gap-2 md:col-span-2">
-          <label htmlFor="cft-picker" className="text-[0.85rem] font-medium text-[#E6E1D8] flex items-center justify-between">
+          <label htmlFor="cft-picker" className="text-[0.85rem] font-medium text-[#3F372F] flex items-center justify-between">
             <span>Pick a CFT Number</span>
-            <span className="text-[0.75rem] text-[#BF4B0A]">Select to test auto-population</span>
+            <span className="text-[0.75rem] text-[#1F1A14]">Select to test auto-population</span>
           </label>
           <select
             id="cft-picker"
             value={selectedCft}
             onChange={(e) => setSelectedCft(e.target.value)}
-            className="w-full px-4 py-3 rounded-xl bg-[#1C1914] border border-[rgba(191,75,10,0.4)] text-[#F2EEE6] text-[0.95rem] focus:outline-none focus:ring-2 focus:ring-[#BF4B0A] cursor-pointer"
+            className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[rgba(31,26,20,0.36)] text-[#1F1A14] text-[0.95rem] focus:outline-none focus:ring-2 focus:ring-[#BF4B0A] cursor-pointer"
           >
             <option value="CFT-2026-0891">CFT-2026-0891 — Super Great (Heavy Duty)</option>
             <option value="CFT-2026-1042">CFT-2026-1042 — Fighter (Medium Duty)</option>
@@ -117,10 +117,10 @@ export function Decision1FalconForm() {
         {/* Auto-filled field 1 */}
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
-            <span className="text-[0.82rem] font-medium text-[#B5B0A4]">Accounting Order Number</span>
-            <span className="text-[0.7rem] px-2 py-0.5 rounded bg-[rgba(191,75,10,0.15)] text-[#BF4B0A] font-mono">FALCON</span>
+            <span className="text-[0.82rem] font-medium text-[#5E554C]">Accounting Order Number</span>
+            <span className="text-[0.7rem] px-2 py-0.5 rounded bg-[rgba(31,26,20,0.09)] text-[#1F1A14] font-mono">FALCON</span>
           </div>
-          <div className="px-4 py-3 rounded-xl bg-[#12110E] border border-[rgba(242,238,230,0.08)] text-[#F2EEE6] font-mono text-[0.92rem]">
+          <div className="px-4 py-3 rounded-xl bg-[#EEF8FD] border border-[rgba(31,26,20,0.112)] text-[#1F1A14] font-mono text-[0.92rem]">
             {currentData.accountingOrder}
           </div>
         </div>
@@ -128,10 +128,10 @@ export function Decision1FalconForm() {
         {/* Auto-filled field 2 */}
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
-            <span className="text-[0.82rem] font-medium text-[#B5B0A4]">WSC Code</span>
-            <span className="text-[0.7rem] px-2 py-0.5 rounded bg-[rgba(191,75,10,0.15)] text-[#BF4B0A] font-mono">FALCON</span>
+            <span className="text-[0.82rem] font-medium text-[#5E554C]">WSC Code</span>
+            <span className="text-[0.7rem] px-2 py-0.5 rounded bg-[rgba(31,26,20,0.09)] text-[#1F1A14] font-mono">FALCON</span>
           </div>
-          <div className="px-4 py-3 rounded-xl bg-[#12110E] border border-[rgba(242,238,230,0.08)] text-[#F2EEE6] font-mono text-[0.92rem]">
+          <div className="px-4 py-3 rounded-xl bg-[#EEF8FD] border border-[rgba(31,26,20,0.112)] text-[#1F1A14] font-mono text-[0.92rem]">
             {currentData.wscCode}
           </div>
         </div>
@@ -139,10 +139,10 @@ export function Decision1FalconForm() {
         {/* Auto-filled field 3 */}
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
-            <span className="text-[0.82rem] font-medium text-[#B5B0A4]">Kit Part Number</span>
-            <span className="text-[0.7rem] px-2 py-0.5 rounded bg-[rgba(191,75,10,0.15)] text-[#BF4B0A] font-mono">FALCON</span>
+            <span className="text-[0.82rem] font-medium text-[#5E554C]">Kit Part Number</span>
+            <span className="text-[0.7rem] px-2 py-0.5 rounded bg-[rgba(31,26,20,0.09)] text-[#1F1A14] font-mono">FALCON</span>
           </div>
-          <div className="px-4 py-3 rounded-xl bg-[#12110E] border border-[rgba(242,238,230,0.08)] text-[#F2EEE6] font-mono text-[0.92rem]">
+          <div className="px-4 py-3 rounded-xl bg-[#EEF8FD] border border-[rgba(31,26,20,0.112)] text-[#1F1A14] font-mono text-[0.92rem]">
             {currentData.kitPartNumber}
           </div>
         </div>
@@ -150,27 +150,27 @@ export function Decision1FalconForm() {
         {/* Auto-calculated Target Date */}
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
-            <span className="text-[0.82rem] font-medium text-[#B5B0A4]">Target Date (Auto-calculated)</span>
-            <span className="text-[0.7rem] px-2 py-0.5 rounded bg-[rgba(242,238,230,0.08)] text-[#E6E1D8] font-mono">From QM Release</span>
+            <span className="text-[0.82rem] font-medium text-[#5E554C]">Target Date (Auto-calculated)</span>
+            <span className="text-[0.7rem] px-2 py-0.5 rounded bg-[rgba(31,26,20,0.112)] text-[#3F372F] font-mono">From QM Release</span>
           </div>
-          <div className="px-4 py-3 rounded-xl bg-[#12110E] border border-[rgba(242,238,230,0.08)] text-[#F2EEE6] font-mono text-[0.92rem] flex items-center justify-between">
+          <div className="px-4 py-3 rounded-xl bg-[#EEF8FD] border border-[rgba(31,26,20,0.112)] text-[#1F1A14] font-mono text-[0.92rem] flex items-center justify-between">
             <span>{currentData.targetDate}</span>
-            <span className="text-[0.75rem] text-[#B5B0A4]">QM: {currentData.qmReleaseDate}</span>
+            <span className="text-[0.75rem] text-[#5E554C]">QM: {currentData.qmReleaseDate}</span>
           </div>
         </div>
       </div>
 
       {/* Action Footer */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[rgba(242,238,230,0.08)]">
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[rgba(31,26,20,0.112)]">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={handleSync}
             disabled={isSyncing}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[rgba(191,75,10,0.15)] hover:bg-[rgba(191,75,10,0.25)] border border-[rgba(191,75,10,0.35)] text-[#F2EEE6] text-[0.85rem] font-medium transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[rgba(31,26,20,0.09)] hover:bg-[rgba(31,26,20,0.15)] border border-[rgba(31,26,20,0.315)] text-[#1F1A14] text-[0.85rem] font-medium transition-colors cursor-pointer"
           >
             <svg
-              className={`w-4 h-4 text-[#BF4B0A] ${isSyncing ? "animate-spin" : ""}`}
+              className={`w-4 h-4 text-[#1F1A14] ${isSyncing ? "animate-spin" : ""}`}
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -180,18 +180,18 @@ export function Decision1FalconForm() {
             </svg>
             <span>Sync to FALCON</span>
           </button>
-          <span className="text-[0.78rem] text-[#B5B0A4]">{syncStatus}</span>
+          <span className="text-[0.78rem] text-[#5E554C]">{syncStatus}</span>
         </div>
 
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={handleSaveDraft}
-            className="px-4 py-2.5 rounded-xl bg-[#1C1914] hover:bg-[#25221B] border border-[rgba(242,238,230,0.15)] text-[#E6E1D8] text-[0.85rem] font-medium transition-colors cursor-pointer"
+            className="px-4 py-2.5 rounded-xl bg-[#EEF8FD] hover:bg-[#E2F1FA] border border-[rgba(31,26,20,0.21)] text-[#3F372F] text-[0.85rem] font-medium transition-colors cursor-pointer"
           >
             {draftSaved ? "✓ Draft Saved" : "Save As Draft"}
           </button>
-          <span className="text-[0.78rem] text-[#8C877D]">Next: Vehicle Scope →</span>
+          <span className="text-[0.78rem] text-[#6B6158]">Next: Vehicle Scope →</span>
         </div>
       </div>
     </div>

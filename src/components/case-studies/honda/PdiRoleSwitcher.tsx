@@ -62,12 +62,12 @@ export function PdiRoleSwitcher() {
   const activeRole = roles.find((r) => r.id === activeRoleId) || roles[0];
 
   return (
-    <div className="w-full bg-[#16140F] border border-[rgba(242,238,230,0.12)] rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-xl text-[#F2EEE6]">
+    <div className="w-full bg-[#FFFFFF] border border-[rgba(31,26,20,0.168)] rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-xl text-[#1F1A14]">
       {/* 3-Role Tab Buttons */}
       <div
         role="tablist"
         aria-label="PDI User Roles"
-        className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-1.5 rounded-xl bg-[#12110E] border border-[rgba(242,238,230,0.08)]"
+        className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-1.5 rounded-xl bg-[#EEF8FD] border border-[rgba(31,26,20,0.112)]"
       >
         {roles.map((role) => {
           const isActive = role.id === activeRoleId;
@@ -81,16 +81,16 @@ export function PdiRoleSwitcher() {
               onClick={() => setActiveRoleId(role.id)}
               className={`py-3 px-4 rounded-lg text-[0.88rem] font-medium transition-all duration-200 cursor-pointer flex flex-col items-center justify-center gap-1 ${
                 isActive
-                  ? "bg-[#DC2626] text-[#F2EEE6] shadow-lg shadow-[rgba(220,38,38,0.3)]"
-                  : `text-[#B5B0A4] hover:text-[#F2EEE6] hover:bg-[rgba(242,238,230,0.05)] ${
-                      isDashed ? "border border-dashed border-[rgba(242,238,230,0.2)]" : ""
+                  ? "bg-[#1F1A14] text-[#FFFFFF] shadow-lg shadow-[rgba(31,26,20,0.15)]"
+                  : `text-[#5E554C] hover:text-[#1F1A14] hover:bg-[rgba(31,26,20,0.07)] ${
+                      isDashed ? "border border-dashed border-[rgba(31,26,20,0.28)]" : ""
                     }`
               }`}
             >
               <span className="font-semibold">{role.name}</span>
               <span
                 className={`text-[0.68rem] tracking-wider uppercase font-mono ${
-                  isActive ? "text-[#F2EEE6]/80" : "text-[#8C877D]"
+                  isActive ? "text-white/80" : "text-[#6B6158]"
                 }`}
               >
                 {role.badge}
@@ -102,41 +102,41 @@ export function PdiRoleSwitcher() {
 
       {/* Role Summary Card + Screen Slot */}
       <div
-        className={`p-6 sm:p-8 rounded-xl bg-[#12110E] border flex flex-col lg:flex-row items-center gap-8 ${
+        className={`p-6 sm:p-8 rounded-xl bg-[#EEF8FD] border flex flex-col lg:flex-row items-center gap-8 ${
           activeRole.id === "admin"
-            ? "border-dashed border-[rgba(220,38,38,0.4)]"
-            : "border-[rgba(242,238,230,0.1)]"
+            ? "border-dashed border-[rgba(31,26,20,0.36)]"
+            : "border-[rgba(31,26,20,0.14)]"
         }`}
       >
         {/* Left: Role Details */}
         <div className="flex-1 flex flex-col gap-4 text-left">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="px-3 py-1 rounded-full text-[0.72rem] font-mono uppercase tracking-wider bg-[rgba(220,38,38,0.15)] text-[#DC2626] border border-[rgba(220,38,38,0.3)]">
+            <span className="px-3 py-1 rounded-full text-[0.72rem] font-mono uppercase tracking-wider bg-[rgba(31,26,20,0.09)] text-[#1F1A14] border border-[rgba(31,26,20,0.27)]">
               {activeRole.location}
             </span>
             {activeRole.id === "admin" && (
-              <span className="px-2.5 py-0.5 rounded text-[0.68rem] font-mono uppercase tracking-wider bg-white/10 text-[#E6E1D8]">
+              <span className="px-2.5 py-0.5 rounded text-[0.68rem] font-mono uppercase tracking-wider bg-white/10 text-[#3F372F]">
                 Dashed Border: Non-Showroom
               </span>
             )}
           </div>
 
-          <h3 className="text-[1.3rem] font-bold text-[#F2EEE6]">
+          <h3 className="text-[1.3rem] font-bold text-[#1F1A14]">
             {activeRole.name}
           </h3>
 
-          <div className="p-4 rounded-lg bg-[#16140F] border border-[rgba(242,238,230,0.06)]">
-            <span className="text-[0.72rem] font-mono uppercase tracking-wider text-[#8C877D] block mb-1">
+          <div className="p-4 rounded-lg bg-[#FFFFFF] border border-[rgba(31,26,20,0.084)]">
+            <span className="text-[0.72rem] font-mono uppercase tracking-wider text-[#6B6158] block mb-1">
               What this role does
             </span>
-            <p className="text-[0.94rem] text-[#F2EEE6] leading-relaxed">
+            <p className="text-[0.94rem] text-[#1F1A14] leading-relaxed">
               {activeRole.whatItDoes}
             </p>
           </div>
 
-          <div className="text-[0.84rem] text-[#B5B0A4] flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
-            <span>Key actions: <strong className="text-[#F2EEE6]">{activeRole.primaryAction}</strong></span>
+          <div className="text-[0.84rem] text-[#5E554C] flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#1F1A14]" />
+            <span>Key actions: <strong className="text-[#1F1A14]">{activeRole.primaryAction}</strong></span>
           </div>
         </div>
 

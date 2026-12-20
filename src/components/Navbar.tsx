@@ -176,12 +176,18 @@ export default function Navbar() {
             Craft
           </a>
           <a
-            href="/NehaSharma_Resume.pdf"
+            href="/Neha_Sharma_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="nav-link text-[0.82rem] font-semibold uppercase tracking-[1.5px] text-[var(--foreground)]"
           >
             Resume
+          </a>
+          <a
+            href="/town"
+            className="nav-link text-[0.82rem] font-semibold uppercase tracking-[1.5px] text-[var(--foreground)]"
+          >
+            Town mode
           </a>
 
           {/* Desktop Theme Toggle */}
@@ -207,7 +213,7 @@ export default function Navbar() {
         {/* Mobile Header Quick Actions (Theme Toggle + Resume Chip) */}
         <div className="flex md:hidden items-center gap-2.5">
           <a
-            href="/NehaSharma_Resume.pdf"
+            href="/Neha_Sharma_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="text-[0.72rem] font-semibold uppercase tracking-[1px] px-3 py-1.5 rounded-full border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition-colors inline-flex items-center gap-1"

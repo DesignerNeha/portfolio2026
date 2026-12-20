@@ -125,7 +125,7 @@ export default function Contact() {
             LinkedIn ↗
           </motion.a>
           <motion.a
-            href="/NehaSharma_Resume.pdf"
+            href="/Neha_Sharma_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             style={btnStyle("resume")}

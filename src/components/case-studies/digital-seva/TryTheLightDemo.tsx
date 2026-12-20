@@ -36,20 +36,20 @@ export function TryTheLightDemo() {
   };
 
   return (
-    <div className="w-full bg-[#16140F] border border-[rgba(242,238,230,0.12)] rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-2xl text-[#F2EEE6]">
+    <div className="w-full bg-[#FFFFFF] border border-[rgba(31,26,20,0.168)] rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-2xl text-[#1F1A14]">
       {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[rgba(242,238,230,0.08)] pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[rgba(31,26,20,0.112)] pb-4">
         <div className="flex flex-col gap-1 text-left">
           <div className="flex items-center gap-2.5">
             <span className="w-2.5 h-2.5 rounded-full bg-[#BF4B0A] animate-pulse" />
             <span className="text-[0.78rem] font-mono uppercase tracking-wider text-[#BF4B0A] font-semibold">
               Interactive Test Simulation
             </span>
-            <span className="text-[0.7rem] font-mono uppercase px-2 py-0.5 rounded bg-[rgba(191,75,10,0.15)] border border-[rgba(191,75,10,0.3)] text-[#F2EEE6]">
+            <span className="text-[0.7rem] font-mono uppercase px-2 py-0.5 rounded bg-[rgba(191,75,10,0.15)] border border-[rgba(191,75,10,0.3)] text-[#1F1A14]">
               Simulation of the test conditions. Not test data.
             </span>
           </div>
-          <p className="text-[0.88rem] text-[#B5B0A4] mt-0.5">
+          <p className="text-[0.88rem] text-[#5E554C] mt-0.5">
             Simulate how daylight, nighttime darkness, and intense outdoor sunlight affect screen readability.
           </p>
         </div>
@@ -58,7 +58,7 @@ export function TryTheLightDemo() {
         <div
           role="tablist"
           aria-label="Light conditions"
-          className="flex items-center p-1 rounded-xl bg-[#12110E] border border-[rgba(242,238,230,0.1)] shrink-0"
+          className="flex items-center p-1 rounded-xl bg-[#EEF8FD] border border-[rgba(31,26,20,0.14)] shrink-0"
         >
           <button
             type="button"
@@ -67,8 +67,8 @@ export function TryTheLightDemo() {
             onClick={() => setCondition("day")}
             className={`py-1.5 px-3.5 rounded-lg text-[0.82rem] font-medium transition-all cursor-pointer flex items-center gap-2 ${
               condition === "day"
-                ? "bg-[#BF4B0A] text-[#F2EEE6] shadow-md shadow-[rgba(191,75,10,0.3)]"
-                : "text-[#B5B0A4] hover:text-[#F2EEE6]"
+                ? "bg-[#BF4B0A] text-[#FFFFFF] shadow-md shadow-[rgba(191,75,10,0.3)]"
+                : "text-[#5E554C] hover:text-[#1F1A14]"
             }`}
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -92,8 +92,8 @@ export function TryTheLightDemo() {
             onClick={() => setCondition("night")}
             className={`py-1.5 px-3.5 rounded-lg text-[0.82rem] font-medium transition-all cursor-pointer flex items-center gap-2 ${
               condition === "night"
-                ? "bg-[#BF4B0A] text-[#F2EEE6] shadow-md shadow-[rgba(191,75,10,0.3)]"
-                : "text-[#B5B0A4] hover:text-[#F2EEE6]"
+                ? "bg-[#BF4B0A] text-[#FFFFFF] shadow-md shadow-[rgba(191,75,10,0.3)]"
+                : "text-[#5E554C] hover:text-[#1F1A14]"
             }`}
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -109,8 +109,8 @@ export function TryTheLightDemo() {
             onClick={() => setCondition("sunlight")}
             className={`py-1.5 px-3.5 rounded-lg text-[0.82rem] font-medium transition-all cursor-pointer flex items-center gap-2 ${
               condition === "sunlight"
-                ? "bg-[#BF4B0A] text-[#F2EEE6] shadow-md shadow-[rgba(191,75,10,0.3)]"
-                : "text-[#B5B0A4] hover:text-[#F2EEE6]"
+                ? "bg-[#BF4B0A] text-[#FFFFFF] shadow-md shadow-[rgba(191,75,10,0.3)]"
+                : "text-[#5E554C] hover:text-[#1F1A14]"
             }`}
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

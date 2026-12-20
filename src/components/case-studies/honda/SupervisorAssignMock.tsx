@@ -6,16 +6,16 @@ import { pdiImages } from "./pdi-images";
 
 export function SupervisorAssignMock() {
   return (
-    <div className="w-full bg-[#16140F] border border-[rgba(242,238,230,0.12)] rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-xl text-[#F2EEE6]">
+    <div className="w-full bg-[#FFFFFF] border border-[rgba(31,26,20,0.168)] rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-xl text-[#1F1A14]">
       {/* Header */}
       <div className="flex flex-col gap-1 text-left">
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626]" />
-          <span className="text-[0.82rem] font-mono uppercase tracking-wider text-[#DC2626] font-semibold">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#1F1A14]" />
+          <span className="text-[0.82rem] font-mono uppercase tracking-wider text-[#1F1A14] font-semibold">
             Supervisor Interface Modules
           </span>
         </div>
-        <p className="text-[0.88rem] text-[#B5B0A4] mt-1">
+        <p className="text-[0.88rem] text-[#5E554C] mt-1">
           Four core views empower supervisors to orchestrate vehicle assignments and status tracking.
         </p>
       </div>
