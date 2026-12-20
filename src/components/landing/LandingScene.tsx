@@ -1,0 +1,262 @@
+"use client";
+
+import React, { type CSSProperties } from "react";
+import { Cloud, CloudDefs, Mountains, FAR_RANGE, Hills, Tree, TreeDefs } from "@/components/town/world";
+import { DepthBox, DepthRoof, type Pt } from "@/components/town/depth";
+import { rng } from "@/components/pixel/pixel";
+import { AVATAR_DIR } from "@/components/read/Avatar";
+
+/**
+ * The landing's 3D title scene, in the town's 2.5D style, back to front:
+ * sky → sun → a few clouds → soft mountains → hills with a little village
+ * → Neha thinking on a grassy knoll under a tree, watching a squirrel.
+ *
+ * Each layer is a 1440×1000 SVG sized by the screen height and pinned to
+ * the right edge (so Neha always stays in view); its art runs on past both
+ * sides, so any width is covered. The scene stays still: kept calm and open.
+ */
+
+// ---------------------------------------------------------------- clouds
+
+const SAILING = [
+  { top: "3%", w: 190, dur: 90, delay: -10 },
+  { top: "9%", w: 240, dur: 150, delay: -105 },
+  { top: "15%", w: 150, dur: 130, delay: -25 },
+];
+
+function SailingClouds() {
+  return (
+    <div className="lp-sail">
+      {SAILING.map((c, i) => (
+        <svg
+          key={i}
+          className="lp-sail-cloud"
+          viewBox="-6 -14 200 96"
+          style={{ top: c.top, width: c.w, animationDuration: `${c.dur}s`, animationDelay: `${c.delay}s` }}
+        >
+          {i === 0 && <CloudDefs p="lpc" />}
+          <Cloud x={0} y={0} s={1} p="lpc" />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- village
+
+type Cottage = { x: number; w: number; h: number; wall: string; side: string; roof: string; roofSide: string; y: number };
+
+const COTTAGES: Cottage[] = [
+  { x: 560, y: 812, w: 46, h: 34, wall: "#F3D9B8", side: "#C9A57E", roof: "#BF4B0A", roofSide: "#8E3608" },
+  { x: 618, y: 806, w: 58, h: 42, wall: "#FFF1DA", side: "#D2B38D", roof: "#3F7F8C", roofSide: "#2B5A64" },
+  { x: 742, y: 803, w: 52, h: 48, wall: "#F3D9B8", side: "#C9A57E", roof: "#6E4A8E", roofSide: "#4C3266" },
+  { x: 808, y: 812, w: 44, h: 32, wall: "#FFF1DA", side: "#D2B38D", roof: "#C9732E", roofSide: "#94511C" },
+];
+
+/** a fixed view, slightly from the left and above */
+const VILLAGE_DEPTH = { "--dx": "7", "--dy": "-9" } as CSSProperties;
+
+function Village() {
+  return (
+    <g style={VILLAGE_DEPTH}>
+      {COTTAGES.map((c, i) => {
+        const top = c.y - c.h;
+        const peak = top - c.w * 0.55;
+        const roof: Pt[] = [
+          [c.x - 5, top + 2],
+          [c.x + c.w / 2, peak],
+          [c.x + c.w + 5, top + 2],
+        ];
+        return (
+          <g key={i}>
+            <ellipse cx={c.x + c.w / 2 + 6} cy={c.y + 2} rx={c.w * 0.75} ry="6" fill="#2F5A20" opacity="0.28" />
+            <DepthBox x={c.x} y={top} w={c.w} h={c.h} side={c.side} />
+            <DepthRoof pts={roof} side={c.roofSide} />
+            <rect x={c.x} y={top} width={c.w} height={c.h} fill={c.wall} />
+            <rect x={c.x + c.w * 0.38} y={c.y - c.h * 0.55} width={c.w * 0.24} height={c.h * 0.55} rx="2" fill="#7E4E28" />
+            <rect x={c.x + c.w * 0.1} y={top + c.h * 0.22} width={c.w * 0.18} height={c.w * 0.18} rx="1.5" fill="#FFE7A8" />
+            <rect x={c.x + c.w * 0.72} y={top + c.h * 0.22} width={c.w * 0.18} height={c.w * 0.18} rx="1.5" fill="#FFE7A8" />
+            <polygon points={roof.map((p) => p.join(",")).join(" ")} fill={c.roof} />
+            <path d={`M${roof[0].join(",")} L${roof[1].join(",")}`} stroke="#FFFFFF" strokeOpacity="0.3" strokeWidth="2.5" />
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+// ---------------------------------------------------------------- the knoll
+
+const KNOLL_CREST = "M560 1000 C700 900 880 806 1060 784 C1200 768 1330 766 1480 790 C1620 812 1760 800 1960 786";
+
+function Knoll() {
+  const r = rng(41);
+  const flowers: React.ReactNode[] = [];
+  for (let i = 0; i < 12; i++) {
+    const x = 860 + r() * 1000;
+    const y = 830 + r() * 160;
+    const c = ["#FFFFFF", "#FFD166", "#F59A5B", "#FFFFFF", "#F7B7C8"][Math.floor(r() * 5)];
+    const s = 0.55 + ((y - 830) / 160) * 0.6;
+    flowers.push(
+      <g key={i} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})`}>
+        {[0, 72, 144, 216, 288].map((a) => (
+          <ellipse key={a} cx="0" cy="-5" rx="3.6" ry="5.4" fill={c} transform={`rotate(${a})`} />
+        ))}
+        <circle r="3" fill="#E8A93A" />
+      </g>
+    );
+  }
+  const tufts: React.ReactNode[] = [];
+  for (let i = 0; i < 8; i++) {
+    const x = 760 + r() * 1150;
+    const y = 815 + r() * 175;
+    tufts.push(<path key={i} d={`M${x.toFixed(1)} ${y.toFixed(1)} q3 -14 6 0 q3 -18 7 0 q3 -12 6 0`} fill="#4E9A3C" opacity="0.7" />);
+  }
+  return (
+    <>
+      <defs>
+        <linearGradient id="lp-knoll" gradientUnits="userSpaceOnUse" x1="0" y1="760" x2="0" y2="1000">
+          <stop offset="0" stopColor="#A4DE7E" />
+          <stop offset="0.45" stopColor="#79C25C" />
+          <stop offset="1" stopColor="#4F9C3E" />
+        </linearGradient>
+        <linearGradient id="lp-knollShade" gradientUnits="userSpaceOnUse" x1="900" y1="0" x2="1900" y2="0">
+          <stop offset="0" stopColor="#FFFBE0" stopOpacity="0.22" />
+          <stop offset="0.5" stopColor="#FFFBE0" stopOpacity="0" />
+          <stop offset="1" stopColor="#1E4A16" stopOpacity="0.25" />
+        </linearGradient>
+        <radialGradient id="lp-contact" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#1F3A10" stopOpacity="0.42" />
+          <stop offset="1" stopColor="#1F3A10" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <path d={`${KNOLL_CREST} L1960 1200 L560 1200 Z`} fill="url(#lp-knoll)" />
+      <path d={`${KNOLL_CREST} L1960 1200 L560 1200 Z`} fill="url(#lp-knollShade)" />
+      <path d={KNOLL_CREST} fill="none" stroke="#E9FFD0" strokeOpacity="0.55" strokeWidth="5" transform="translate(0 4)" />
+      {tufts}
+      {flowers}
+    </>
+  );
+}
+
+/** grass blades in front of her shoes and the squirrel's feet, so they sit in the meadow */
+const FRINGE: [number, number, number][] = [
+  [1062, 856, 1], [1096, 859, 0.8], [1150, 857, 1.1], [1200, 860, 0.9], [1236, 856, 1], [1268, 858, 0.8],
+  [1296, 859, 0.9], [1330, 861, 1], [1366, 859, 0.8],
+];
+function GrassFringe() {
+  return (
+    <g>
+      {FRINGE.map(([x, y, s], i) => (
+        <path
+          key={i}
+          d="M-14 0 q3 -16 6 -2 q2 -20 6 -1 q3 -15 6 0 q3 -18 7 0 q2 -12 5 3 Z"
+          fill={i % 2 ? "#6DB653" : "#83C962"}
+          transform={`translate(${x} ${y}) scale(${s})`}
+        />
+      ))}
+    </g>
+  );
+}
+
+// ---------------------------------------------------------------- sun
+
+function Sun() {
+  return (
+    <g className="lp-sun">
+      <defs>
+        <radialGradient id="lp-sunDisc" cx="0.42" cy="0.38" r="0.6">
+          <stop offset="0" stopColor="#FFFDF0" />
+          <stop offset="0.45" stopColor="#FFF2BF" />
+          <stop offset="0.85" stopColor="#FFDD7A" />
+          <stop offset="1" stopColor="#FFC94F" />
+        </radialGradient>
+        <radialGradient id="lp-sunGlow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#FFF0B8" stopOpacity="0.9" />
+          <stop offset="0.45" stopColor="#FFF2C8" stopOpacity="0.38" />
+          <stop offset="1" stopColor="#FFF2C8" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <g transform="translate(820 572)">
+        <circle r="270" fill="url(#lp-sunGlow)" />
+        <circle r="98" fill="url(#lp-sunDisc)" />
+      </g>
+    </g>
+  );
+}
+
+// ---------------------------------------------------------------- scene
+
+/** a wide strip of land: everything is drawn from -1800 to ~2000 */
+const WIDE = 3900;
+const OFFSET = -1800;
+
+function Layer({ className, children }: { className: string; children: React.ReactNode }) {
+  return (
+    <svg className={`lp-layer ${className}`} viewBox="0 0 1440 1000" overflow="visible">
+      {children}
+    </svg>
+  );
+}
+
+/** sitting with knees up, thinking, glancing at the squirrel (354×560) */
+const NEHA = { x: 1052, y: 500, w: 228, h: 360 };
+/** the squirrel by the tree, turned to face her (243×260) */
+const SQUIRREL = { x: 1290, y: 752, w: 100, h: 107 };
+
+export function LandingScene() {
+  return (
+    <div className="lp-scene" aria-hidden="true">
+      <div className="lp-sky" />
+      <Layer className="lp-l0">
+        <Sun />
+      </Layer>
+      <SailingClouds />
+      <Layer className="lp-l1">
+        <g transform={`translate(${OFFSET} 0)`}>
+          <Mountains width={WIDE} p="lpf" seed={8} base={760} minH={90} maxH={180} gap={420} range={FAR_RANGE} snowAbove={150} />
+        </g>
+      </Layer>
+      <Layer className="lp-l3">
+        <g transform={`translate(${OFFSET} 0)`}>
+          <Hills width={WIDE} p="lph" seed={4} top={808} amp={26} colors={["#A6D98C", "#86C273"]} trees={1.5} treeScale={0.42} />
+        </g>
+        <Village />
+        <rect x={OFFSET} y="995" width={WIDE} height="200" fill="#86C273" />
+      </Layer>
+      <Layer className="lp-l4">
+        <TreeDefs p="lpt" />
+        <g transform={`translate(${OFFSET} 0)`}>
+          <Hills width={WIDE} p="lpk" seed={12} top={880} amp={22} colors={["#8ACF67", "#5FAE48"]} trees={0} />
+        </g>
+        <rect x={OFFSET} y="995" width={WIDE} height="200" fill="#5FAE48" />
+        <Knoll />
+        <Tree x={1340} y={846} s={2.3} tone={1} p="lpt" />
+        {/* she sits in the grass: a soft shadow under her seat and a tighter one at her shoes */}
+        <ellipse cx={NEHA.x + NEHA.w * 0.5} cy={NEHA.y + NEHA.h * 0.86} rx="132" ry="26" fill="url(#lp-contact)" />
+        <ellipse cx={NEHA.x + NEHA.w * 0.56} cy={NEHA.y + NEHA.h - 4} rx="96" ry="13" fill="url(#lp-contact)" />
+        <g className="lp-neha">
+          <image href={`${AVATAR_DIR}/think.webp`} x={NEHA.x} y={NEHA.y} width={NEHA.w} height={NEHA.h} />
+        </g>
+        <ellipse cx={SQUIRREL.x + SQUIRREL.w / 2} cy={SQUIRREL.y + SQUIRREL.h - 2} rx="40" ry="7" fill="url(#lp-contact)" />
+        <g className="lp-squirrel">
+          <image
+            href="/landing/squirrel.webp"
+            x={-SQUIRREL.x - SQUIRREL.w}
+            y={SQUIRREL.y}
+            width={SQUIRREL.w}
+            height={SQUIRREL.h}
+            transform="scale(-1 1)"
+          />
+        </g>
+        <GrassFringe />
+        {/* a butterfly dancing between her and the squirrel */}
+        <g transform="translate(1310 560)">
+          <g className="lp-fly">
+            <image className="lp-fly-wings" href="/landing/butterfly.webp" x="-20" y="-19" width="40" height="39" />
+          </g>
+        </g>
+      </Layer>
+    </div>
+  );
+}

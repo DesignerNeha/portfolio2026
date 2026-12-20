@@ -1,0 +1,700 @@
+/* =========================================================================
+ * Landing (/) and Town mode (/town)
+ * ========================================================================= */
+
+:root {
+  --ink: #2E2418;
+  --paper: #FFFFFF;
+  --rust: #BF4B0A;
+  --sky-top: #8FC3E6;
+  --sky-mid: #BFE0F0;
+  --sky-low: #FCE6C8;
+}
+
+/* ---------- shared bits ---------- */
+.cloud-drift { animation: cloudDrift 60s ease-in-out infinite alternate; }
+@keyframes cloudDrift { from { transform: translateX(0); } to { transform: translateX(-60px); } }
+
+/* ---------- Neha ---------- */
+.neha-leg-front, .neha-leg-back, .neha-arm-front, .neha-arm-back, .neha-arm-wave {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+.neha-eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+
+.neha-arm-wave { animation: wave 1.4s ease-in-out infinite; transform-origin: 20% 0%; }
+@keyframes wave { 0%, 100% { transform: rotate(-150deg); } 50% { transform: rotate(-120deg); } }
+
+.neha-walking .neha-leg-front { animation: stride 0.42s ease-in-out infinite; }
+.neha-walking .neha-leg-back { animation: stride 0.42s ease-in-out infinite reverse; }
+.neha-walking .neha-arm-front { animation: swing 0.42s ease-in-out infinite reverse; }
+.neha-walking .neha-arm-back { animation: swing 0.42s ease-in-out infinite; }
+.neha-walking svg { animation: bob 0.21s ease-in-out infinite alternate; }
+@keyframes stride { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(22deg); } }
+@keyframes swing { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(18deg); } }
+@keyframes bob { from { transform: translateY(0); } to { transform: translateY(-2.5%); } }
+
+/* =========================================================================
+ * LANDING: a game-like 3D title screen, in the town's 2.5D style
+ * ========================================================================= */
+.landing {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  color: var(--ink);
+  isolation: isolate;
+  background: #7CC2F0;
+}
+.landing-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* -- scene: still layers of depth, back to front -- */
+.lp-scene { position: absolute; inset: 0; overflow: hidden; }
+.lp-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #3FA6EA 0%, #74BEF0 34%, #B9E0F6 60%, #E9F4EE 78%, #F3F6EC 100%);
+}
+.lp-layer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 1440 / 1000;
+  overflow: visible;
+  shape-rendering: auto;
+  animation: lpRise 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.lp-l0 { animation-name: lpFade; }
+.lp-l1 { animation-delay: 0.05s; opacity: 0.92; }
+.lp-l3 { animation-delay: 0.2s; }
+.lp-l4 { animation-delay: 0.28s; }
+@keyframes lpRise { from { transform: translateY(70px); opacity: 0; } }
+@keyframes lpFade { from { opacity: 0; } }
+.lp-l1 { animation-name: lpRiseFar; }
+@keyframes lpRiseFar { from { transform: translateY(70px); opacity: 0; } to { opacity: 0.92; } }
+
+.lp-neha { transform-box: fill-box; transform-origin: 50% 100%; animation: lpBreathe 4.2s ease-in-out infinite; }
+@keyframes lpBreathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.006, 1.014); } }
+
+/* clouds sail right to left across the whole sky */
+.lp-sail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2%;
+  height: 40%;
+  container-type: inline-size;
+  pointer-events: none;
+}
+.lp-sail-cloud {
+  position: absolute;
+  left: 0;
+  height: auto;
+  overflow: visible;
+  animation: lpSail 100s linear infinite;
+}
+@keyframes lpSail { from { transform: translateX(100cqw); } to { transform: translateX(-110%); } }
+
+/* a butterfly dances by Neha; the squirrel nibbles and hops */
+@keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(0.3); } }
+.lp-fly { animation: lpFly 9s ease-in-out infinite; }
+.lp-fly-wings { transform-box: fill-box; transform-origin: center; animation: flap 0.28s ease-in-out infinite alternate; }
+@keyframes lpFly {
+  0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+  20% { transform: translate(38px, -46px) rotate(10deg); }
+  45% { transform: translate(70px, 4px) rotate(-4deg); }
+  70% { transform: translate(22px, 34px) rotate(8deg); }
+  85% { transform: translate(-18px, -12px) rotate(-10deg); }
+}
+.lp-squirrel { transform-box: fill-box; transform-origin: 50% 100%; animation: lpNibble 3.6s ease-in-out infinite; }
+@keyframes lpNibble {
+  0%, 60%, 100% { transform: translateY(0) scale(1, 1); }
+  66% { transform: translateY(0) scale(1.04, 0.95); }
+  74% { transform: translateY(-14px) scale(0.97, 1.04); }
+  82% { transform: translateY(0) scale(1.03, 0.97); }
+  88% { transform: translateY(0) scale(1, 1); }
+}
+
+/* -- title -- */
+.landing-content {
+  position: relative;
+  z-index: 2;
+  width: min(700px, 100%);
+  padding: clamp(2.25rem, 10vh, 6.5rem) 1.5rem 0 clamp(1.5rem, 6vw, 6.5rem);
+}
+.landing-content h1 {
+  font-family: var(--font-pixel), var(--font-spec), monospace;
+  font-weight: 400;
+  font-size: clamp(3.2rem, 5.6vw, 5.4rem);
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  color: #FFFFFF;
+  -webkit-text-stroke: 4px #2E2418;
+  paint-order: stroke fill;
+  text-shadow:
+    0 2px 0 #2E2418,
+    0 4px 0 #2E2418,
+    0 6px 0 #2E2418,
+    0 14px 18px rgba(20, 60, 110, 0.3);
+  margin-bottom: 1.9rem;
+  animation: lpTitle 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.landing-content h1 span {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.5em;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #2E2418;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.85), 0 0 18px rgba(255, 255, 255, 0.7);
+}
+@keyframes lpTitle { from { transform: translateY(-24px) scale(0.96); opacity: 0; } }
+
+/* -- cards: raised 3D blocks that press down when clicked -- */
+@property --lift { syntax: "<length>"; inherits: false; initial-value: 8px; }
+.landing-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+.landing-card {
+  --lift: 8px;
+  display: block;
+  padding: 1.05rem 1.2rem 1.2rem;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4FAFE 100%);
+  border: 2.5px solid #2E2418;
+  border-radius: 14px;
+  box-shadow:
+    inset 0 3px 0 #FFFFFF,
+    inset 0 -3px 0 rgba(217, 185, 138, 0.35),
+    0 var(--lift) 0 -2.5px #A9C7DA,
+    0 var(--lift) 0 0 #2E2418,
+    0 calc(var(--lift) + 16px) 24px rgba(20, 60, 40, 0.3);
+  transition: transform 0.16s ease, --lift 0.16s ease;
+  animation: lpCard 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+.landing-card:nth-child(1) { animation-delay: 0.25s; }
+.landing-card:nth-child(2) { animation-delay: 0.38s; }
+@keyframes lpCard { from { transform: translateY(30px); opacity: 0; } }
+.landing-card:hover { --lift: 12px; transform: translateY(-4px); }
+.landing-card:active { --lift: 2px; transform: translateY(6px); transition-duration: 0.06s; }
+.landing-card:focus-visible { outline: 3px solid var(--rust); outline-offset: 6px; }
+.landing-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.55rem;
+}
+.landing-card-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  border: 2px solid #2E2418;
+  background: linear-gradient(180deg, #CFEFFF, #A5D7F4);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8), 0 4px 0 -2px #5E93B8, 0 4px 0 0 #2E2418;
+}
+.landing-card:nth-child(2) .landing-card-icon {
+  background: linear-gradient(180deg, #D6F5B8, #A6D98C);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8), 0 4px 0 -2px #5FAE48, 0 4px 0 0 #2E2418;
+}
+.landing-card strong {
+  font-family: var(--font-pixel), var(--font-spec), monospace;
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1;
+}
+.landing-card-arrow {
+  margin-left: auto;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #2E2418;
+  background: var(--rust);
+  color: #FFFFFF;
+  font-size: 1.15rem;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 3px 0 0 #2E2418;
+  transition: transform 0.16s ease;
+}
+.landing-card:hover .landing-card-arrow { transform: translateX(4px); }
+.landing-card em {
+  display: block;
+  font-family: var(--font-spec), ui-monospace, monospace;
+  font-style: normal;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: #4A4038;
+}
+.landing-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1rem;
+  z-index: 2;
+  text-align: center;
+  font-family: var(--font-spec), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  color: #1F2A14; /* dark on the grass: reads clearly */
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Tall or narrow screens: the text sits on top, the land below it */
+@media (max-aspect-ratio: 3/2) {
+  .landing-content { width: min(920px, 100%); margin: 0 auto; padding: clamp(2.25rem, 7vh, 5rem) 1.5rem 0; text-align: center; }
+  .landing-card { text-align: left; }
+  .landing-cards { grid-template-columns: 1fr 1fr; }
+  .lp-layer { height: clamp(52%, 100% - 240px, 100%); }
+}
+@media (max-aspect-ratio: 3/2) and (min-width: 641px) {
+  .landing-content { padding-top: clamp(2.25rem, 14vh, 12rem); }
+  .lp-layer { height: clamp(52%, 100% - 120px, 100%); }
+}
+@media (max-width: 640px) {
+  .landing-content h1 { font-size: 3rem; margin-bottom: 1.5rem; }
+  .landing-cards { grid-template-columns: 1fr; gap: 1.25rem; }
+  .landing-card { padding: 0.85rem 1rem 1rem; }
+  .landing-card strong { font-size: 1.6rem; }
+  .landing-card em { font-size: 0.8rem; }
+  .landing-card-icon { width: 42px; height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-layer, .lp-neha, .lp-squirrel, .lp-fly, .lp-fly-wings, .lp-sail-cloud, .landing-content h1, .landing-card { animation: none; }
+}
+
+/* =========================================================================
+ * TOWN
+ * ========================================================================= */
+.town { color: var(--ink); }
+.town-scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  transition: opacity 0.4s ease;
+  --s: 1;
+}
+.town-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 50%, var(--sky-low) 100%);
+  transition: opacity 0.8s ease;
+}
+.town-sun {
+  position: absolute;
+  top: 11%;
+  right: 12%;
+  width: clamp(70px, 9vw, 120px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFE6A6 0 55%, rgba(255, 230, 166, 0.35) 56% 70%, transparent 71%);
+  transition: background 0.8s ease, box-shadow 0.8s ease;
+}
+.town-stars { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; }
+.town-stars span {
+  position: absolute;
+  border-radius: 50%;
+  background: #FFF6DA;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+@keyframes twinkle { from { opacity: 0.35; } to { opacity: 1; } }
+
+.town-layer {
+  position: absolute;
+  left: 0;
+  height: calc(var(--s) * 1000px);
+  will-change: transform;
+  transition: filter 0.8s ease;
+}
+.town-layer svg { display: block; }
+.layer-front { pointer-events: none; }
+.layer-lights { pointer-events: none; opacity: 0; transition: opacity 0.8s ease; }
+
+.town-neha { position: absolute; z-index: 2; pointer-events: none; transition: filter 0.8s ease; }
+.town-neha img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 4px 4px rgba(31, 26, 20, 0.18));
+  transform-origin: 50% 100%;
+}
+.town-neha-walk { opacity: 0; }
+.town-neha.neha-walking .town-neha-walk { opacity: 1; animation: spriteWalk 0.34s ease-in-out infinite; }
+.town-neha.neha-walking .town-neha-idle { opacity: 0; }
+.town-neha.neha-left img { transform: scaleX(-1); }
+.town-neha.neha-left.neha-walking .town-neha-walk { animation-name: spriteWalkLeft; }
+.town-neha-idle { animation: spriteIdle 3.2s ease-in-out infinite; }
+@keyframes spriteWalk { 0%, 100% { transform: translateY(0) rotate(-2.5deg); } 50% { transform: translateY(-5%) rotate(2.5deg); } }
+@keyframes spriteWalkLeft { 0%, 100% { transform: scaleX(-1) translateY(0) rotate(-2.5deg); } 50% { transform: scaleX(-1) translateY(-5%) rotate(2.5deg); } }
+@keyframes spriteIdle { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 0.985); } }
+.town-neha.neha-left .town-neha-idle { animation: none; }
+
+/* stops */
+.stop-lift { transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.3); }
+.stop-link { cursor: pointer; outline: none; }
+.stop-link:hover .stop-lift,
+.stop-link:focus-visible .stop-lift { transform: translateY(-8px); }
+.stop-link:focus-visible .stop-lift { filter: drop-shadow(0 0 6px rgba(191, 75, 10, 0.9)); }
+.near-marker { opacity: 0; transition: opacity 0.3s ease; }
+.is-near .near-marker { opacity: 1; }
+.is-near .near-marker path { animation: markerBounce 0.9s ease-in-out infinite; }
+@keyframes markerBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.bulb { fill: #FFD36B; animation: bulb 1.2s steps(2) infinite; }
+@keyframes bulb { 50% { fill: #FFF1C2; } }
+.monster-pupil { animation: lookAround 5s ease-in-out infinite; }
+@keyframes lookAround { 0%, 40%, 100% { transform: translateX(0); } 50%, 80% { transform: translateX(-12px); } }
+.smoke circle { animation: smoke 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.smoke circle:nth-child(2) { animation-delay: 1.2s; }
+.smoke circle:nth-child(3) { animation-delay: 2.4s; }
+@keyframes smoke { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(6px, -8px) scale(1.12); } }
+.steam { animation: smoke 3s ease-in-out infinite; }
+
+/* night */
+.town-night .town-sky { background: linear-gradient(180deg, #172150 0%, #33386B 55%, #6E587D 100%); }
+.town-night .town-stars { opacity: 1; }
+.town-night .town-sun { background: radial-gradient(circle at 40% 40%, #FFF6DA 0 48%, rgba(255, 246, 218, 0.18) 50% 68%, transparent 70%); }
+.town-night .layer-dim { filter: brightness(0.52) saturate(0.75) hue-rotate(-8deg); }
+.town-night .layer-dim-soft { filter: brightness(0.72) saturate(0.85); }
+.town-night .layer-lights { opacity: 1; }
+
+/* ---------- HUD ---------- */
+.town-hud-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem clamp(0.9rem, 2.5vw, 1.6rem);
+  pointer-events: none;
+}
+.town-hud-top > * { pointer-events: auto; }
+.town-brand {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.55rem;
+  color: #FFFFFF;
+  text-shadow: 0 2px 0 rgba(46, 36, 24, 0.55);
+}
+.town-brand span { color: #6B6158; }
+.town-nav { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end; }
+.town-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+  white-space: nowrap;
+}
+.town-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.town-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.town-btn:focus-visible { outline: 3px solid var(--rust); outline-offset: 2px; }
+.town-btn-primary { background: var(--rust); color: #FFF6EC; }
+.town-btn-icon { width: 2.3rem; padding: 0.45rem 0; font-size: 1rem; }
+@media (max-width: 760px) { .hide-sm { display: none; } }
+
+/* info card sits in the open sky, top-left */
+.town-card {
+  position: fixed;
+  z-index: 20;
+  left: clamp(0.75rem, 2.5vw, 1.6rem);
+  top: 4.6rem;
+  width: min(440px, calc(100vw - 1.5rem));
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 1.15rem 1.1rem;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 5px 5px 0 var(--ink);
+  animation: cardIn 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+@keyframes cardIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.town-card-photo {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+}
+.town-card-meta { font-size: 0.72rem; letter-spacing: 1.2px; text-transform: uppercase; color: #6B6158; font-weight: 600; margin-bottom: 0.15rem; }
+.town-card-title { font-family: var(--font-serif), Georgia, serif; font-size: 1.55rem; line-height: 1.15; margin-bottom: 0.3rem; }
+.town-card-body { font-size: 0.9rem; line-height: 1.5; color: #5A4A38; }
+.town-card-ctas { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.8rem; }
+@media (max-width: 640px) {
+  .town-card { padding: 0.85rem 0.95rem 0.95rem; }
+  .town-card-title { font-size: 1.3rem; }
+  .town-card-body { font-size: 0.84rem; }
+}
+
+.town-progress {
+  position: fixed;
+  z-index: 19;
+  right: clamp(0.9rem, 2.5vw, 1.6rem);
+  top: 4.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.town-progress::before {
+  content: "";
+  width: 90px;
+  height: 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1.5px solid var(--ink);
+}
+.town-progress-bar {
+  position: absolute;
+  left: 1.5px;
+  top: 50%;
+  translate: 0 -50%;
+  height: 3px;
+  max-width: 87px;
+  border-radius: 3px;
+  background: var(--rust);
+}
+.town-progress-bar { width: 0; }
+.town-progress span { min-width: 2.2em; text-align: right; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; padding: 0 0.3rem; }
+
+/* ---------- gate ---------- */
+.town-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(46, 36, 24, 0.28);
+  backdrop-filter: blur(2px);
+}
+.town-gate-card {
+  width: min(460px, 100%);
+  padding: 1.6rem 1.6rem 1.5rem;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 var(--ink);
+  animation: cardIn 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.town-gate-kicker { font-family: var(--font-hand), cursive; font-size: 1.35rem; color: #6B6158; margin-bottom: 0.2rem; }
+.town-gate-card h1 { font-family: var(--font-serif), Georgia, serif; font-weight: 400; font-size: 2rem; line-height: 1.1; margin-bottom: 0.6rem; }
+.town-gate-card p { font-size: 0.95rem; line-height: 1.5; color: #5A4A38; margin-bottom: 1rem; }
+.town-gate-card ul { display: grid; gap: 0.45rem; margin-bottom: 1.3rem; font-size: 0.88rem; color: #5A4A38; }
+.town-gate-card kbd {
+  display: inline-block;
+  min-width: 1.7rem;
+  padding: 0.05rem 0.4rem;
+  font: 600 0.75rem/1.5 var(--font-sans), sans-serif;
+  text-align: center;
+  color: var(--ink);
+  background: #F6E7CF;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 0 2px 0 var(--ink);
+}
+.town-gate-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.town-gate-actions .town-btn { padding: 0.6rem 1.1rem; font-size: 0.95rem; }
+.town-gate-link { font-size: 0.85rem; color: #5A4A38; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .town-progress { top: auto; bottom: 0.9rem; }
+}
+
+/* =========================================================================
+ * TOWN in the shared storybook language (see read.css)
+ * painted sky · paper grain · mono type · square cards with hard shadows
+ * ========================================================================= */
+.town-sky { background: url(/landing/sky.webp) center / cover no-repeat, linear-gradient(180deg, var(--sky-top), var(--sky-low)); }
+.town-night .town-sky { background: linear-gradient(180deg, #172150 0%, #33386B 55%, #6E587D 100%); }
+.town-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.3 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.town-brand, .town-btn, .town-card, .town-gate-card, .town-progress, .town-nav { font-family: var(--sb-mono); }
+.town-brand { font-weight: 600; letter-spacing: -0.02em; }
+.town-brand span { color: inherit; }
+.town-btn { border-radius: 2px; border-width: 2px; background: #FFFFFF; box-shadow: 3px 3px 0 var(--sb-ink); letter-spacing: -0.01em; }
+.town-btn-primary { background: var(--sb-ink); color: #FFFFFF; }
+.town-card, .town-gate-card { border-radius: 2px; background: #FFFFFF; border-width: 2px; box-shadow: 6px 6px 0 var(--sb-ink); }
+.town-card-title, .town-gate-card h1 { font-family: var(--sb-mono); font-weight: 600; letter-spacing: -0.03em; }
+.town-card-title { font-size: 1.3rem; }
+.town-gate-card h1 { font-size: 1.7rem; }
+.town-gate-kicker { font-family: var(--sb-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.town-gate-card kbd, .town-progress span { border-radius: 2px; }
+.town-card-body, .town-card p, .town-gate-card p, .town-gate-card ul { font-family: var(--sb-sans); }
+
+@media (prefers-reduced-motion: reduce) {
+  .town-neha img,
+  .cloud-drift, .bulb, .monster-pupil, .smoke circle, .steam,
+  .is-near .near-marker path, .neha-eyes, .neha-arm-wave, .town-stars span,
+  .neha-walking .neha-leg-front, .neha-walking .neha-leg-back, .neha-walking .neha-arm-front, .neha-walking .neha-arm-back, .neha-walking svg {
+    animation: none !important;
+  }
+}
+
+/* her speech bubble in town */
+.town-neha .av-bubble { top: -18%; left: 70%; font-size: 0.8rem; max-width: 220px; }
+.town-neha.neha-walking .av-bubble { opacity: 0; transform: scale(0.8); }
+@media (max-width: 700px) { .town-neha .av-bubble { max-width: 160px; font-size: 0.72rem; } }
+
+/* =========================================================================
+ * TOWN · PIXEL PLATFORMER THEME
+ * ========================================================================= */
+.town-sky {
+  background: linear-gradient(180deg,
+    #6EC1F0 0 18%, #7FC8F2 18% 34%, #92D0F4 34% 50%, #A6D9F5 50% 66%, #BBE2F7 66% 100%);
+}
+.town-night .town-sky {
+  background: linear-gradient(180deg,
+    #141B45 0 20%, #1C2457 20% 38%, #262E68 38% 56%, #343A78 56% 74%, #4A4886 74% 100%);
+}
+.town-scene::after { display: none; }
+.town-layer svg { shape-rendering: crispEdges; }
+/* blocky sun / moon */
+.town-sun { border-radius: 0; clip-path: polygon(30% 0, 70% 0, 70% 10%, 90% 10%, 90% 30%, 100% 30%, 100% 70%, 90% 70%, 90% 90%, 70% 90%, 70% 100%, 30% 100%, 30% 90%, 10% 90%, 10% 70%, 0 70%, 0 30%, 10% 30%, 10% 10%, 30% 10%); }
+.town-brand, .town-gate-card h1, .town-card-title, .town-gate-kicker, .town-progress span { font-family: var(--sb-pixel); letter-spacing: 0; }
+.town-counter { position: fixed; right: 1rem; top: 104px; z-index: 30; }
+@media (max-width: 700px) {
+  .town-counter { top: auto; right: auto; bottom: 0.9rem; left: 0.75rem; }
+}
+
+/* Jersey 10 sizing in the town */
+.town-brand { font-size: 1.6rem; font-weight: 400; }
+.town-card-title { font-size: 1.75rem; font-weight: 400; line-height: 1; }
+.town-gate-card h1 { font-size: 2.3rem; font-weight: 400; line-height: 1; }
+.town-gate-kicker { font-size: 1rem; }
+.town-progress span { font-size: 0.95rem; }
+.town-neha .av-bubble { font-size: 1.1rem; }
+@media (max-width: 700px) { .town-neha .av-bubble { font-size: 0.95rem; } }
+.town-neha::before {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -3%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(31, 26, 20, 0.3) 0%, rgba(31, 26, 20, 0) 70%);
+}
+
+/* =========================================================================
+ * TOWN · 2.5D DEPTH
+ * sky → sun → mountains (pahad) → hills → houses → foreground.
+ * Smooth shading replaces the flat pixel scenery; the UI keeps its
+ * pixel font and hard-shadow cards so it still matches read mode.
+ * ========================================================================= */
+.town-sky {
+  background: linear-gradient(180deg, #3FA6EA 0%, #6CBDF0 24%, #A5D7F4 46%, #D6EDF7 62%, #F3F6EC 78%);
+}
+.town-night .town-sky {
+  background: linear-gradient(180deg, #0F1640 0%, #1D2560 34%, #3A3F7E 60%, #6A5B8E 80%);
+}
+.town-layer svg { shape-rendering: auto; }
+
+/* the sun sits low, behind the mountains, so peaks slide across it */
+.town-sun {
+  top: 19%;
+  left: 57%;
+  right: auto;
+  width: clamp(130px, 15vw, 230px);
+  border-radius: 50%;
+  clip-path: none;
+  background: radial-gradient(circle at 42% 38%, #FFFDF0 0%, #FFF2BF 34%, #FFDD7A 68%, #FFC94F 100%);
+  box-shadow:
+    0 0 0 14px rgba(255, 236, 170, 0.28),
+    0 0 70px 30px rgba(255, 226, 140, 0.55),
+    0 0 220px 120px rgba(255, 240, 200, 0.45);
+}
+.town-sun::before {
+  content: "";
+  position: absolute;
+  inset: -70%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 244, 205, 0.32) 0 6deg, transparent 6deg 18deg);
+  -webkit-mask-image: radial-gradient(circle, #000 26%, transparent 68%);
+  mask-image: radial-gradient(circle, #000 26%, transparent 68%);
+  animation: sunSpin 90s linear infinite;
+  z-index: -1;
+}
+@keyframes sunSpin { to { transform: rotate(360deg); } }
+.town-night .town-sun {
+  background: radial-gradient(circle at 40% 38%, #FFFFF4 0%, #F3EED8 55%, #D9D2B8 100%);
+  box-shadow: 0 0 0 12px rgba(240, 236, 210, 0.12), 0 0 90px 30px rgba(220, 220, 255, 0.25);
+}
+.town-night .town-sun::before { display: none; }
+
+/* far things fade into the air */
+.layer-far { opacity: 0.92; }
+/* the nearest layer is out of focus, which pushes everything else back */
+.layer-front { filter: blur(2.5px); }
+.town-night .layer-front { filter: brightness(0.52) saturate(0.75) hue-rotate(-8deg) blur(2.5px); }
+
+/* live 3D: TownWorld sets --dx per house while you walk */
+.stop { --dx: 0; --dy: -26; }
+
+/* projects are the heroes: a warm glow behind each, brighter when you arrive */
+.stop-halo { opacity: 0.5; transition: opacity 0.5s ease; pointer-events: none; }
+.is-near .stop-halo { opacity: 1; }
+.town-night .stop-halo { opacity: 0.25; }
+.town-night .is-near .stop-halo { opacity: 0.6; }
+.roof-sign { transition: transform 0.3s ease; }
+.is-near .roof-sign { animation: signBob 1.8s ease-in-out infinite; }
+@keyframes signBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.stop-link:hover .stop-lift, .stop-link:focus-visible .stop-lift { transform: translateY(-10px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .town-sun::before, .is-near .roof-sign { animation: none !important; }
+}
+
+/* ---- 3D avatar walk cycle (frames are stepped by distance walked) ---- */
+.town-neha .walk-cycle {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 100%;
+  transform: translateX(-50%);
+  opacity: 0;
+  filter: drop-shadow(0 4px 4px rgba(31, 26, 20, 0.18));
+}
+.town-neha.neha-walking .walk-cycle { opacity: 1; animation: none; }
+.town-neha.neha-left .walk-cycle,
+.town-neha.neha-left.neha-walking .walk-cycle { transform: translateX(-50%) scaleX(-1); animation: none; }
+/* soft hand-off between standing and walking */
+.town-neha .town-neha-idle, .town-neha .walk-cycle { transition: opacity 0.14s ease; }

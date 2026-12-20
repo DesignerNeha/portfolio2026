@@ -67,16 +67,16 @@ export function Decision3RoleSwitcher() {
   const activeRole = roleConfigs[activeRoleIndex];
 
   return (
-    <div className="w-full bg-[#16140F] border border-[rgba(242,238,230,0.12)] rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-xl text-[#F2EEE6]">
+    <div className="w-full bg-[#FFFFFF] border border-[rgba(31,26,20,0.168)] rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-xl text-[#1F1A14]">
       {/* Role Switcher Tabs */}
       <div className="flex flex-col gap-2">
-        <span className="text-[0.78rem] font-mono uppercase tracking-wider text-[#B5B0A4]">
+        <span className="text-[0.78rem] font-mono uppercase tracking-wider text-[#5E554C]">
           Role View Switcher — Select a role to inspect its tailored interface:
         </span>
         <div
           role="tablist"
           aria-label="Field Fix Portal Roles"
-          className="flex flex-wrap gap-2 p-1.5 rounded-xl bg-[#12110E] border border-[rgba(242,238,230,0.08)]"
+          className="flex flex-wrap gap-2 p-1.5 rounded-xl bg-[#EEF8FD] border border-[rgba(31,26,20,0.112)]"
         >
           {roleConfigs.map((role, idx) => {
             const isSelected = idx === activeRoleIndex;
@@ -90,8 +90,8 @@ export function Decision3RoleSwitcher() {
                 onClick={() => setActiveRoleIndex(idx)}
                 className={`px-4 py-2 rounded-lg text-[0.85rem] font-medium transition-all duration-200 cursor-pointer ${
                   isSelected
-                    ? "bg-[#BF4B0A] text-[#F2EEE6] shadow-md"
-                    : "text-[#B5B0A4] hover:text-[#F2EEE6] hover:bg-[rgba(242,238,230,0.05)]"
+                    ? "bg-[#1F1A14] text-[#FFFFFF] shadow-md"
+                    : "text-[#5E554C] hover:text-[#1F1A14] hover:bg-[rgba(31,26,20,0.07)]"
                 }`}
               >
                 {role.name}
@@ -106,22 +106,22 @@ export function Decision3RoleSwitcher() {
         id={`panel-${activeRole.id}`}
         role="tabpanel"
         aria-labelledby={`tab-${activeRole.id}`}
-        className="p-4 rounded-xl bg-[rgba(191,75,10,0.08)] border border-[rgba(191,75,10,0.25)] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+        className="p-4 rounded-xl bg-[rgba(31,26,20,0.048)] border border-[rgba(31,26,20,0.225)] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
       >
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#BF4B0A]" />
-            <span className="text-[0.8rem] font-semibold text-[#BF4B0A] uppercase tracking-wider">
+            <span className="w-2 h-2 rounded-full bg-[#1F1A14]" />
+            <span className="text-[0.8rem] font-semibold text-[#1F1A14] uppercase tracking-wider">
               {activeRole.name} Screen View
             </span>
           </div>
-          <p className="text-[0.92rem] text-[#F2EEE6] font-medium leading-snug">
+          <p className="text-[0.92rem] text-[#1F1A14] font-medium leading-snug">
             {activeRole.whatItDoes}
           </p>
         </div>
 
         <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
-          <span className="text-[0.75rem] px-3 py-1 rounded bg-[#16140F] border border-[rgba(242,238,230,0.1)] text-[#E6E1D8] font-mono">
+          <span className="text-[0.75rem] px-3 py-1 rounded bg-[#FFFFFF] border border-[rgba(31,26,20,0.14)] text-[#3F372F] font-mono">
             {activeRole.primaryAction}
           </span>
         </div>

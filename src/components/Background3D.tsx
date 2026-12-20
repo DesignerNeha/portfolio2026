@@ -4,6 +4,7 @@ import React, { useRef, useMemo, useState, useEffect } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { useTheme } from "next-themes";
+import { usePathname } from "next/navigation";
 
 const ParticleWave = () => {
   const meshRef = useRef<THREE.Points>(null);
@@ -119,14 +120,18 @@ const Scene = () => {
   );
 };
 
+// The landing page and Town mode paint their own illustrated sky.
+const ILLUSTRATED_ROUTES = ["/", "/read", "/town"];
+
 export default function Background3D() {
   const [mounted, setMounted] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  if (!mounted) return null;
+  if (!mounted || ILLUSTRATED_ROUTES.includes(pathname)) return null;
 
   return (
     <div

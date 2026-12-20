@@ -1,19 +1,47 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Instrument_Serif } from "next/font/google";
+import { Space_Grotesk, Instrument_Serif, Caveat, Patrick_Hand, JetBrains_Mono, Jersey_10 } from "next/font/google";
 import "./globals.css";
+import "./town.css";
+import "./read.css";
 import Background3D from "@/components/Background3D";
 
 const spaceGrotesk = Space_Grotesk({
-  variable: "--font-sans",
+  variable: "--nf-sans",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
 });
 
 const instrumentSerif = Instrument_Serif({
-  variable: "--font-serif",
+  variable: "--nf-serif",
   subsets: ["latin"],
   weight: ["400"],
   style: ["normal", "italic"],
+});
+
+// Handwritten fonts for town signs and notes; mono for small labels
+const caveat = Caveat({
+  variable: "--font-hand",
+  subsets: ["latin"],
+  weight: ["500", "700"],
+});
+
+const patrickHand = Patrick_Hand({
+  variable: "--font-hand-body",
+  subsets: ["latin"],
+  weight: ["400"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-spec",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+});
+
+// readable retro-game display font (headings, bubbles, signs)
+const pixelify = Jersey_10({
+  variable: "--font-pixel",
+  subsets: ["latin"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -38,7 +66,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${instrumentSerif.variable} ${caveat.variable} ${patrickHand.variable} ${jetbrainsMono.variable} ${pixelify.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

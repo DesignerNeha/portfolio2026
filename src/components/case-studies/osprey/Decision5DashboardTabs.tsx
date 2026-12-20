@@ -8,17 +8,17 @@ export function Decision5DashboardTabs() {
   const [activeTab, setActiveTab] = useState<"budget" | "parts" | "prep">("budget");
 
   return (
-    <div className="w-full bg-[#16140F] border border-[rgba(242,238,230,0.12)] rounded-2xl p-6 sm:p-8 flex flex-col gap-8 shadow-xl text-[#F2EEE6]">
+    <div className="w-full bg-[#FFFFFF] border border-[rgba(31,26,20,0.168)] rounded-2xl p-6 sm:p-8 flex flex-col gap-8 shadow-xl text-[#1F1A14]">
       {/* 3-Tab Switcher Component */}
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#BF4B0A]" />
-            <span className="text-[0.8rem] font-semibold uppercase tracking-wider text-[#BF4B0A]">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#1F1A14]" />
+            <span className="text-[0.8rem] font-semibold uppercase tracking-wider text-[#1F1A14]">
               QM Role Dashboard — Tabbed Module Switcher
             </span>
           </div>
-          <span className="text-[0.75rem] font-mono text-[#8C877D]">
+          <span className="text-[0.75rem] font-mono text-[#6B6158]">
             Single-viewport layout
           </span>
         </div>
@@ -27,7 +27,7 @@ export function Decision5DashboardTabs() {
         <div
           role="tablist"
           aria-label="QM Dashboard Section Tabs"
-          className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 rounded-xl bg-[#12110E] border border-[rgba(242,238,230,0.08)]"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 rounded-xl bg-[#EEF8FD] border border-[rgba(31,26,20,0.112)]"
         >
           <button
             type="button"
@@ -36,8 +36,8 @@ export function Decision5DashboardTabs() {
             onClick={() => setActiveTab("budget")}
             className={`py-2.5 px-4 rounded-lg text-[0.85rem] font-medium transition-all duration-200 cursor-pointer ${
               activeTab === "budget"
-                ? "bg-[#BF4B0A] text-[#F2EEE6] shadow-md"
-                : "text-[#B5B0A4] hover:text-[#F2EEE6] hover:bg-[rgba(242,238,230,0.05)]"
+                ? "bg-[#1F1A14] text-[#FFFFFF] shadow-md"
+                : "text-[#5E554C] hover:text-[#1F1A14] hover:bg-[rgba(31,26,20,0.07)]"
             }`}
           >
             1. Budget Monitoring
@@ -49,8 +49,8 @@ export function Decision5DashboardTabs() {
             onClick={() => setActiveTab("parts")}
             className={`py-2.5 px-4 rounded-lg text-[0.85rem] font-medium transition-all duration-200 cursor-pointer ${
               activeTab === "parts"
-                ? "bg-[#BF4B0A] text-[#F2EEE6] shadow-md"
-                : "text-[#B5B0A4] hover:text-[#F2EEE6] hover:bg-[rgba(242,238,230,0.05)]"
+                ? "bg-[#1F1A14] text-[#FFFFFF] shadow-md"
+                : "text-[#5E554C] hover:text-[#1F1A14] hover:bg-[rgba(31,26,20,0.07)]"
             }`}
           >
             2. Part Details
@@ -62,8 +62,8 @@ export function Decision5DashboardTabs() {
             onClick={() => setActiveTab("prep")}
             className={`py-2.5 px-4 rounded-lg text-[0.85rem] font-medium transition-all duration-200 cursor-pointer ${
               activeTab === "prep"
-                ? "bg-[#BF4B0A] text-[#F2EEE6] shadow-md"
-                : "text-[#B5B0A4] hover:text-[#F2EEE6] hover:bg-[rgba(242,238,230,0.05)]"
+                ? "bg-[#1F1A14] text-[#FFFFFF] shadow-md"
+                : "text-[#5E554C] hover:text-[#1F1A14] hover:bg-[rgba(31,26,20,0.07)]"
             }`}
           >
             3. Preparation Status

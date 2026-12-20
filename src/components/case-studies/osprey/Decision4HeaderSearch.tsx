@@ -74,16 +74,16 @@ export function Decision4HeaderSearch() {
     : sampleResults;
 
   return (
-    <div className="w-full bg-[#16140F] border border-[rgba(242,238,230,0.12)] rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-xl text-[#F2EEE6]">
+    <div className="w-full bg-[#FFFFFF] border border-[rgba(31,26,20,0.168)] rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-xl text-[#1F1A14]">
       {/* Top Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[rgba(242,238,230,0.08)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[rgba(31,26,20,0.112)]">
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#BF4B0A]" />
-          <span className="text-[0.8rem] font-semibold uppercase tracking-wider text-[#BF4B0A]">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#1F1A14]" />
+          <span className="text-[0.8rem] font-semibold uppercase tracking-wider text-[#1F1A14]">
             Interactive Header Search Prototype
           </span>
         </div>
-        <span className="px-2.5 py-1 rounded bg-[rgba(242,238,230,0.06)] border border-[rgba(242,238,230,0.1)] text-[0.75rem] font-mono text-[#B5B0A4]">
+        <span className="px-2.5 py-1 rounded bg-[rgba(31,26,20,0.084)] border border-[rgba(31,26,20,0.14)] text-[0.75rem] font-mono text-[#5E554C]">
           Sample data
         </span>
       </div>
@@ -91,19 +91,19 @@ export function Decision4HeaderSearch() {
       {/* Simulated Header with Search Bar */}
       <div
         ref={containerRef}
-        className="relative w-full rounded-xl bg-[#12110E] border border-[rgba(242,238,230,0.1)] p-4 flex flex-col gap-3"
+        className="relative w-full rounded-xl bg-[#EEF8FD] border border-[rgba(31,26,20,0.14)] p-4 flex flex-col gap-3"
       >
         <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-sm font-semibold text-[#F2EEE6]">
-            <span className="text-[#BF4B0A]">OSPREY</span>
-            <span className="text-[#8C877D] text-xs">| Global Field Fix</span>
+          <div className="flex items-center gap-2 text-sm font-semibold text-[#1F1A14]">
+            <span className="text-[#1F1A14]">OSPREY</span>
+            <span className="text-[#6B6158] text-xs">| Global Field Fix</span>
           </div>
 
           {/* Search Input Box */}
           <div className="relative flex-1 max-w-lg">
             <div className="relative flex items-center">
               <svg
-                className="w-4 h-4 text-[#8C877D] absolute left-3.5 pointer-events-none"
+                className="w-4 h-4 text-[#6B6158] absolute left-3.5 pointer-events-none"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -121,20 +121,20 @@ export function Decision4HeaderSearch() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search field fix by CFT, VIN, title, or status..."
                 aria-label="Search field fixes"
-                className="w-full pl-10 pr-12 py-2.5 rounded-lg bg-[#1C1914] border border-[rgba(242,238,230,0.15)] text-[#F2EEE6] text-[0.88rem] focus:outline-none focus:border-[#BF4B0A] focus:ring-1 focus:ring-[#BF4B0A] placeholder-[#8C877D]"
+                className="w-full pl-10 pr-12 py-2.5 rounded-lg bg-[#FFFFFF] border border-[rgba(31,26,20,0.21)] text-[#1F1A14] text-[0.88rem] focus:outline-none focus:border-[#1F1A14] focus:ring-1 focus:ring-[#BF4B0A] placeholder-[#776C61]"
               />
 
-              <div className="absolute right-3 px-1.5 py-0.5 rounded bg-[#16140F] border border-[rgba(242,238,230,0.1)] text-[0.7rem] font-mono text-[#8C877D]">
+              <div className="absolute right-3 px-1.5 py-0.5 rounded bg-[#FFFFFF] border border-[rgba(31,26,20,0.14)] text-[0.7rem] font-mono text-[#6B6158]">
                 ⌘K
               </div>
             </div>
 
             {/* Dropdown with Recent Searches & Filter Chips */}
             {isFocused && (
-              <div className="absolute top-full left-0 right-0 mt-2 z-30 rounded-xl bg-[#16140F] border border-[rgba(191,75,10,0.35)] shadow-[0_20px_50px_rgba(0,0,0,0.7)] p-4 flex flex-col gap-4">
+              <div className="absolute top-full left-0 right-0 mt-2 z-30 rounded-xl bg-[#FFFFFF] border border-[rgba(31,26,20,0.315)] shadow-[0_20px_50px_rgba(0,0,0,0.7)] p-4 flex flex-col gap-4">
                 {/* Recent Searches */}
                 <div className="flex flex-col gap-2">
-                  <span className="text-[0.72rem] font-mono uppercase tracking-wider text-[#8C877D]">
+                  <span className="text-[0.72rem] font-mono uppercase tracking-wider text-[#6B6158]">
                     Recent Searches
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -143,7 +143,7 @@ export function Decision4HeaderSearch() {
                         key={term}
                         type="button"
                         onClick={() => handleSelectRecent(term)}
-                        className="px-2.5 py-1 rounded-md text-[0.78rem] bg-[#1C1914] hover:bg-[rgba(191,75,10,0.15)] hover:text-[#BF4B0A] text-[#E6E1D8] border border-[rgba(242,238,230,0.08)] transition-colors cursor-pointer"
+                        className="px-2.5 py-1 rounded-md text-[0.78rem] bg-[#EEF8FD] hover:bg-[rgba(31,26,20,0.09)] hover:text-[#BF4B0A] text-[#3F372F] border border-[rgba(31,26,20,0.112)] transition-colors cursor-pointer"
                       >
                         ⏱ {term}
                       </button>
@@ -153,7 +153,7 @@ export function Decision4HeaderSearch() {
 
                 {/* Filter Chips */}
                 <div className="flex flex-col gap-2">
-                  <span className="text-[0.72rem] font-mono uppercase tracking-wider text-[#8C877D]">
+                  <span className="text-[0.72rem] font-mono uppercase tracking-wider text-[#6B6158]">
                     Quick Filter Chips
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -167,7 +167,7 @@ export function Decision4HeaderSearch() {
                         key={chip}
                         type="button"
                         onClick={() => handleSelectChip(chip.split(": ")[1] || chip)}
-                        className="px-2.5 py-1 rounded-full text-[0.78rem] bg-[rgba(242,238,230,0.05)] hover:bg-[#BF4B0A] hover:text-[#F2EEE6] text-[#B5B0A4] border border-[rgba(242,238,230,0.1)] transition-colors cursor-pointer"
+                        className="px-2.5 py-1 rounded-full text-[0.78rem] bg-[rgba(31,26,20,0.07)] hover:bg-[#1F1A14] hover:text-[#FFFFFF] text-[#5E554C] border border-[rgba(31,26,20,0.14)] transition-colors cursor-pointer"
                       >
                         {chip}
                       </button>
@@ -176,8 +176,8 @@ export function Decision4HeaderSearch() {
                 </div>
 
                 {/* Live Filtered Results */}
-                <div className="flex flex-col gap-2 pt-2 border-t border-[rgba(242,238,230,0.08)]">
-                  <div className="flex items-center justify-between text-[0.72rem] font-mono text-[#8C877D]">
+                <div className="flex flex-col gap-2 pt-2 border-t border-[rgba(31,26,20,0.112)]">
+                  <div className="flex items-center justify-between text-[0.72rem] font-mono text-[#6B6158]">
                     <span>Results ({filteredResults.length})</span>
                     <span>Click result to inspect</span>
                   </div>
@@ -185,15 +185,15 @@ export function Decision4HeaderSearch() {
                     {filteredResults.map((res) => (
                       <div
                         key={res.id}
-                        className="p-2.5 rounded-lg bg-[#12110E] hover:bg-[#1F1C16] border border-[rgba(242,238,230,0.06)] flex items-center justify-between gap-3 text-left transition-colors cursor-pointer"
+                        className="p-2.5 rounded-lg bg-[#EEF8FD] hover:bg-[#EEF8FD] border border-[rgba(31,26,20,0.084)] flex items-center justify-between gap-3 text-left transition-colors cursor-pointer"
                       >
                         <div className="flex flex-col">
-                          <span className="text-[0.85rem] font-medium text-[#F2EEE6]">{res.title}</span>
-                          <span className="text-[0.75rem] text-[#8C877D] font-mono">
+                          <span className="text-[0.85rem] font-medium text-[#1F1A14]">{res.title}</span>
+                          <span className="text-[0.75rem] text-[#6B6158] font-mono">
                             {res.id} · {res.cft} · {res.region}
                           </span>
                         </div>
-                        <span className="px-2 py-0.5 rounded text-[0.72rem] font-medium bg-[rgba(191,75,10,0.15)] text-[#BF4B0A]">
+                        <span className="px-2 py-0.5 rounded text-[0.72rem] font-medium bg-[rgba(31,26,20,0.09)] text-[#1F1A14]">
                           {res.status}
                         </span>
                       </div>
@@ -216,8 +216,8 @@ export function Decision4HeaderSearch() {
               onClick={() => setViewMode("quick")}
               className={`px-4 py-1.5 rounded-lg text-[0.82rem] font-medium transition-colors cursor-pointer ${
                 viewMode === "quick"
-                  ? "bg-[#BF4B0A] text-[#F2EEE6] shadow-md"
-                  : "bg-[#1C1914] text-[#B5B0A4] hover:text-[#F2EEE6]"
+                  ? "bg-[#1F1A14] text-[#FFFFFF] shadow-md"
+                  : "bg-[#EEF8FD] text-[#5E554C] hover:text-[#1F1A14]"
               }`}
             >
               Header Search
@@ -228,14 +228,14 @@ export function Decision4HeaderSearch() {
               onClick={() => setViewMode("full")}
               className={`px-4 py-1.5 rounded-lg text-[0.82rem] font-medium transition-colors cursor-pointer ${
                 viewMode === "full"
-                  ? "bg-[#BF4B0A] text-[#F2EEE6] shadow-md"
-                  : "bg-[#1C1914] text-[#B5B0A4] hover:text-[#F2EEE6]"
+                  ? "bg-[#1F1A14] text-[#FFFFFF] shadow-md"
+                  : "bg-[#EEF8FD] text-[#5E554C] hover:text-[#1F1A14]"
               }`}
             >
               Search Screen
             </button>
           </div>
-          <span className="text-[0.75rem] text-[#8C877D] font-mono">
+          <span className="text-[0.75rem] text-[#6B6158] font-mono">
             {viewMode === "quick" ? "Direct Header Access" : "Multi-parameter Criteria View"}
           </span>
         </div>

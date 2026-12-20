@@ -80,16 +80,16 @@ const optionDirections: OptionData[] = [
 
 export function LogoResearchMatrix() {
   return (
-    <div className="w-full bg-[#12110E] border border-[rgba(242,238,230,0.1)] rounded-2xl p-6 sm:p-8 flex flex-col gap-6 text-[#F2EEE6] shadow-2xl">
+    <div className="w-full bg-[#EEF8FD] border border-[rgba(31,26,20,0.14)] rounded-2xl p-6 sm:p-8 flex flex-col gap-6 text-[#1F1A14] shadow-2xl">
       {/* Header */}
       <div className="flex flex-col gap-2">
-        <span className="text-[0.75rem] font-mono uppercase tracking-widest text-[#BF4B0A] font-bold">
+        <span className="text-[0.75rem] font-mono uppercase tracking-widest text-[#1F1A14] font-bold">
           LOGO RESEARCH
         </span>
-        <h3 className="text-[1.75rem] sm:text-[2.2rem] font-bold text-[#F2EEE6] tracking-tight leading-tight">
+        <h3 className="text-[1.75rem] sm:text-[2.2rem] font-bold text-[#1F1A14] tracking-tight leading-tight">
           Six keywords. Four directions. One logo.
         </h3>
-        <p className="text-[0.95rem] text-[#B5B0A4] leading-relaxed max-w-3xl">
+        <p className="text-[0.95rem] text-[#5E554C] leading-relaxed max-w-3xl">
           I wrote the keywords first, then scored every option against them before choosing.
         </p>
       </div>
@@ -98,15 +98,15 @@ export function LogoResearchMatrix() {
       <div className="w-full overflow-x-auto pt-4 pb-2 -mx-2 px-2 sm:mx-0 sm:px-0">
         <div className="min-w-[760px] grid grid-cols-5 gap-3 sm:gap-4 items-stretch">
           {/* Column 1: The Brief Card */}
-          <div className="rounded-2xl bg-[#16140F] border border-[rgba(242,238,230,0.1)] p-4 sm:p-5 flex flex-col justify-between">
+          <div className="rounded-2xl bg-[#FFFFFF] border border-[rgba(31,26,20,0.14)] p-4 sm:p-5 flex flex-col justify-between">
             <div>
-              <span className="text-[0.68rem] font-mono uppercase tracking-widest text-[#8C877D] font-bold block">
+              <span className="text-[0.68rem] font-mono uppercase tracking-widest text-[#776C61] font-bold block">
                 THE BRIEF IN SIX WORDS
               </span>
-              <h4 className="text-[0.92rem] font-medium text-[#F2EEE6] leading-snug mt-2">
+              <h4 className="text-[0.92rem] font-medium text-[#1F1A14] leading-snug mt-2">
                 Every option is judged against the same six words, so I could compare them fairly.
               </h4>
-              <p className="text-[0.75rem] text-[#8C877D] mt-2.5 leading-normal">
+              <p className="text-[0.75rem] text-[#776C61] mt-2.5 leading-normal">
                 Read down a column to see how an option scores.
               </p>
             </div>
@@ -118,14 +118,14 @@ export function LogoResearchMatrix() {
                   key={kw.id}
                   className={`h-11 flex items-center gap-2.5 ${
                     idx < keywords.length - 1
-                      ? "border-b border-[rgba(242,238,230,0.06)]"
+                      ? "border-b border-[rgba(31,26,20,0.084)]"
                       : ""
                   }`}
                 >
-                  <span className="w-5 h-5 rounded-full bg-[#1C1914] border border-[rgba(242,238,230,0.12)] text-[#BF4B0A] text-[0.7rem] font-mono flex items-center justify-center font-bold shrink-0">
+                  <span className="w-5 h-5 rounded-full bg-[#EEF8FD] border border-[rgba(31,26,20,0.168)] text-[#1F1A14] text-[0.7rem] font-mono flex items-center justify-center font-bold shrink-0">
                     {kw.id}
                   </span>
-                  <span className="text-[0.85rem] text-[#E6E1D8] font-medium truncate">
+                  <span className="text-[0.85rem] text-[#3F372F] font-medium truncate">
                     {kw.label}
                   </span>
                 </div>
@@ -146,13 +146,13 @@ export function LogoResearchMatrix() {
                 key={opt.id}
                 className={`rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition-all duration-200 relative ${
                   isFav
-                    ? "bg-[#16140F] border-2 border-[#BF4B0A] shadow-[0_0_30px_rgba(191,75,10,0.18)]"
-                    : "bg-[#16140F] border border-[rgba(242,238,230,0.1)] hover:border-[rgba(242,238,230,0.18)]"
+                    ? "bg-[#FFFFFF] border-2 border-[#BF4B0A] shadow-[0_0_30px_rgba(191,75,10,0.18)]"
+                    : "bg-[#FFFFFF] border border-[rgba(31,26,20,0.14)] hover:border-[rgba(31,26,20,0.252)]"
                 }`}
               >
                 {/* Favourite Ribbon */}
                 {isFav && (
-                  <div className="absolute -top-3.5 right-4 px-3 py-0.5 rounded-full bg-[#BF4B0A] text-[#12110E] text-[0.68rem] font-bold tracking-wider uppercase shadow-md z-20">
+                  <div className="absolute -top-3.5 right-4 px-3 py-0.5 rounded-full bg-[#1F1A14] text-[#FFFFFF] text-[0.68rem] font-bold tracking-wider uppercase shadow-md z-20">
                     FAVOURITE
                   </div>
                 )}
@@ -163,7 +163,7 @@ export function LogoResearchMatrix() {
                     className={`w-full aspect-square rounded-xl flex items-center justify-center p-2.5 sm:p-3 overflow-hidden mb-3 transition-all ${
                       imageSrc
                         ? "bg-white shadow-[0_4px_20px_rgba(0,0,0,0.3)]"
-                        : "bg-[#12110E] border border-dashed border-[rgba(242,238,230,0.18)]"
+                        : "bg-[#EEF8FD] border border-dashed border-[rgba(31,26,20,0.252)]"
                     }`}
                   >
                     {imageSrc ? (
@@ -173,10 +173,10 @@ export function LogoResearchMatrix() {
                         className="w-full h-full object-contain"
                       />
                     ) : (
-                      <div className="flex flex-col items-center justify-center gap-1.5 text-[#8C877D]">
-                        <div className="w-8 h-8 rounded-lg bg-[rgba(242,238,230,0.04)] border border-[rgba(242,238,230,0.08)] flex items-center justify-center">
+                      <div className="flex flex-col items-center justify-center gap-1.5 text-[#776C61]">
+                        <div className="w-8 h-8 rounded-lg bg-[rgba(31,26,20,0.056)] border border-[rgba(31,26,20,0.112)] flex items-center justify-center">
                           <svg
-                            className="w-4 h-4 text-[#BF4B0A] opacity-60"
+                            className="w-4 h-4 text-[#1F1A14] opacity-60"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -189,7 +189,7 @@ export function LogoResearchMatrix() {
                             />
                           </svg>
                         </div>
-                        <span className="text-[0.65rem] font-mono tracking-wider uppercase text-[#8C877D]">
+                        <span className="text-[0.65rem] font-mono tracking-wider uppercase text-[#776C61]">
                           Logo Space
                         </span>
                       </div>
@@ -197,13 +197,13 @@ export function LogoResearchMatrix() {
                   </div>
 
                   {/* Option Name & Score */}
-                  <div className="flex items-center justify-between pb-3 border-b border-[rgba(242,238,230,0.08)]">
-                    <span className="text-[0.9rem] font-bold text-[#F2EEE6]">
+                  <div className="flex items-center justify-between pb-3 border-b border-[rgba(31,26,20,0.112)]">
+                    <span className="text-[0.9rem] font-bold text-[#1F1A14]">
                       {opt.name}
                     </span>
-                    <span className="text-[0.88rem] font-bold text-[#F2EEE6] font-mono">
+                    <span className="text-[0.88rem] font-bold text-[#1F1A14] font-mono">
                       {opt.scoreNumber}
-                      <span className="text-[#8C877D] font-normal text-[0.75rem]">
+                      <span className="text-[#776C61] font-normal text-[0.75rem]">
                         /6
                       </span>
                     </span>
@@ -216,14 +216,14 @@ export function LogoResearchMatrix() {
                         key={idx}
                         className={`h-11 flex items-center justify-center ${
                           idx < opt.matches.length - 1
-                            ? "border-b border-[rgba(242,238,230,0.06)]"
+                            ? "border-b border-[rgba(31,26,20,0.084)]"
                             : ""
                         }`}
                       >
                         {isMatch ? (
                           <span className="w-5 h-5 rounded-full bg-[#BF4B0A] flex items-center justify-center shadow-sm">
                             <svg
-                              className="w-3 h-3 text-[#12110E]"
+                              className="w-3 h-3 text-[#EEF8FD]"
                               fill="none"
                               viewBox="0 0 24 24"
                               stroke="currentColor"
@@ -237,7 +237,7 @@ export function LogoResearchMatrix() {
                             </svg>
                           </span>
                         ) : (
-                          <span className="w-5 h-5 rounded-full border border-[rgba(242,238,230,0.22)] bg-transparent" />
+                          <span className="w-5 h-5 rounded-full border border-[rgba(31,26,20,0.308)] bg-transparent" />
                         )}
                       </div>
                     ))}
@@ -245,31 +245,31 @@ export function LogoResearchMatrix() {
                 </div>
 
                 {/* Sentiment Badge at bottom */}
-                <div className="h-8 mt-3 pt-2 flex items-center justify-center gap-1.5 border-t border-[rgba(242,238,230,0.06)]">
+                <div className="h-8 mt-3 pt-2 flex items-center justify-center gap-1.5 border-t border-[rgba(31,26,20,0.084)]">
                   {opt.sentiment.type === "not-convinced" && (
                     <>
                       <span className="text-sm opacity-60">🙁</span>
-                      <span className="text-[0.75rem] text-[#8C877D]">
+                      <span className="text-[0.75rem] text-[#776C61]">
                         {opt.sentiment.label}
                       </span>
                     </>
                   )}
                   {opt.sentiment.type === "liked" && (
                     <>
-                      <span className="w-4 h-4 rounded-full bg-[#1E3A5F] text-[#60A5FA] flex items-center justify-center text-[0.65rem]">
+                      <span className="w-4 h-4 rounded-full bg-[rgba(31,26,20,0.1)] text-[#1F1A14] flex items-center justify-center text-[0.65rem]">
                         👍
                       </span>
-                      <span className="text-[0.75rem] text-[#93C5FD]">
+                      <span className="text-[0.75rem] text-[#3F372F]">
                         {opt.sentiment.label}
                       </span>
                     </>
                   )}
                   {opt.sentiment.type === "favourite" && (
                     <>
-                      <span className="w-4 h-4 rounded-full bg-[#BF4B0A] text-[#12110E] flex items-center justify-center text-[0.65rem] font-bold">
+                      <span className="w-4 h-4 rounded-full bg-[#1F1A14] text-[#FFFFFF] flex items-center justify-center text-[0.65rem] font-bold">
                         ♥
                       </span>
-                      <span className="text-[0.75rem] text-[#BF4B0A] font-semibold">
+                      <span className="text-[0.75rem] text-[#1F1A14] font-semibold">
                         {opt.sentiment.label}
                       </span>
                     </>
@@ -282,10 +282,10 @@ export function LogoResearchMatrix() {
       </div>
 
       {/* Footer Callout & Legend */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-[rgba(242,238,230,0.08)]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-[rgba(31,26,20,0.112)]">
         <div className="border-l-2 border-[#BF4B0A] pl-3 py-1">
-          <p className="text-[0.88rem] text-[#B5B0A4] leading-relaxed">
-            <strong className="text-[#F2EEE6] font-semibold">
+          <p className="text-[0.88rem] text-[#5E554C] leading-relaxed">
+            <strong className="text-[#1F1A14] font-semibold">
               No option covered all six keywords.
             </strong>{" "}
             Option Three came closest at 4 of 6, and Option Four is the one that
@@ -294,10 +294,10 @@ export function LogoResearchMatrix() {
         </div>
 
         <div className="flex items-center gap-4 shrink-0 text-[0.78rem]">
-          <div className="flex items-center gap-2 text-[#B5B0A4]">
+          <div className="flex items-center gap-2 text-[#5E554C]">
             <span className="w-4 h-4 rounded-full bg-[#BF4B0A] flex items-center justify-center">
               <svg
-                className="w-2.5 h-2.5 text-[#12110E]"
+                className="w-2.5 h-2.5 text-[#EEF8FD]"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -313,8 +313,8 @@ export function LogoResearchMatrix() {
             <span>Matches the keyword</span>
           </div>
 
-          <div className="flex items-center gap-2 text-[#8C877D]">
-            <span className="w-4 h-4 rounded-full border border-[rgba(242,238,230,0.3)] bg-transparent" />
+          <div className="flex items-center gap-2 text-[#776C61]">
+            <span className="w-4 h-4 rounded-full border border-[rgba(31,26,20,0.42)] bg-transparent" />
             <span>Does not</span>
           </div>
         </div>

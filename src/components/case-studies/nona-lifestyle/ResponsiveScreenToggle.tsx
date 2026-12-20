@@ -10,17 +10,17 @@ export function ResponsiveScreenToggle() {
   const isDesktop = viewMode === "desktop";
 
   return (
-    <div className="w-full bg-[#16140F] border border-[rgba(242,238,230,0.12)] rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-xl text-[#F2EEE6]">
+    <div className="w-full bg-[#FFFFFF] border border-[rgba(31,26,20,0.168)] rounded-2xl p-6 sm:p-8 flex flex-col gap-6 shadow-xl text-[#1F1A14]">
       {/* Header Bar with Toggle */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[rgba(242,238,230,0.08)] pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[rgba(31,26,20,0.112)] pb-4">
         <div className="flex flex-col gap-1 text-left">
           <div className="flex items-center gap-2.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#BF4B0A]" />
-            <span className="text-[0.8rem] font-mono uppercase tracking-wider text-[#BF4B0A] font-semibold">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#1F1A14]" />
+            <span className="text-[0.8rem] font-mono uppercase tracking-wider text-[#1F1A14] font-semibold">
               Responsive Adaptation Matrix
             </span>
           </div>
-          <p className="text-[0.85rem] text-[#B5B0A4] mt-0.5">
+          <p className="text-[0.85rem] text-[#5E554C] mt-0.5">
             Switch between desktop procurement and on-the-shop-floor mobile layouts.
           </p>
         </div>
@@ -29,7 +29,7 @@ export function ResponsiveScreenToggle() {
         <div
           role="tablist"
           aria-label="Responsive viewport mode"
-          className="flex items-center p-1 rounded-xl bg-[#12110E] border border-[rgba(242,238,230,0.1)]"
+          className="flex items-center p-1 rounded-xl bg-[#EEF8FD] border border-[rgba(31,26,20,0.14)]"
         >
           <button
             type="button"
@@ -38,8 +38,8 @@ export function ResponsiveScreenToggle() {
             onClick={() => setViewMode("desktop")}
             className={`py-1.5 px-3.5 rounded-lg text-[0.82rem] font-medium transition-all cursor-pointer flex items-center gap-2 ${
               isDesktop
-                ? "bg-[#BF4B0A] text-[#F2EEE6] shadow-md shadow-[rgba(191,75,10,0.3)]"
-                : "text-[#B5B0A4] hover:text-[#F2EEE6]"
+                ? "bg-[#1F1A14] text-[#FFFFFF] shadow-md shadow-[rgba(31,26,20,0.15)]"
+                : "text-[#5E554C] hover:text-[#1F1A14]"
             }`}
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -57,8 +57,8 @@ export function ResponsiveScreenToggle() {
             onClick={() => setViewMode("mobile")}
             className={`py-1.5 px-3.5 rounded-lg text-[0.82rem] font-medium transition-all cursor-pointer flex items-center gap-2 ${
               !isDesktop
-                ? "bg-[#BF4B0A] text-[#F2EEE6] shadow-md shadow-[rgba(191,75,10,0.3)]"
-                : "text-[#B5B0A4] hover:text-[#F2EEE6]"
+                ? "bg-[#1F1A14] text-[#FFFFFF] shadow-md shadow-[rgba(31,26,20,0.15)]"
+                : "text-[#5E554C] hover:text-[#1F1A14]"
             }`}
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

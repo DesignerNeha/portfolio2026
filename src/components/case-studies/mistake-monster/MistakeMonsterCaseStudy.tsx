@@ -1,23 +1,16 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback, useSyncExternalStore } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Poppins } from "next/font/google";
 import { motion, useReducedMotion } from "framer-motion";
-import { Sun, Moon, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import ImageSlot from "../osprey/ImageSlot";
 import {
   mistakeMonsterImages,
   mistakeMonsterGallery,
 } from "./mistake-monster-images";
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-  variable: "--font-poppins",
-});
 
 interface MistakeMonsterCaseStudyProps {
   prevCaseName?: string;
@@ -25,25 +18,6 @@ interface MistakeMonsterCaseStudyProps {
   nextCaseName?: string;
   nextCaseUrl?: string;
 }
-
-const subscribeTheme = (callback: () => void) => {
-  if (typeof document === "undefined") return () => {};
-  const observer = new MutationObserver(callback);
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["data-theme"],
-  });
-  return () => observer.disconnect();
-};
-
-const getThemeSnapshot = (): "light" | "dark" => {
-  if (typeof document === "undefined") return "dark";
-  return document.documentElement.getAttribute("data-theme") === "light"
-    ? "light"
-    : "dark";
-};
-
-const getThemeServerSnapshot = (): "light" | "dark" => "dark";
 
 const heroSpecs = [
   {
@@ -177,25 +151,18 @@ const whatsNextItems = [
 
 export function MistakeMonsterCaseStudy({
   prevCaseName = "BlinkPlay - A short form drama platform",
-  prevCaseUrl = "blinkplay",
+  prevCaseUrl = "https://www.figma.com/proto/WAUU3LyJDX658QYqz2fvDu/Short-Form-Drama-application?node-id=20-75&t=jDDxnTvv6c8hSuct-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A8",
   nextCaseName = "KOVA AI Tool & Agent Platform",
   nextCaseUrl = "kova",
 }: MistakeMonsterCaseStudyProps) {
+  // BlinkPlay is a Figma prototype, not a case study page: open it in a new tab
+  const prevHref = prevCaseUrl.startsWith("http") ? prevCaseUrl : `/case-studies/${prevCaseUrl}`;
+  const prevLinkProps = prevHref.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {};
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSlide, setActiveSlide] = useState(0);
-  const theme = useSyncExternalStore(
-    subscribeTheme,
-    getThemeSnapshot,
-    getThemeServerSnapshot
-  );
   const prefersReducedMotion = useReducedMotion();
   const galleryTrackRef = useRef<HTMLDivElement>(null);
 
-  const toggleTheme = () => {
-    const next = theme === "light" ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("theme", next);
-  };
 
   // Scroll to top on mount
   useEffect(() => {
@@ -295,14 +262,11 @@ export function MistakeMonsterCaseStudy({
 
   return (
     <div
-      className={`${poppins.variable} font-sans min-h-screen bg-[var(--background)] text-[var(--foreground)] selection:bg-[#BF4B0A] selection:text-white transition-colors duration-200 pb-28 sm:pb-20 antialiased`}
-      style={{
-        fontFamily: "var(--font-poppins), 'Poppins', sans-serif",
-      }}
+      className={`cs-skin min-h-screen bg-[var(--background)] text-[var(--foreground)] selection:bg-[#BF4B0A] selection:text-white transition-colors duration-200 pb-28 sm:pb-20 antialiased`}
     >
       {/* Scroll Progress Bar */}
       <div
-        className="fixed top-0 left-0 h-[3px] bg-[var(--color-primary)] z-[1001] transition-all duration-150"
+        className="fixed top-0 left-0 h-[3px] bg-[#1F1A14] z-[1001] transition-all duration-150"
         style={{ width: `${scrollProgress}%` }}
         role="progressbar"
         aria-valuenow={Math.round(scrollProgress)}
@@ -323,8 +287,8 @@ export function MistakeMonsterCaseStudy({
         }}
       >
         <Link
-          href="/"
-          className="text-[0.88rem] sm:text-[0.92rem] font-semibold text-[var(--color-primary)] inline-flex items-center gap-2 hover:opacity-80 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] rounded-md px-1"
+          href="/read#work"
+          className="text-[0.88rem] sm:text-[0.92rem] font-semibold text-[#BF4B0A] inline-flex items-center gap-2 hover:opacity-80 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] rounded-md px-1"
         >
           ← <span className="hidden sm:inline">Back to portfolio</span>
           <span className="sm:hidden">Portfolio</span>
@@ -333,29 +297,16 @@ export function MistakeMonsterCaseStudy({
         <div className="flex items-center gap-3 sm:gap-6">
           <span className="hidden sm:inline text-[0.92rem] font-medium text-[var(--text-muted)]">
             Self Learning{" "}
-            <span className="text-[var(--color-primary)] font-bold">02/02</span>
+            <span className="text-[#1F1A14] font-bold">02/02</span>
           </span>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="p-2 rounded-full text-[var(--foreground)] hover:bg-[var(--card-bg)] border border-transparent hover:border-[var(--border)] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
-            aria-label={
-              theme === "light" ? "Switch to dark theme" : "Switch to light theme"
-            }
-          >
-            {theme === "light" ? (
-              <Moon className="w-5 h-5" />
-            ) : (
-              <Sun className="w-5 h-5" />
-            )}
-          </button>
         </div>
 
         <div className="hidden md:flex items-center gap-5">
           {prevCaseUrl && (
             <Link
-              href={`/case-studies/${prevCaseUrl}`}
-              className="text-[0.88rem] font-medium text-[var(--text-muted)] hover:text-[var(--color-primary)] inline-flex items-center gap-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] rounded-md px-1"
+              href={prevHref}
+              {...prevLinkProps}
+              className="text-[0.88rem] font-medium text-[var(--text-muted)] hover:text-[#BF4B0A] inline-flex items-center gap-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] rounded-md px-1"
             >
               ← Previous Project
             </Link>
@@ -363,7 +314,7 @@ export function MistakeMonsterCaseStudy({
           {nextCaseUrl && (
             <Link
               href={`/case-studies/${nextCaseUrl}`}
-              className="text-[0.88rem] font-medium text-[var(--color-primary)] hover:opacity-80 inline-flex items-center gap-1.5 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] rounded-md px-1"
+              className="text-[0.88rem] font-medium text-[#BF4B0A] hover:opacity-80 inline-flex items-center gap-1.5 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] rounded-md px-1"
             >
               Next Project →
             </Link>
@@ -379,7 +330,8 @@ export function MistakeMonsterCaseStudy({
         >
           {prevCaseUrl ? (
             <Link
-              href={`/case-studies/${prevCaseUrl}`}
+              href={prevHref}
+              {...prevLinkProps}
               className="text-[0.78rem] font-medium text-[var(--text-muted)] px-3 py-2 rounded-full hover:bg-[var(--card-bg)] focus-visible:outline-2 focus-visible:outline-[var(--color-primary)]"
             >
               ← Prev
@@ -390,14 +342,14 @@ export function MistakeMonsterCaseStudy({
             </span>
           )}
 
-          <span className="text-[0.75rem] font-bold text-[var(--color-primary)] px-2 font-mono">
+          <span className="text-[0.75rem] font-bold text-[#1F1A14] px-2 font-mono">
             02/02
           </span>
 
           {nextCaseUrl ? (
             <Link
               href={`/case-studies/${nextCaseUrl}`}
-              className="text-[0.78rem] font-medium text-[var(--color-primary)] px-3 py-2 rounded-full hover:bg-[var(--card-bg)] focus-visible:outline-2 focus-visible:outline-[var(--color-primary)]"
+              className="text-[0.78rem] font-medium text-[#BF4B0A] px-3 py-2 rounded-full hover:bg-[var(--card-bg)] focus-visible:outline-2 focus-visible:outline-[var(--color-primary)]"
             >
               Next →
             </Link>
@@ -430,14 +382,14 @@ export function MistakeMonsterCaseStudy({
                 {tag}
               </span>
             ))}
-            <span className="text-[0.74rem] font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-[rgba(191,75,10,0.12)] border border-[rgba(191,75,10,0.35)] text-[var(--color-primary)] font-semibold">
+            <span className="text-[0.74rem] font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-[rgba(31,26,20,0.072)] border border-[rgba(31,26,20,0.315)] text-[#1F1A14] font-semibold">
               Concept · not tested with children
             </span>
           </div>
 
           {/* Title, Tagline & One-Line Summary */}
           <div className="flex flex-col gap-3">
-            <p className="text-[1.05rem] sm:text-[1.18rem] font-semibold tracking-wide text-[var(--color-primary)]">
+            <p className="text-[1.05rem] sm:text-[1.18rem] font-semibold tracking-wide text-[#1F1A14]">
               Catch the mistake.
             </p>
             <h1 className="text-[2.5rem] sm:text-[3.5rem] md:text-[4.2rem] font-bold tracking-tight text-[var(--foreground)] leading-[1.08]">
@@ -489,7 +441,7 @@ export function MistakeMonsterCaseStudy({
             </div>
 
             <div className="md:col-span-7 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--spec-bg)] shadow-xl flex flex-col">
-              <div className="w-full flex-1 bg-[#16140F] flex items-center justify-center">
+              <div className="w-full flex-1 bg-[#FFFFFF] flex items-center justify-center">
                 <Image
                   src={mistakeMonsterImages.coverScreen}
                   alt="Mistake Monster app cover screen featuring Mo and the Catch the mistake tagline"
@@ -511,7 +463,7 @@ export function MistakeMonsterCaseStudy({
            ========================================================= */}
         <section id="section-01" className="reveal flex flex-col gap-6 text-left">
           <div className="flex items-center gap-3">
-            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[var(--color-primary)]">
+            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[#1F1A14]">
               01
             </span>
             <h2 className="text-[1.8rem] sm:text-[2.2rem] font-bold text-[var(--foreground)] tracking-tight">
@@ -561,7 +513,7 @@ export function MistakeMonsterCaseStudy({
            ========================================================= */}
         <section id="section-02" className="reveal flex flex-col gap-6 text-left">
           <div className="flex items-center gap-3">
-            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[var(--color-primary)]">
+            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[#1F1A14]">
               02
             </span>
             <h2 className="text-[1.8rem] sm:text-[2.2rem] font-bold text-[var(--foreground)] tracking-tight">
@@ -573,7 +525,7 @@ export function MistakeMonsterCaseStudy({
             {/* Room 1: Number Room */}
             <div className="p-6 rounded-2xl bg-[var(--section-bg-alt)] border border-[var(--border)] flex flex-col justify-between gap-4">
               <div className="flex flex-col gap-2">
-                <span className="text-[0.72rem] font-mono uppercase tracking-wider text-[var(--color-primary)] font-semibold">
+                <span className="text-[0.72rem] font-mono uppercase tracking-wider text-[#1F1A14] font-semibold">
                   Room 01
                 </span>
                 <h3 className="text-[1.2rem] font-bold text-[var(--foreground)]">
@@ -588,7 +540,7 @@ export function MistakeMonsterCaseStudy({
             {/* Room 2: Word Room */}
             <div className="p-6 rounded-2xl bg-[var(--section-bg-alt)] border border-[var(--border)] flex flex-col justify-between gap-4">
               <div className="flex flex-col gap-2">
-                <span className="text-[0.72rem] font-mono uppercase tracking-wider text-[var(--color-primary)] font-semibold">
+                <span className="text-[0.72rem] font-mono uppercase tracking-wider text-[#1F1A14] font-semibold">
                   Room 02
                 </span>
                 <h3 className="text-[1.2rem] font-bold text-[var(--foreground)]">
@@ -606,7 +558,7 @@ export function MistakeMonsterCaseStudy({
             {/* Room 3: Time Machine */}
             <div className="p-6 rounded-2xl bg-[var(--section-bg-alt)] border border-[var(--border)] flex flex-col justify-between gap-4">
               <div className="flex flex-col gap-2">
-                <span className="text-[0.72rem] font-mono uppercase tracking-wider text-[var(--color-primary)] font-semibold">
+                <span className="text-[0.72rem] font-mono uppercase tracking-wider text-[#1F1A14] font-semibold">
                   Room 03
                 </span>
                 <h3 className="text-[1.2rem] font-bold text-[var(--foreground)]">
@@ -623,7 +575,7 @@ export function MistakeMonsterCaseStudy({
           </div>
 
           <div className="p-5 sm:p-6 rounded-2xl bg-[var(--spec-bg)] border border-[var(--border)] flex flex-col gap-1">
-            <span className="text-[0.74rem] font-mono uppercase tracking-wider text-[var(--color-primary)] font-semibold">
+            <span className="text-[0.74rem] font-mono uppercase tracking-wider text-[#1F1A14] font-semibold">
               Progression
             </span>
             <p className="text-[1rem] text-[var(--foreground)] leading-relaxed">
@@ -649,7 +601,7 @@ export function MistakeMonsterCaseStudy({
            ========================================================= */}
         <section id="section-03" className="reveal flex flex-col gap-6 text-left">
           <div className="flex items-center gap-3">
-            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[var(--color-primary)]">
+            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[#1F1A14]">
               03
             </span>
             <h2 className="text-[1.8rem] sm:text-[2.2rem] font-bold text-[var(--foreground)] tracking-tight">
@@ -672,7 +624,7 @@ export function MistakeMonsterCaseStudy({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="p-6 sm:p-7 rounded-2xl bg-[var(--section-bg-alt)] border border-[var(--border)] flex flex-col gap-2">
-              <span className="text-[0.74rem] font-mono uppercase tracking-wider text-[var(--color-primary)] font-semibold">
+              <span className="text-[0.74rem] font-mono uppercase tracking-wider text-[#1F1A14] font-semibold">
                 Final Mo
               </span>
               <p className="text-[0.98rem] text-[var(--foreground)] leading-relaxed">
@@ -696,7 +648,7 @@ export function MistakeMonsterCaseStudy({
            ========================================================= */}
         <section id="section-04" className="reveal flex flex-col gap-6 text-left">
           <div className="flex items-center gap-3">
-            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[var(--color-primary)]">
+            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[#1F1A14]">
               04
             </span>
             <h2 className="text-[1.8rem] sm:text-[2.2rem] font-bold text-[var(--foreground)] tracking-tight">
@@ -711,7 +663,7 @@ export function MistakeMonsterCaseStudy({
                 className="p-6 rounded-2xl bg-[var(--section-bg-alt)] border border-[var(--border)] flex flex-col gap-3"
               >
                 <div className="flex items-baseline gap-2.5">
-                  <span className="text-[0.82rem] font-mono font-bold text-[var(--color-primary)] shrink-0">
+                  <span className="text-[0.82rem] font-mono font-bold text-[#1F1A14] shrink-0">
                     {item.num}
                   </span>
                   <h3 className="text-[1.08rem] font-bold text-[var(--foreground)] leading-snug">
@@ -743,7 +695,7 @@ export function MistakeMonsterCaseStudy({
            ========================================================= */}
         <section id="section-05" className="reveal flex flex-col gap-6 text-left">
           <div className="flex items-center gap-3">
-            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[var(--color-primary)]">
+            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[#1F1A14]">
               05
             </span>
             <h2 className="text-[1.8rem] sm:text-[2.2rem] font-bold text-[var(--foreground)] tracking-tight">
@@ -757,7 +709,7 @@ export function MistakeMonsterCaseStudy({
                 key={s.step}
                 className="p-5 rounded-2xl bg-[var(--section-bg-alt)] border border-[var(--border)] flex flex-col gap-2"
               >
-                <span className="text-[0.72rem] font-mono uppercase tracking-wider text-[var(--color-primary)] font-semibold">
+                <span className="text-[0.72rem] font-mono uppercase tracking-wider text-[#1F1A14] font-semibold">
                   {s.step === "Entry" ? "Entry" : `Step ${s.step}`}
                 </span>
                 <h3 className="text-[1.04rem] font-bold text-[var(--foreground)]">
@@ -796,7 +748,7 @@ export function MistakeMonsterCaseStudy({
           </div>
 
           <div className="p-6 sm:p-7 rounded-2xl bg-[var(--section-bg-alt)] border border-[var(--border)] flex flex-col gap-2.5">
-            <span className="text-[0.74rem] font-mono uppercase tracking-wider text-[var(--color-primary)] font-semibold">
+            <span className="text-[0.74rem] font-mono uppercase tracking-wider text-[#1F1A14] font-semibold">
               Grown-ups area
             </span>
             <p className="text-[0.98rem] text-[var(--foreground)] leading-relaxed">
@@ -819,7 +771,7 @@ export function MistakeMonsterCaseStudy({
            ========================================================= */}
         <section id="section-06" className="reveal flex flex-col gap-6 text-left">
           <div className="flex items-center gap-3">
-            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[var(--color-primary)]">
+            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[#1F1A14]">
               06
             </span>
             <h2 className="text-[1.8rem] sm:text-[2.2rem] font-bold text-[var(--foreground)] tracking-tight">
@@ -843,7 +795,7 @@ export function MistakeMonsterCaseStudy({
                 </span>
               </div>
 
-              <div className="w-full max-w-[300px] rounded-[28px] p-[6px] bg-[#1C1A16] border-[4px] border-[#2C2923] shadow-2xl">
+              <div className="w-full max-w-[300px] rounded-[28px] p-[6px] bg-[#EEF8FD] border-[4px] border-[#D3E3EC] shadow-2xl">
                 <div className="w-full aspect-[9/16] rounded-[20px] overflow-hidden bg-black">
                   <video
                     controls
@@ -878,7 +830,7 @@ export function MistakeMonsterCaseStudy({
                 </span>
               </div>
 
-              <div className="w-full max-w-[300px] rounded-[28px] p-[6px] bg-[#1C1A16] border-[4px] border-[#2C2923] shadow-2xl">
+              <div className="w-full max-w-[300px] rounded-[28px] p-[6px] bg-[#EEF8FD] border-[4px] border-[#D3E3EC] shadow-2xl">
                 <div className="w-full aspect-[9/16] rounded-[20px] overflow-hidden bg-black">
                   <video
                     controls
@@ -910,7 +862,7 @@ export function MistakeMonsterCaseStudy({
         <section id="section-07" className="reveal flex flex-col gap-6 text-left">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[var(--color-primary)]">
+              <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[#1F1A14]">
                 07
               </span>
               <h2 className="text-[1.8rem] sm:text-[2.2rem] font-bold text-[var(--foreground)] tracking-tight">
@@ -928,7 +880,7 @@ export function MistakeMonsterCaseStudy({
                 onClick={() => scrollToSlide(activeSlide - 1)}
                 disabled={activeSlide === 0}
                 aria-label="Previous screen"
-                className="p-2.5 rounded-xl bg-[var(--section-bg-alt)] border border-[var(--border)] text-[var(--foreground)] disabled:opacity-35 disabled:cursor-not-allowed hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
+                className="p-2.5 rounded-xl bg-[var(--section-bg-alt)] border border-[var(--border)] text-[var(--foreground)] disabled:opacity-35 disabled:cursor-not-allowed hover:border-[#1F1A14] hover:text-[#BF4B0A] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -937,7 +889,7 @@ export function MistakeMonsterCaseStudy({
                 onClick={() => scrollToSlide(activeSlide + 1)}
                 disabled={activeSlide === mistakeMonsterGallery.length - 1}
                 aria-label="Next screen"
-                className="p-2.5 rounded-xl bg-[var(--section-bg-alt)] border border-[var(--border)] text-[var(--foreground)] disabled:opacity-35 disabled:cursor-not-allowed hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
+                className="p-2.5 rounded-xl bg-[var(--section-bg-alt)] border border-[var(--border)] text-[var(--foreground)] disabled:opacity-35 disabled:cursor-not-allowed hover:border-[#1F1A14] hover:text-[#BF4B0A] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -963,7 +915,7 @@ export function MistakeMonsterCaseStudy({
                   key={screen.id}
                   className="w-full shrink-0 snap-center flex flex-col"
                 >
-                  <div className="w-full bg-[#16140F] flex items-center justify-center">
+                  <div className="w-full bg-[#FFFFFF] flex items-center justify-center">
                     <Image
                       src={screen.src}
                       alt={screen.alt}
@@ -975,7 +927,7 @@ export function MistakeMonsterCaseStudy({
                   </div>
                   <figcaption className="p-4 sm:p-5 border-t border-[var(--border)] bg-[var(--section-bg-alt)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                      <span className="text-[0.72rem] font-mono uppercase tracking-wider text-[var(--color-primary)] font-semibold mr-2">
+                      <span className="text-[0.72rem] font-mono uppercase tracking-wider text-[#1F1A14] font-semibold mr-2">
                         Screen {idx + 1}
                       </span>
                       <strong className="text-[0.98rem] text-[var(--foreground)]">
@@ -1001,8 +953,8 @@ export function MistakeMonsterCaseStudy({
                   aria-current={activeSlide === idx ? "true" : undefined}
                   className={`px-3 py-1.5 rounded-full text-[0.76rem] font-mono transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] ${
                     activeSlide === idx
-                      ? "bg-[var(--color-primary)] text-white font-semibold"
-                      : "bg-[var(--section-bg-alt)] border border-[var(--border)] text-[var(--text-muted-dark)] hover:border-[var(--color-primary)]"
+                      ? "bg-[#1F1A14] text-white font-semibold"
+                      : "bg-[var(--section-bg-alt)] border border-[var(--border)] text-[var(--text-muted-dark)] hover:border-[#1F1A14]"
                   }`}
                 >
                   {idx + 1}. {screen.title}
@@ -1017,7 +969,7 @@ export function MistakeMonsterCaseStudy({
            ========================================================= */}
         <section id="section-08" className="reveal flex flex-col gap-6 text-left">
           <div className="flex items-center gap-3">
-            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[var(--color-primary)]">
+            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[#1F1A14]">
               08
             </span>
             <h2 className="text-[1.8rem] sm:text-[2.2rem] font-bold text-[var(--foreground)] tracking-tight">
@@ -1031,7 +983,7 @@ export function MistakeMonsterCaseStudy({
                 key={note.label}
                 className="p-5 sm:p-6 rounded-2xl bg-[var(--spec-bg)] border border-[var(--border)] flex flex-col gap-2"
               >
-                <span className="text-[0.72rem] font-mono uppercase tracking-wider text-[var(--color-primary)] font-semibold">
+                <span className="text-[0.72rem] font-mono uppercase tracking-wider text-[#1F1A14] font-semibold">
                   {note.label}
                 </span>
                 <p className="text-[0.95rem] text-[var(--text-muted-dark)] leading-relaxed">
@@ -1050,7 +1002,7 @@ export function MistakeMonsterCaseStudy({
           className="reveal flex flex-col gap-6 text-left border-t border-[var(--border)] pt-12"
         >
           <div className="flex items-center gap-3">
-            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[var(--color-primary)]">
+            <span className="text-[1.8rem] sm:text-[2.2rem] font-mono font-bold text-[#1F1A14]">
               09
             </span>
             <h2 className="text-[1.8rem] sm:text-[2.2rem] font-bold text-[var(--foreground)] tracking-tight">
@@ -1064,7 +1016,7 @@ export function MistakeMonsterCaseStudy({
                 key={idx}
                 className="p-5 sm:p-6 rounded-2xl bg-[var(--section-bg-alt)] border border-[var(--border)] flex items-start gap-3"
               >
-                <span className="text-[0.82rem] font-mono font-bold text-[var(--color-primary)] mt-0.5 shrink-0">
+                <span className="text-[0.82rem] font-mono font-bold text-[#1F1A14] mt-0.5 shrink-0">
                   0{idx + 1}
                 </span>
                 <p className="text-[0.98rem] text-[var(--foreground)] leading-relaxed">
@@ -1083,20 +1035,21 @@ export function MistakeMonsterCaseStudy({
           className="reveal border-t border-[var(--border)] pt-10 pb-8 flex flex-col sm:flex-row items-center justify-between gap-4"
         >
           <Link
-            href={`/case-studies/${prevCaseUrl}`}
+            href={prevHref}
+              {...prevLinkProps}
             className="group flex flex-col items-start gap-1 p-4 rounded-xl hover:bg-[var(--section-bg-alt)] transition-all w-full sm:w-auto focus-visible:outline-2 focus-visible:outline-[var(--color-primary)]"
           >
-            <span className="text-xs uppercase tracking-[2px] text-[var(--text-muted)] font-mono flex items-center gap-1 group-hover:text-[var(--color-primary)] transition-colors">
+            <span className="text-xs uppercase tracking-[2px] text-[var(--text-muted)] font-mono flex items-center gap-1 group-hover:text-[#BF4B0A] transition-colors">
               <span aria-hidden="true">&larr;</span> Previous Project
             </span>
-            <span className="text-lg font-bold text-[var(--foreground)] group-hover:text-[var(--color-primary)] transition-colors">
+            <span className="text-lg font-bold text-[var(--foreground)] group-hover:text-[#BF4B0A] transition-colors">
               {prevCaseName}
             </span>
           </Link>
 
           <Link
-            href="/"
-            className="px-4 py-2 rounded-full text-xs uppercase tracking-wider font-mono text-[var(--text-muted-dark)] hover:text-[var(--foreground)] border border-[var(--border)] hover:border-[var(--color-primary)] transition-all focus-visible:outline-2 focus-visible:outline-[var(--color-primary)]"
+            href="/read#work"
+            className="px-4 py-2 rounded-full text-xs uppercase tracking-wider font-mono text-[var(--text-muted-dark)] hover:text-[var(--foreground)] border border-[var(--border)] hover:border-[#BF4B0A] transition-all focus-visible:outline-2 focus-visible:outline-[var(--color-primary)]"
           >
             All Projects
           </Link>
@@ -1105,10 +1058,10 @@ export function MistakeMonsterCaseStudy({
             href={`/case-studies/${nextCaseUrl}`}
             className="group flex flex-col items-end gap-1 p-4 rounded-xl hover:bg-[var(--section-bg-alt)] transition-all w-full sm:w-auto text-right focus-visible:outline-2 focus-visible:outline-[var(--color-primary)]"
           >
-            <span className="text-xs uppercase tracking-[2px] text-[var(--text-muted)] font-mono flex items-center gap-1 group-hover:text-[var(--color-primary)] transition-colors">
+            <span className="text-xs uppercase tracking-[2px] text-[var(--text-muted)] font-mono flex items-center gap-1 group-hover:text-[#BF4B0A] transition-colors">
               Next Project <span aria-hidden="true">&rarr;</span>
             </span>
-            <span className="text-lg font-bold text-[var(--foreground)] group-hover:text-[var(--color-primary)] transition-colors">
+            <span className="text-lg font-bold text-[var(--foreground)] group-hover:text-[#BF4B0A] transition-colors">
               {nextCaseName}
             </span>
           </Link>

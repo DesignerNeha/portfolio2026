@@ -34,10 +34,11 @@ export function PhoneSlot({
       <div
         className={`w-full max-w-[310px] relative ${chassisRadius} p-[5px] sm:p-[6px] transition-all duration-300`}
         style={{
-          backgroundColor: "#1C1A16",
+          // a real device: dark bezel, soft shadow on the light page
+          backgroundColor: "#1C1914",
           border: "4px solid #2C2923",
           boxShadow:
-            "0 24px 60px -12px rgba(0, 0, 0, 0.7), 0 8px 24px -4px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08)",
+            "0 22px 40px -18px rgba(31, 26, 20, 0.45), 0 8px 18px -8px rgba(31, 26, 20, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08)",
         }}
       >
         {/* Top Speaker / Camera Notch */}
@@ -50,7 +51,7 @@ export function PhoneSlot({
 
         {/* Screen container with 9:19.5 aspect ratio */}
         <div
-          className={`w-full relative overflow-hidden ${screenRadius} bg-[#12110E]`}
+          className={`w-full relative overflow-hidden ${screenRadius} bg-[#EEF8FD]`}
           style={{ aspectRatio: "9/19.5" }}
         >
           {hasImage ? (
@@ -76,10 +77,10 @@ export function PhoneSlot({
                   : "items-center text-center justify-center"
               }`}
               style={{
-                backgroundColor: "#16140F",
+                backgroundColor: "#FFFFFF",
                 backgroundImage: `
-                  linear-gradient(to right, rgba(242, 238, 230, 0.035) 1px, transparent 1px),
-                  linear-gradient(to bottom, rgba(242, 238, 230, 0.035) 1px, transparent 1px)
+                  linear-gradient(to right, rgba(31, 26, 20, 0.049) 1px, transparent 1px),
+                  linear-gradient(to bottom, rgba(31, 26, 20, 0.049) 1px, transparent 1px)
                 `,
                 backgroundSize: "24px 24px",
                 border: "1.5px dashed rgba(220, 38, 38, 0.38)",
@@ -95,7 +96,7 @@ export function PhoneSlot({
                 } max-w-[220px]`}
               >
                 {/* Mobile icon with red accent */}
-                <div className="w-10 h-10 rounded-xl bg-[rgba(220,38,38,0.08)] border border-[rgba(220,38,38,0.22)] flex items-center justify-center mb-3 text-[#DC2626]">
+                <div className="w-10 h-10 rounded-xl bg-[rgba(31,26,20,0.048)] border border-[rgba(31,26,20,0.198)] flex items-center justify-center mb-3 text-[#1F1A14]">
                   <svg
                     width="20"
                     height="20"
@@ -112,10 +113,10 @@ export function PhoneSlot({
                   </svg>
                 </div>
 
-                <p className="text-[0.88rem] font-medium text-[#E6E1D8] tracking-normal leading-snug">
-                  Add screen: <span className="text-[#DC2626] font-semibold">{label}</span>
+                <p className="text-[0.88rem] font-medium text-[#3F372F] tracking-normal leading-snug">
+                  Add screen: <span className="text-[#1F1A14] font-semibold">{label}</span>
                 </p>
-                <span className="text-[0.68rem] text-[#8C877D] tracking-wider uppercase mt-1.5 font-mono">
+                <span className="text-[0.68rem] text-[#6B6158] tracking-wider uppercase mt-1.5 font-mono">
                   9:19.5 Mobile Frame
                 </span>
               </div>
@@ -128,7 +129,7 @@ export function PhoneSlot({
       </div>
 
       {caption && (
-        <figcaption className="text-[0.85rem] text-[#B5B0A4] text-center leading-relaxed max-w-[280px] px-1">
+        <figcaption className="text-[0.85rem] text-[#5E554C] text-center leading-relaxed max-w-[280px] px-1">
           {caption}
         </figcaption>
       )}

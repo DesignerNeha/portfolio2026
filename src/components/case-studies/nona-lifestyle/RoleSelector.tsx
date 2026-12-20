@@ -68,21 +68,21 @@ export function RoleSelector() {
               onClick={() => setActiveRole(role.id)}
               className={`p-4 rounded-xl border text-left transition-all cursor-pointer flex flex-col gap-1.5 ${
                 isActive
-                  ? "bg-[#1E140F] border-[#BF4B0A] shadow-lg ring-1 ring-[#BF4B0A]"
-                  : "bg-[#16140F] border-[rgba(242,238,230,0.08)] hover:border-[rgba(242,238,230,0.2)] text-[#B5B0A4]"
+                  ? "bg-[#E2F1FA] border-[#1F1A14] shadow-lg ring-1 ring-[#1F1A14]"
+                  : "bg-[#FFFFFF] border-[rgba(31,26,20,0.112)] hover:border-[rgba(31,26,20,0.28)] text-[#5E554C]"
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-[1.02rem] font-bold text-[#F2EEE6]">
+                <span className="text-[1.02rem] font-bold text-[#1F1A14]">
                   {role.title}
                 </span>
                 <span
                   className={`w-2 h-2 rounded-full ${
-                    isActive ? "bg-[#BF4B0A]" : "bg-[rgba(242,238,230,0.2)]"
+                    isActive ? "bg-[#1F1A14]" : "bg-[rgba(31,26,20,0.28)]"
                   }`}
                 />
               </div>
-              <span className="text-[0.78rem] text-[#8C877D] font-mono">
+              <span className="text-[0.78rem] text-[#6B6158] font-mono">
                 {role.tagline}
               </span>
             </button>
@@ -91,23 +91,23 @@ export function RoleSelector() {
       </div>
 
       {/* Selected Role Summary */}
-      <div className="p-5 rounded-xl bg-[#12110E] border border-[rgba(242,238,230,0.08)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-left">
+      <div className="p-5 rounded-xl bg-[#EEF8FD] border border-[rgba(31,26,20,0.112)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-left">
         <div className="flex flex-col gap-1 max-w-xl">
           <div className="flex items-center gap-2">
-            <span className="text-[0.74rem] font-mono uppercase tracking-wider text-[#BF4B0A] font-semibold">
+            <span className="text-[0.74rem] font-mono uppercase tracking-wider text-[#1F1A14] font-semibold">
               Onboarding Path: {current.title}
             </span>
           </div>
-          <p className="text-[0.88rem] text-[#B5B0A4] leading-relaxed">
+          <p className="text-[0.88rem] text-[#5E554C] leading-relaxed">
             {current.description}
           </p>
         </div>
 
         <div className="flex flex-col gap-1 sm:text-right shrink-0">
-          <span className="text-[0.7rem] font-mono uppercase text-[#8C877D]">
+          <span className="text-[0.7rem] font-mono uppercase text-[#6B6158]">
             Key Onboarding Requisite
           </span>
-          <span className="text-[0.82rem] font-mono text-[#F2EEE6] bg-[#181611] px-2.5 py-1 rounded border border-[rgba(242,238,230,0.08)]">
+          <span className="text-[0.82rem] font-mono text-[#1F1A14] bg-[#FFFFFF] px-2.5 py-1 rounded border border-[rgba(31,26,20,0.112)]">
             GSTIN & Business Verification
           </span>
         </div>
