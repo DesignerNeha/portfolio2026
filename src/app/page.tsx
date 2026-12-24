@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { LandingScene } from "@/components/landing/LandingScene";
 
@@ -5,6 +6,17 @@ import { LandingScene } from "@/components/landing/LandingScene";
  * Landing: a calm, game-like title screen in the town's 3D style.
  * Pick a path: the website (Read mode) or the illustrated town (Town mode).
  */
+
+const TITLE = "Neha Sharma | Senior UI/UX Designer";
+const DESCRIPTION =
+  "Portfolio of Neha Sharma, Senior UI/UX Designer in Gurugram, India. Role-based dashboards, GovTech portals and B2B commerce for automotive and enterprise teams.";
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: { title: TITLE, description: DESCRIPTION, type: "website", locale: "en_US" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+};
 
 export default function Landing() {
   return (
@@ -18,6 +30,7 @@ export default function Landing() {
           Hello, wanderer!
           <span>Where shall we begin?</span>
         </h1>
+        <p className="landing-proof">Honda · Mitsubishi FUSO · Digital Seva · NONA</p>
 
         <nav className="landing-cards" aria-label="Choose how to explore">
           <Link href="/read" className="landing-card">
@@ -29,7 +42,7 @@ export default function Landing() {
                   <path d="M8 16 q5 -2 9 1 M8 21 q5 -2 9 1 M24 17 q4 -3 8 -1 M24 22 q4 -3 8 -1" stroke="#BF4B0A" strokeWidth="1.6" fill="none" />
                 </svg>
               </span>
-              <strong>See the website</strong>
+              <strong>Quick read</strong>
               <span className="landing-card-arrow" aria-hidden="true">→</span>
             </span>
             <em>The classic portfolio: selected work, experience and craft. A calm five-minute read.</em>
@@ -60,6 +73,11 @@ export default function Landing() {
           <span>Senior UI/UX Designer</span>
           <span className="landing-name-sep" aria-hidden="true">·</span>
           <span>Gurugram, India</span>
+          <span className="landing-name-sep landing-name-sep-resume" aria-hidden="true">·</span>
+          <a className="landing-resume" href="/Neha_Sharma_Resume.pdf" target="_blank" rel="noreferrer">
+            Résumé ↗
+          </a>
+          <span className="landing-name-break" aria-hidden="true" />
         </p>
       </footer>
     </main>

@@ -126,7 +126,7 @@ export function About() {
               Hi, I’m Neha, a Senior UI/UX Designer who turns messy enterprise, automotive, GovTech and B2B workflows into interfaces people actually want to use.
             </p>
             <p className="text-[1.05rem] sm:text-[1.0625rem] leading-[1.6] text-[var(--foreground)] font-normal">
-              With 5 years of experience, I’ve designed role-based dashboards for automotive giants like Honda and Mitsubishi FUSO, helped build a national digital services portal used by first-time digital users across India, and shaped B2B commerce experiences that handle bulk pricing, custom quotes, and multi-stage manufacturing tracking. I care less about how a screen looks in isolation and more about whether it holds up once real stakeholders, real data, and real edge cases show up. Based in Gurugram, currently exploring hybrid roles where I can keep doing exactly that.
+              With 4+ years of experience, I’ve designed role-based dashboards for automotive giants like Honda and Mitsubishi FUSO, helped build a national digital services portal used by first-time digital users across India, and shaped B2B commerce experiences that handle bulk pricing, custom quotes, and multi-stage manufacturing tracking. I care less about how a screen looks in isolation and more about whether it holds up once real stakeholders, real data, and real edge cases show up. Based in Gurugram, currently exploring hybrid roles where I can keep doing exactly that.
             </p>
           </motion.div>
 
@@ -136,7 +136,7 @@ export function About() {
             className="grid grid-cols-3 gap-[1px] bg-[var(--border)] border border-[var(--border)] rounded-lg overflow-hidden mt-3 sm:mt-4"
           >
             <div className="bg-[var(--background)] p-2.5 sm:p-3.5 text-center">
-              <Counter target={5} suffix="" />
+              <Counter target={4} suffix="+" />
               <div className="text-[0.65rem] sm:text-xs uppercase tracking-[1px] sm:tracking-[1.5px] text-[var(--text-muted)] font-medium mt-0.5">Years exp</div>
             </div>
             <div className="bg-[var(--background)] p-2.5 sm:p-3.5 text-center">

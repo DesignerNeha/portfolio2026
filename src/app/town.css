@@ -61,8 +61,9 @@
 }
 .lp-layer {
   position: absolute;
-  right: 0;
+  left: 50%;
   bottom: 0;
+  translate: -50% 0; /* centred: she sits in the middle of the screen */
   height: 100%;
   width: auto;
   aspect-ratio: 1440 / 1000;
@@ -122,16 +123,20 @@
 }
 
 /* -- title -- */
+/* the title and the two cards, centred at the top */
 .landing-content {
   position: relative;
   z-index: 2;
-  width: min(700px, 100%);
-  padding: clamp(2.25rem, 10vh, 6.5rem) 1.5rem 0 clamp(1.5rem, 6vw, 6.5rem);
+  width: min(940px, 100%);
+  margin: 0 auto;
+  padding: clamp(1.75rem, 6vh, 4rem) 1.5rem 0;
+  text-align: center;
 }
+.landing-card { text-align: left; }
 .landing-content h1 {
   font-family: var(--font-pixel), var(--font-spec), monospace;
   font-weight: 400;
-  font-size: clamp(3.2rem, 5.6vw, 5.4rem);
+  font-size: clamp(2.8rem, 4.4vw, 4.4rem);
   line-height: 0.92;
   letter-spacing: 0.01em;
   color: #FFFFFF;
@@ -144,6 +149,17 @@
     0 14px 18px rgba(20, 60, 110, 0.3);
   margin-bottom: 1.9rem;
   animation: lpTitle 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+/* one line of proof under the title: who she has designed for */
+.landing-proof {
+  margin: -1.1rem 0 1.6rem;
+  font-family: var(--font-spec), ui-monospace, monospace;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: #1F1A14;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85), 0 0 14px rgba(255, 255, 255, 0.8);
 }
 .landing-content h1 span {
   display: block;
@@ -161,7 +177,7 @@
 @property --lift { syntax: "<length>"; inherits: false; initial-value: 8px; }
 .landing-cards {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
 }
 .landing-card {
@@ -245,7 +261,10 @@
   bottom: 1.1rem;
   z-index: 2;
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
+  gap: 0.5rem 0.6rem;
   padding: 0 1rem;
 }
 .landing-name {
@@ -263,30 +282,45 @@
   border-radius: 999px;
   box-shadow: 0 6px 18px rgba(20, 60, 40, 0.18);
   font-family: var(--font-spec), ui-monospace, monospace;
-  font-size: 0.76rem;
-  letter-spacing: 0.05em;
+  font-size: 1rem; /* 16px on desktop */
+  letter-spacing: 0.04em;
   color: #3F372F;
 }
 .landing-name strong {
   font-family: var(--font-pixel), var(--font-spec), monospace;
-  font-size: 1.2rem;
+  font-size: 1.55rem;
   font-weight: 400;
   letter-spacing: 0.03em;
   color: #1F1A14;
 }
 .landing-name-sep { color: #8A7F73; }
+/* résumé link, the last item in the name pill */
+.landing-resume {
+  font-family: var(--font-spec), ui-monospace, monospace;
+  font-weight: 600;
+  color: var(--rust);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.landing-resume:hover { text-decoration-thickness: 2px; }
+.landing-resume:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; border-radius: 3px; }
+.landing-name-break { display: none; }
 @media (max-width: 640px) {
   .landing-foot { bottom: 0.8rem; }
-  .landing-name { font-size: 0.68rem; padding: 0.4rem 0.9rem 0.45rem; border-radius: 14px; }
-  .landing-name strong { flex-basis: 100%; text-align: center; font-size: 1.1rem; }
+  /* phones: name and résumé on the first row, role and city on the second */
+  .landing-foot { padding: 0 0.5rem; }
+  .landing-name { font-size: 0.875rem; /* 14px on phones */ letter-spacing: 0; padding: 0.4rem 0.6rem 0.45rem; border-radius: 14px; column-gap: 0.4rem; }
+  .landing-name strong { order: 0; font-size: 1.3rem; }
+  .landing-name .landing-resume { order: 1; }
+  .landing-name-break { display: block; order: 2; flex-basis: 100%; height: 0; }
+  .landing-name > span:not(.landing-name-break) { order: 3; }
+  .landing-name-sep-resume { display: none; }
+  .landing-proof { font-size: 0.74rem; letter-spacing: 0.01em; }
   .landing-name-sep:first-of-type { display: none; }
 }
 
 /* Tall or narrow screens: the text sits on top, the land below it */
 @media (max-aspect-ratio: 3/2) {
-  .landing-content { width: min(920px, 100%); margin: 0 auto; padding: clamp(2.25rem, 7vh, 5rem) 1.5rem 0; text-align: center; }
-  .landing-card { text-align: left; }
-  .landing-cards { grid-template-columns: 1fr 1fr; }
   .lp-layer { height: clamp(52%, 100% - 240px, 100%); }
 }
 @media (max-aspect-ratio: 3/2) and (min-width: 641px) {
@@ -621,10 +655,7 @@
 /* blocky sun / moon */
 .town-sun { border-radius: 0; clip-path: polygon(30% 0, 70% 0, 70% 10%, 90% 10%, 90% 30%, 100% 30%, 100% 70%, 90% 70%, 90% 90%, 70% 90%, 70% 100%, 30% 100%, 30% 90%, 10% 90%, 10% 70%, 0 70%, 0 30%, 10% 30%, 10% 10%, 30% 10%); }
 .town-brand, .town-gate-card h1, .town-card-title, .town-gate-kicker, .town-progress span { font-family: var(--sb-pixel); letter-spacing: 0; }
-.town-counter { position: fixed; right: 1rem; top: 104px; z-index: 30; }
-@media (max-width: 700px) {
-  .town-counter { top: auto; right: auto; bottom: 0.9rem; left: 0.75rem; }
-}
+
 
 /* Jersey 10 sizing in the town */
 .town-brand { font-size: 1.6rem; font-weight: 400; }
@@ -729,3 +760,8 @@
 .town-neha.neha-left.neha-walking .walk-cycle { transform: translateX(-50%) scaleX(-1); animation: none; }
 /* soft hand-off between standing and walking */
 .town-neha .town-neha-idle, .town-neha .walk-cycle { transition: opacity 0.14s ease; }
+/* phones: lift the landscape a little so she sits clear of the name pill
+   (the ground layers run on below their edge, so no gap opens up) */
+@media (max-width: 640px) {
+  .lp-layer { bottom: 32px; }
+}

@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import Avatar, { AVATAR_DIR, Bubble, POSES, WalkCycle } from "./Avatar";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import Avatar, { POSES, poseSrc } from "./Avatar";
 import { Landscape } from "../pixel/Scenes";
+import { Cloud, CloudDefs, Hills } from "../town/world";
 import { rememberPortfolioMode } from "../case-studies/PortfolioLink";
-import { IdeaBlock, IdeaCounter, useIdeaCount, TOTAL_IDEAS } from "../pixel/Ideas";
 
 /* ------------------------------------------------------------------ data */
 
@@ -37,8 +37,8 @@ const WORK: Work[] = [
   },
   {
     title: "Honda PDI Automation",
-    blurb: "Five connected apps and global dashboards with real-time data across regions, on one design system.",
-    tags: "Automotive PDI · Field app · 2024–25",
+    blurb: "A Pre-Delivery Inspection (PDI) module inside Honda's My Honda mobile app, where supervisors assign vehicles and technicians complete the inspection checklist. Designed end to end as the only designer.",
+    tags: "Automotive PDI · Field app · 2025",
     href: "/case-studies/honda-booking",
     // the three "keep it simple" screens from the case study
     phones: ["/honda_pdi_2.png", "/honda_pdi_1.png", "/IssueReporting_PDI.png"],
@@ -126,13 +126,12 @@ const TOOLS = ["Figma", "FigJam", "Figma Make", "Miro", "Adobe XD", "Google Stit
 
 /* ------------------------------------------------------------- sections */
 
-/** "STAGE 01 · WORK" label + heading, with a hidden idea block beside it. */
-function StageHead({ n, name, title, idea }: { n: string; name: string; title: ReactNode; idea?: string }) {
+/** "STAGE 01 · WORK" label + heading. */
+function StageHead({ n, name, title }: { n: string; name: string; title: ReactNode }) {
   return (
     <div className="rd-head">
       <p className="rd-stage">STAGE {n} · {name}</p>
       <h2>{title}</h2>
-      {idea && <IdeaBlock id={idea} className="rd-head-idea" />}
     </div>
   );
 }
@@ -156,7 +155,6 @@ function Nav() {
         <a href="#contact">Contact</a>
         <a href={RESUME} target="_blank" rel="noreferrer">Résumé ↗</a>
       </nav>
-      <IdeaCounter className="rd-counter" />
       <Link href="/town" className="rd-btn rd-btn-sm">Town mode</Link>
     </header>
   );
@@ -166,14 +164,12 @@ function Hero() {
   return (
     <section className="rd-hero" id="top">
       <Landscape seed={4} className="rd-hero-scene" clouds="side" />
-      <IdeaBlock id="read-hero-1" className="rd-hero-idea rd-hero-idea-1" />
-      <IdeaBlock id="read-hero-2" className="rd-hero-idea rd-hero-idea-2" />
       <div className="rd-wrap rd-hero-inner">
         <div className="rd-hero-copy">
           <h1>Hi, I&apos;m Neha.</h1>
           <p>
             A senior UI/UX designer who turns messy enterprise, automotive and GovTech workflows into
-            interfaces people actually enjoy using. Five years in, based in Gurugram.
+            interfaces people actually enjoy using. Four-plus years in, based in Gurugram.
           </p>
           <div className="rd-actions">
             <a href="#work" className="rd-btn">See my work</a>
@@ -245,7 +241,6 @@ function WorkSection() {
 
         <div className="rd-sub-row">
           <h3 className="rd-sub">Side projects, for the joy of it</h3>
-          <IdeaBlock id="read-side" className="rd-head-idea" />
         </div>
         <div className="rd-work-grid">
           {PLAY.map((w) => <WorkCard key={w.title} w={w} />)}
@@ -259,7 +254,7 @@ function AboutSection() {
   return (
     <section className="rd-section" id="about">
       <div className="rd-wrap">
-        <StageHead n="02" name="ABOUT" title="A little about me" idea="read-about" />
+        <StageHead n="02" name="ABOUT" title="A little about me" />
         <div className="rd-about">
           <div className="rd-about-art">
             <Landscape seed={11} className="rd-about-scene" />
@@ -270,7 +265,7 @@ function AboutSection() {
               bubbleSide="top"
               className="rd-about-avatar"
               loop
-              lines={["Yep, that's me!", "Five years of untangling messy workflows.", "Powered by chai ☕"]}
+              lines={["Yep, that's me!", "Four-plus years of untangling messy workflows.", "Powered by chai ☕"]}
             />
           </div>
           <div className="rd-about-copy">
@@ -291,7 +286,7 @@ function AboutSection() {
               that didn&apos;t need reorganising.
             </p>
             <dl className="rd-stats">
-              <div><dt>5</dt><dd>years</dd></div>
+              <div><dt>4+</dt><dd>years</dd></div>
               <div><dt>10+</dt><dd>products</dd></div>
               <div><dt>5</dt><dd>domains</dd></div>
             </dl>
@@ -303,83 +298,158 @@ function AboutSection() {
 }
 
 /** She walks down the timeline as you scroll, commenting on each stop. */
+/** Journey as a road trip through a little landscape: a road runs across the
+ *  whole section, with one station per company, from the first job (left) to
+ *  today (right). Tap a station (or use the arrow keys) and its signboard goes
+ *  up beside the road. */
+const ROAD_W = 1000; // viewBox units across
+const SCENE_H = 680; // px tall, so station heights match the drawing exactly
+const roadY = (x: number) => 530 + 42 * Math.sin((x / ROAD_W) * Math.PI * 2 * 1.05 + 0.5);
+const ROAD_PATH = (() => {
+  let d = `M-20 ${roadY(-20).toFixed(1)}`;
+  for (let x = 0; x <= ROAD_W + 20; x += 10) d += ` L${x} ${roadY(x).toFixed(1)}`;
+  return d;
+})();
+const STATION_X = [120, 375, 630, 870];
+const LAMP_X = [248, 503, 752];
+const at = (x: number, dy = 0): CSSProperties => ({ left: `${(x / ROAD_W) * 100}%`, top: `${roadY(x) + dy}px` });
+
 function JourneySection() {
-  const railRef = useRef<HTMLDivElement>(null);
-  const walkerRef = useRef<HTMLDivElement>(null);
-  const [stop, setStop] = useState(0);
-  const [inView, setInView] = useState(false);
-  const [facing, setFacing] = useState<"down" | "up">("down");
+  const stations = [...JOURNEY].reverse(); // the first job first, today last
+  const last = stations.length - 1;
+  const [sel, setSel] = useState(last);
+  const stopRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  useEffect(() => {
-    const rail = railRef.current;
-    const walker = walkerRef.current;
-    if (!rail || !walker) return;
-    let raf = 0;
-    let lastY = window.scrollY;
-    let idle: ReturnType<typeof setTimeout> | undefined;
-    const update = () => {
-      raf = 0;
-      const r = rail.getBoundingClientRect();
-      const vh = window.innerHeight;
-      // progress: her head follows the middle of the screen along the rail
-      const p = Math.min(1, Math.max(0, (vh * 0.45 - r.top) / Math.max(1, r.height - walker.offsetHeight)));
-      const y = p * (r.height - walker.offsetHeight);
-      walker.style.transform = `translateY(${y}px)`;
-      const items = rail.querySelectorAll<HTMLElement>(".rd-stop");
-      let best = 0;
-      items.forEach((el, i) => {
-        if (el.getBoundingClientRect().top < vh * 0.6) best = i;
-      });
-      setStop(best);
-      setInView(r.bottom > 0 && r.top < vh);
-      const dy = window.scrollY - lastY;
-      if (dy !== 0) {
-        setFacing(dy > 0 ? "down" : "up");
-        walker.classList.add("is-walking");
-        clearTimeout(idle);
-        idle = setTimeout(() => walker.classList.remove("is-walking"), 180);
-      }
-      lastY = window.scrollY;
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    raf = requestAnimationFrame(update);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(raf);
-      clearTimeout(idle);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
+  const choose = (i: number, focus = false) => {
+    const next = Math.max(0, Math.min(last, i));
+    setSel(next);
+    if (focus) stopRefs.current[next]?.focus();
+  };
+  const onKey = (e: ReactKeyboardEvent) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+      e.preventDefault();
+      choose(sel + 1, true);
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+      e.preventDefault();
+      choose(sel - 1, true);
+    }
+  };
 
-  const { w, h } = POSES.walk;
+  const j = stations[sel];
+  const num = (i: number) => String(i + 1).padStart(2, "0");
+  const year = (when: string) => when.split(" ")[0].split("/")[1];
+  const wave = POSES.wave;
+  const boardAlign = sel === 0 ? "is-start" : sel === last ? "is-end" : "";
   return (
-    <section className="rd-section" id="journey">
+    <section className="rd-section rd-journey-road" id="journey">
       <div className="rd-wrap">
-        <StageHead n="03" name="JOURNEY" title="My journey so far" idea="read-journey" />
-        <div className="rd-journey" ref={railRef}>
-          <div className="rd-rail" aria-hidden="true" />
-          <div className={`rd-walker face-${facing}`} ref={walkerRef} aria-hidden="true">
-            <Bubble text={JOURNEY[stop].says} side="right" on={inView} />
-            <Image src={`${AVATAR_DIR}/walk.webp`} alt="" width={w} height={h} sizes="90px" className="rd-walker-img" />
-            <WalkCycle className="walk-play" />
+        <StageHead n="03" name="JOURNEY" title="My journey so far" />
+        <p className="rd-stairs-hint">
+          <span aria-hidden="true">🎮</span> Tap a station to stop there · <kbd>←</kbd> <kbd>→</kbd> keys work too
+        </p>
+      </div>
+
+      <div className="rd-roadscene" role="tablist" aria-label="Stations of my journey" onKeyDown={onKey}>
+        {/* sky and drifting clouds */}
+        <div className="rd-rs-clouds" aria-hidden="true">
+          {[0, 1, 2, 3].map((k) => (
+            <svg key={k} className={`rd-rs-cloud c${k}`} viewBox="-6 -14 200 96">
+              {k === 0 && <CloudDefs p="rsc" />}
+              <Cloud x={0} y={0} s={1} p="rsc" />
+            </svg>
+          ))}
+        </div>
+
+        {/* hills and trees behind the road */}
+        <svg className="rd-rs-hills" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <Hills width={1600} p="rsh1" seed={6} top={330} amp={34} colors={["#B9E59A", "#9BD97A"]} trees={6} treeScale={0.42} />
+          <Hills width={1600} p="rsh2" seed={17} top={390} amp={24} colors={["#9BD97A", "#7CC35C"]} trees={4} treeScale={0.6} />
+          <rect x="0" y="420" width="1600" height="200" fill="#7CC35C" />
+        </svg>
+
+        {/* the road: it runs on past today, fading into what comes next */}
+        <svg className="rd-rs-road" viewBox={`0 0 ${ROAD_W} ${SCENE_H}`} preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="rd-road-fade" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0.92" stopColor="#FFFFFF" />
+              <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
+            </linearGradient>
+            <mask id="rd-road-mask" maskUnits="userSpaceOnUse" x="-20" y="0" width={ROAD_W + 40} height={SCENE_H}>
+              <rect x="-20" y="0" width={ROAD_W + 40} height={SCENE_H} fill="url(#rd-road-fade)" />
+            </mask>
+          </defs>
+          <g mask="url(#rd-road-mask)">
+            <path d={ROAD_PATH} className="rd-road-verge" vectorEffect="non-scaling-stroke" />
+            <path d={ROAD_PATH} className="rd-road-curb" vectorEffect="non-scaling-stroke" />
+            <path d={ROAD_PATH} className="rd-road-tarmac" vectorEffect="non-scaling-stroke" />
+            <path d={ROAD_PATH} className="rd-road-line" vectorEffect="non-scaling-stroke" />
+          </g>
+        </svg>
+
+        {/* street lamps between the stations */}
+        {LAMP_X.map((x) => (
+          <span key={x} className="rd-rs-lamp" style={at(x, -30)} aria-hidden="true" />
+        ))}
+
+        {/* what comes next */}
+        <span className="rd-rs-next" style={at(965, -34)} aria-hidden="true">
+          Next stop: ?
+        </span>
+
+        {stations.map((st, i) => (
+          <button
+            key={st.org}
+            type="button"
+            role="tab"
+            id={`rd-stop-${i}`}
+            aria-selected={i === sel}
+            aria-controls="rd-board"
+            tabIndex={i === sel ? 0 : -1}
+            ref={(el) => {
+              stopRefs.current[i] = el;
+            }}
+            className={`rd-stop ${i === sel ? "is-sel" : ""} ${i === last ? "is-now" : ""}`}
+            style={at(STATION_X[i])}
+            onClick={() => choose(i)}
+          >
+            <span className="rd-stop-sign" aria-hidden="true">
+              <span className="rd-stop-num">{num(i)}</span>
+            </span>
+            <span className="rd-stop-label">
+              <span className="rd-stop-year">{year(st.when)}</span>
+              <span className="rd-stop-org">{st.org.split(" ")[0]}</span>
+            </span>
+          </button>
+        ))}
+
+        {/* her, at today's station */}
+        <span className="rd-road-her" style={at(STATION_X[last])} aria-hidden="true">
+          <span className="rd-road-here">I&apos;m here now!</span>
+          <Image src={poseSrc("wave")} alt="" width={wave.w} height={wave.h} sizes="60px" />
+        </span>
+
+        {/* the chosen station's signboard, up beside the road */}
+        <div
+          key={sel}
+          id="rd-board"
+          role="tabpanel"
+          aria-labelledby={`rd-stop-${sel}`}
+          className={`rd-board ${boardAlign}`}
+          style={{ left: `${(STATION_X[sel] / ROAD_W) * 100}%`, bottom: `${SCENE_H - roadY(STATION_X[sel]) + 122}px` }}
+        >
+          <div className="rd-board-face">
+            <span className={`rd-step-tag ${sel === last ? "is-now" : ""}`}>
+              Station {num(sel)}
+              {sel === last ? " · Now" : ""}
+            </span>
+            <small>{j.when} · {j.where}</small>
+            <strong>{j.org}</strong>
+            <span className="rd-role">{j.role}</span>
+            <p>{j.text}</p>
+            <em className="rd-step-says">“{j.says}”</em>
           </div>
-          <ol className="rd-stops">
-            {JOURNEY.map((j, i) => (
-              <li key={j.org} className={`rd-stop ${i === stop ? "is-here" : ""}`}>
-                <span className="rd-stop-dot" aria-hidden="true" />
-                <div className="rd-card rd-stop-card">
-                  <small>{j.when} · {j.where}</small>
-                  <strong>{j.org}</strong>
-                  <span className="rd-role">{j.role}</span>
-                  <p>{j.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <span className="rd-board-post l" aria-hidden="true" />
+          <span className="rd-board-post r" aria-hidden="true" />
         </div>
       </div>
     </section>
@@ -425,7 +495,7 @@ function ContactSection() {
     <section className="rd-section rd-contact" id="contact">
       <div className="rd-wrap rd-contact-inner">
         <div>
-          <StageHead n="05" name="CONTACT" title="Let's talk." idea="read-contact" />
+          <StageHead n="05" name="CONTACT" title="Let's talk." />
           <p className="rd-lead">Got a messy workflow? I&apos;d love to untangle it.</p>
           <div className="rd-contact-cards">
             <a className="rd-card rd-contact-card" href={`mailto:${EMAIL}`}>
@@ -468,17 +538,6 @@ function ContactSection() {
   );
 }
 
-function OutroScore() {
-  const n = useIdeaCount();
-  return (
-    <p className="rd-outro-score">
-      {n >= TOTAL_IDEAS
-        ? "You lit every idea. Impressive. Let's work together!"
-        : `You've lit ${n} of ${TOTAL_IDEAS} ideas. The rest are hiding in my town.`}
-    </p>
-  );
-}
-
 function Outro() {
   return (
     <footer className="rd-outro">
@@ -486,7 +545,6 @@ function Outro() {
       <div className="rd-wrap rd-outro-copy">
         <p className="rd-stage">STAGE CLEAR</p>
         <h2>Thanks for playing!</h2>
-        <OutroScore />
         <Link href="/town" className="rd-btn">Walk through my town →</Link>
       </div>
       <p className="rd-foot">© 2026 Neha Sharma · Gurugram, India</p>
