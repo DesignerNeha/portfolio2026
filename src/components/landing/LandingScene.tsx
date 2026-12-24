@@ -47,10 +47,10 @@ function SailingClouds() {
 type Cottage = { x: number; w: number; h: number; wall: string; side: string; roof: string; roofSide: string; y: number };
 
 const COTTAGES: Cottage[] = [
-  { x: 560, y: 812, w: 46, h: 34, wall: "#F3D9B8", side: "#C9A57E", roof: "#BF4B0A", roofSide: "#8E3608" },
-  { x: 618, y: 806, w: 58, h: 42, wall: "#FFF1DA", side: "#D2B38D", roof: "#3F7F8C", roofSide: "#2B5A64" },
-  { x: 742, y: 803, w: 52, h: 48, wall: "#F3D9B8", side: "#C9A57E", roof: "#6E4A8E", roofSide: "#4C3266" },
-  { x: 808, y: 812, w: 44, h: 32, wall: "#FFF1DA", side: "#D2B38D", roof: "#C9732E", roofSide: "#94511C" },
+  { x: 200, y: 812, w: 46, h: 34, wall: "#F3D9B8", side: "#C9A57E", roof: "#BF4B0A", roofSide: "#8E3608" },
+  { x: 258, y: 806, w: 58, h: 42, wall: "#FFF1DA", side: "#D2B38D", roof: "#3F7F8C", roofSide: "#2B5A64" },
+  { x: 382, y: 803, w: 52, h: 48, wall: "#F3D9B8", side: "#C9A57E", roof: "#6E4A8E", roofSide: "#4C3266" },
+  { x: 448, y: 812, w: 44, h: 32, wall: "#FFF1DA", side: "#D2B38D", roof: "#C9732E", roofSide: "#94511C" },
 ];
 
 /** a fixed view, slightly from the left and above */
@@ -87,14 +87,14 @@ function Village() {
 
 // ---------------------------------------------------------------- the knoll
 
-const KNOLL_CREST = "M560 1000 C700 900 880 806 1060 784 C1200 768 1330 766 1480 790 C1620 812 1760 800 1960 786";
+const KNOLL_CREST = "M-200 1000 C100 920 330 812 560 790 C650 781 790 781 880 790 C1110 812 1340 920 1640 1000";
 
 function Knoll() {
   const r = rng(41);
   const flowers: React.ReactNode[] = [];
   for (let i = 0; i < 12; i++) {
-    const x = 860 + r() * 1000;
-    const y = 830 + r() * 160;
+    const x = 400 + r() * 640;
+    const y = 840 + r() * 150;
     const c = ["#FFFFFF", "#FFD166", "#F59A5B", "#FFFFFF", "#F7B7C8"][Math.floor(r() * 5)];
     const s = 0.55 + ((y - 830) / 160) * 0.6;
     flowers.push(
@@ -108,8 +108,8 @@ function Knoll() {
   }
   const tufts: React.ReactNode[] = [];
   for (let i = 0; i < 8; i++) {
-    const x = 760 + r() * 1150;
-    const y = 815 + r() * 175;
+    const x = 360 + r() * 720;
+    const y = 830 + r() * 160;
     tufts.push(<path key={i} d={`M${x.toFixed(1)} ${y.toFixed(1)} q3 -14 6 0 q3 -18 7 0 q3 -12 6 0`} fill="#4E9A3C" opacity="0.7" />);
   }
   return (
@@ -120,7 +120,7 @@ function Knoll() {
           <stop offset="0.45" stopColor="#79C25C" />
           <stop offset="1" stopColor="#4F9C3E" />
         </linearGradient>
-        <linearGradient id="lp-knollShade" gradientUnits="userSpaceOnUse" x1="900" y1="0" x2="1900" y2="0">
+        <linearGradient id="lp-knollShade" gradientUnits="userSpaceOnUse" x1="300" y1="0" x2="1240" y2="0">
           <stop offset="0" stopColor="#FFFBE0" stopOpacity="0.22" />
           <stop offset="0.5" stopColor="#FFFBE0" stopOpacity="0" />
           <stop offset="1" stopColor="#1E4A16" stopOpacity="0.25" />
@@ -130,8 +130,8 @@ function Knoll() {
           <stop offset="1" stopColor="#1F3A10" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <path d={`${KNOLL_CREST} L1960 1200 L560 1200 Z`} fill="url(#lp-knoll)" />
-      <path d={`${KNOLL_CREST} L1960 1200 L560 1200 Z`} fill="url(#lp-knollShade)" />
+      <path d={`${KNOLL_CREST} L1640 1200 L-200 1200 Z`} fill="url(#lp-knoll)" />
+      <path d={`${KNOLL_CREST} L1640 1200 L-200 1200 Z`} fill="url(#lp-knollShade)" />
       <path d={KNOLL_CREST} fill="none" stroke="#E9FFD0" strokeOpacity="0.55" strokeWidth="5" transform="translate(0 4)" />
       {tufts}
       {flowers}
@@ -141,8 +141,8 @@ function Knoll() {
 
 /** grass blades in front of her shoes and the squirrel's feet, so they sit in the meadow */
 const FRINGE: [number, number, number][] = [
-  [1062, 856, 1], [1096, 859, 0.8], [1150, 857, 1.1], [1200, 860, 0.9], [1236, 856, 1], [1268, 858, 0.8],
-  [1296, 859, 0.9], [1330, 861, 1], [1366, 859, 0.8],
+  [628, 880, 1], [662, 883, 0.8], [716, 881, 1.1], [766, 884, 0.9], [800, 880, 1], [836, 882, 0.8],
+  [866, 883, 0.9], [900, 885, 1], [932, 883, 0.8],
 ];
 function GrassFringe() {
   return (
@@ -177,7 +177,7 @@ function Sun() {
           <stop offset="1" stopColor="#FFF2C8" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <g transform="translate(820 572)">
+      <g transform="translate(1150 560)">
         <circle r="270" fill="url(#lp-sunGlow)" />
         <circle r="98" fill="url(#lp-sunDisc)" />
       </g>
@@ -199,10 +199,10 @@ function Layer({ className, children }: { className: string; children: React.Rea
   );
 }
 
-/** sitting with knees up, thinking, glancing at the squirrel (354×560) */
-const NEHA = { x: 1052, y: 500, w: 228, h: 360 };
+/** sitting with knees up, thinking, glancing at the squirrel */
+const NEHA = { x: 622, y: 524, w: 195, h: 360 }; // think pose is 249×460; her seat (80% down) sits in the grass
 /** the squirrel by the tree, turned to face her (243×260) */
-const SQUIRREL = { x: 1290, y: 752, w: 100, h: 107 };
+const SQUIRREL = { x: 830, y: 770, w: 100, h: 107 };
 
 export function LandingScene() {
   return (
@@ -231,9 +231,9 @@ export function LandingScene() {
         </g>
         <rect x={OFFSET} y="995" width={WIDE} height="200" fill="#5FAE48" />
         <Knoll />
-        <Tree x={1340} y={846} s={2.3} tone={1} p="lpt" />
+        <Tree x={892} y={836} s={2.3} tone={1} p="lpt" />
         {/* she sits in the grass: a soft shadow under her seat and a tighter one at her shoes */}
-        <ellipse cx={NEHA.x + NEHA.w * 0.5} cy={NEHA.y + NEHA.h * 0.86} rx="132" ry="26" fill="url(#lp-contact)" />
+        <ellipse cx={NEHA.x + NEHA.w * 0.5} cy={NEHA.y + NEHA.h * 0.81} rx="132" ry="26" fill="url(#lp-contact)" />
         <ellipse cx={NEHA.x + NEHA.w * 0.56} cy={NEHA.y + NEHA.h - 4} rx="96" ry="13" fill="url(#lp-contact)" />
         <g className="lp-neha">
           <image href={`${AVATAR_DIR}/think.webp`} x={NEHA.x} y={NEHA.y} width={NEHA.w} height={NEHA.h} />
@@ -251,7 +251,7 @@ export function LandingScene() {
         </g>
         <GrassFringe />
         {/* a butterfly dancing between her and the squirrel */}
-        <g transform="translate(1310 560)">
+        <g transform="translate(800 560)">
           <g className="lp-fly">
             <image className="lp-fly-wings" href="/landing/butterfly.webp" x="-20" y="-19" width="40" height="39" />
           </g>

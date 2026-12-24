@@ -8,8 +8,7 @@ import { GROUND, Fence, Lamp, Signpost } from "./scenery";
 import { CloudLayer, Mountains, FAR_RANGE, NEAR_RANGE, Hills, Street, Foreground, TreeDefs, Tree, Pine } from "./world";
 import { DepthDefs, RoofSign } from "./depth";
 import { rememberPortfolioMode } from "@/components/case-studies/PortfolioLink";
-import { TownIdeaBlock, IdeaCounter } from "@/components/pixel/Ideas";
-import { AVATAR_DIR, Bubble, WalkCycle, WALK_FRAME } from "@/components/read/Avatar";
+import { Bubble, WalkCycle, WALK_FRAME, poseSrc } from "@/components/read/Avatar";
 import {
   type Rect,
   type SignAt,
@@ -41,11 +40,11 @@ const CHAR_H = 196; // world units
  * step (~0.75 of her height), she walks at a steady capped pace and eases to
  * a stop, and the legs never cycle faster than LEGS_MAX_FPS.
  */
-const STRIDE_PER_FRAME = 21; // world units per frame (0.107 of her height)
-const WALK_SPEED = 1.7; // her heights per second
+const STRIDE_PER_FRAME = 30; // world units per frame: 8 frames make one full cycle (two steps, ~240 units), so the feet stay planted
+const WALK_SPEED = 1.25; // her heights per second: an unhurried stroll, about two steps a second
 const EASE_T = 0.175; // s: the soft stop at the end of a walk
 const CATCH_UP = 1.2; // s: long jumps (menu buttons) still arrive within about this
-const LEGS_MAX_FPS = 22;
+const LEGS_MAX_FPS = 10; // at most ~2.5 steps a second (4 frames a step)
 /** the page scrolls further than she walks, so normal scrolling ≈ walking pace */
 const SCROLL_K = 0.6;
 
@@ -53,7 +52,7 @@ const SCROLL_K = 0.6;
 const SAYS: Record<string, string> = {
   welcome: "Hi! 👋 Scroll and we'll walk together.",
   "fuso-hawk": "Fleet tools for FUSO. Tap to step in!",
-  "honda-booking": "Honda's inspection bay. Five apps, one system.",
+  "honda-booking": "Honda's inspection bay: a PDI module inside My Honda.",
   seva: "This one was for first-time digital users.",
   "nona-lifestyle": "Bulk orders, RFQs, the works.",
   "mistake-monster": "Careful, the monster makes mistakes on purpose!",
@@ -108,8 +107,8 @@ const STOPS: Stop[] = [
     id: "honda-booking", group: "work", x: 2460, w: PDI_W, h: PDI_H, lights: PDI_LIGHTS,
     sign: { label: "HONDA PDI", badge: "02", at: PDI_SIGN },
     title: "Honda PDI Automation",
-    meta: "Automotive PDI · Field inspection app · 2024–25",
-    body: "Five interconnected apps with global dashboards for real-time data across regions, held together by one consistent design system.",
+    meta: "Automotive PDI · Field inspection app · 2025",
+    body: "A Pre-Delivery Inspection (PDI) module inside Honda's My Honda mobile app, where supervisors assign vehicles and technicians complete the inspection checklist. Designed end to end as the only designer.",
     ctas: [{ label: "Step inside", href: "/case-studies/honda-booking" }],
     art: <InspectionBay />,
   },
@@ -182,7 +181,7 @@ const STOPS: Stop[] = [
     sign: { label: "NEHA'S HOME", badge: "♥", at: HOME_SIGN },
     title: "Home, sweet home",
     meta: "Neha Sharma · Gurugram, India",
-    body: "5 years, 10+ products, 5 domains. I care less about how a screen looks in isolation and more about whether it holds up with real stakeholders, real data and real edge cases. Come say hello.",
+    body: "4+ years, 10+ products, 5 domains. I care less about how a screen looks in isolation and more about whether it holds up with real stakeholders, real data and real edge cases. Come say hello.",
     ctas: [
       { label: "Email me", href: `mailto:${EMAIL}` },
       { label: "LinkedIn ↗", href: "https://linkedin.com/in/neha-sharma-ns15021997/", external: true },
@@ -226,11 +225,6 @@ function MainLayer({ onEnter }: { onEnter: (s: Stop) => void }) {
       <Tree x={5900} y={GROUND} s={1.3} tone={1} p="m" />
       <Pine x={8840} y={GROUND} s={1.5} p="m" />
       <Tree x={10240} y={GROUND} s={1.4} tone={2} p="m" />
-      {/* hidden ideas: 4 here + 6 in read mode */}
-      <TownIdeaBlock id="town-1" x={2370} y={470} />
-      <TownIdeaBlock id="town-2" x={5900} y={420} />
-      <TownIdeaBlock id="town-3" x={7300} y={500} />
-      <TownIdeaBlock id="town-4" x={9290} y={460} />
       {SIGNS.map((s) => (
         <Signpost key={s.label} x={s.x} label={s.label} />
       ))}
@@ -656,7 +650,7 @@ export default function TownWorld() {
         <div ref={nehaRef} className="town-neha layer-dim-soft">
           {/* same 3D avatar as read mode: waves when you stop, walks when you scroll */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${AVATAR_DIR}/wave.webp`} alt="" className="town-neha-idle" draggable={false} />
+          <img src={poseSrc("wave")} alt="Illustration of Neha, waving" className="town-neha-idle" draggable={false} />
           {/* a real 8-frame walk cycle while you scroll */}
           <WalkCycle className="town-neha-walk" />
           <Bubble text={(near && SAYS[near.id]) || ""} side="right" on={started && !!near && !!SAYS[near.id]} />
@@ -713,7 +707,6 @@ export default function TownWorld() {
         </div>
       )}
 
-      <IdeaCounter className="town-counter" />
 
       <div className="town-progress" aria-hidden="true">
         <div className="town-progress-bar" ref={progressBar} />

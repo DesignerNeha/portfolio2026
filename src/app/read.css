@@ -222,7 +222,7 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
 .rd-work-card:hover .rd-phone { transform: translateY(-5%); }
 .rd-work-card:hover .rd-phone:nth-child(2) { transform: translateY(-10%); }
 .rd-card-body { display: block; padding: 1.1rem 1.25rem 1.35rem; }
-.rd-card-body small, .rd-stop-card small, .rd-contact-card small {
+.rd-card-body small, .rd-jcard small, .rd-contact-card small {
   display: block;
   font-family: var(--sb-mono);
   font-size: 0.7rem;
@@ -236,7 +236,9 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
 .rd-work-card:hover strong span { transform: translateX(4px); }
 .rd-card-body em { display: block; font-style: normal; font-size: 0.95rem; line-height: 1.55; }
 /* she sits on top of the second card */
-.rd-perch { position: absolute; z-index: 4; right: 6%; top: -158px; }
+/* she sits on the top-right corner of the last card: her seat (64% down the
+   image) rests on the card edge, her legs hang over its empty right strip */
+.rd-perch { position: absolute; z-index: 4; right: -4px; top: calc(-0.64 * 210px + 3px); }
 
 /* about */
 .rd-about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3.5rem; align-items: start; }
@@ -250,26 +252,7 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
 .rd-stats dt { font-family: var(--sb-mono); font-size: 1.8rem; font-weight: 600; color: var(--sb-ink); }
 .rd-stats dd { font-family: var(--sb-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sb-muted); }
 
-/* journey: she walks down the rail */
-.rd-journey { position: relative; padding-left: 330px; }
-.rd-rail { position: absolute; left: 110px; top: 0; bottom: 0; width: 0; border-left: 3px dashed #CFC6B8; }
-.rd-walker { position: absolute; left: 68px; top: 0; width: 86px; height: 162px; z-index: 3; will-change: transform; }
-.rd-walker-img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 6px rgba(31, 26, 20, 0.15)); transition: transform 0.2s ease; }
-.rd-walker.face-up .rd-walker-img { transform: scaleX(-1); }
-.rd-walker.is-walking .rd-walker-img { animation: walkBob 0.36s ease-in-out infinite; }
-.rd-walker.face-up.is-walking .rd-walker-img { animation-name: walkBobFlip; }
-@keyframes walkBob { 0%, 100% { translate: 0 0; rotate: -3deg; } 50% { translate: 0 -6px; rotate: 3deg; } }
-@keyframes walkBobFlip { 0%, 100% { translate: 0 0; rotate: 3deg; } 50% { translate: 0 -6px; rotate: -3deg; } }
-.rd-walker .av-bubble { left: 96%; top: -6%; max-width: 165px; }
-.rd-stops { display: grid; gap: 2.5rem; list-style: none; padding: 1rem 0 2rem; margin: 0; }
-.rd-stop { position: relative; }
-.rd-stop-dot { position: absolute; left: -232px; top: 1.6rem; width: 18px; height: 18px; border-radius: 50%; background: var(--sb-paper); border: 3px solid var(--sb-ink); transition: background 0.3s ease, transform 0.3s ease; }
-.rd-stop.is-here .rd-stop-dot { background: var(--sb-rust); transform: scale(1.25); }
-.rd-stop-card { padding: 1.2rem 1.4rem 1.3rem; max-width: 720px; transition: transform 0.3s ease, box-shadow 0.3s ease; }
-.rd-stop.is-here .rd-stop-card { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--sb-ink); }
-.rd-stop-card strong { display: block; font-family: var(--sb-mono); font-size: 1.2rem; color: var(--sb-ink); letter-spacing: -0.02em; }
 .rd-role { display: block; font-family: var(--sb-mono); font-size: 0.85rem; color: var(--sb-muted); margin: 0.15rem 0 0.7rem; }
-.rd-stop-card p { font-size: 0.98rem; line-height: 1.6; }
 
 /* craft */
 .rd-craft { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
@@ -330,10 +313,6 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
   .rd-nav nav { display: none; }
-  .rd-journey { padding-left: 250px; }
-  .rd-rail { left: 70px; }
-  .rd-walker { left: 28px; }
-  .rd-stop-dot { left: -192px; }
   .rd-nav .rd-btn-sm { margin-left: auto; }
   .rd-hero-inner { flex-direction: column; align-items: flex-start; padding-top: 6.5rem; }
   .rd-hero-avatar { align-self: flex-end; margin: -1rem -0.5rem 0 0; height: 260px !important; width: 137px !important; }
@@ -345,25 +324,20 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
 @media (max-width: 760px) {
   .rd-work-grid { grid-template-columns: 1fr; gap: 1.6rem; }
   .rd-has-perch { margin-top: 5.5rem; }
-  .rd-perch { top: -118px; right: 2%; height: 140px !important; width: 96px !important; }
-  .rd-journey { padding-left: 64px; }
-  .rd-rail { left: 22px; }
-  .rd-walker { left: -2px; width: 50px; height: 94px; }
-  .rd-walker .av-bubble { display: none; }
-  .rd-stop-dot { left: -50px; }
+  .rd-perch { top: calc(-0.64 * 140px + 2px); right: -22px; height: 140px !important; width: 81px !important; } /* legs hang mostly over the margin, off the screenshot */
   .rd-contact-cards { grid-template-columns: 1fr; }
   .av-bubble { max-width: 180px; font-size: 0.76rem; }
   .rd-outro { min-height: 560px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .av, .av-img, .av-body, .rd-walker-img, .rd-card, .rd-btn { transition: none !important; animation: none !important; }
+  .av, .av-img, .av-body, .rd-card, .rd-btn { transition: none !important; animation: none !important; }
   .av { opacity: 1; transform: none; }
 }
 
 /* =========================================================================
  * GAME THEME: the town's 2.5D world (sun, mountains, hills, grass slab)
- * plus the pixel font, hard-shadow cards and collectible idea blocks
+ * plus the pixel font and hard-shadow cards
  * ========================================================================= */
 :root {
   --sb-pixel: var(--font-pixel), var(--font-spec), monospace;
@@ -427,11 +401,10 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
 }
 #work.rd-section::before { display: none; }
 
-/* -- heads with hidden idea blocks -- */
+/* -- section heads -- */
 .rd-head { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 1.5rem; margin-bottom: 2.25rem; }
 .rd-head .rd-stage { flex-basis: 100%; }
 .rd-head h2 { margin-bottom: 0; }
-.rd-head-idea { margin-bottom: 0.4rem; }
 .rd-sub-row { display: flex; align-items: center; gap: 1.25rem; margin: 4rem 0 1.5rem; }
 .rd-sub-row .rd-sub { margin: 0; }
 
@@ -441,9 +414,6 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
 .rd-hero-scene { z-index: -2; }
 .rd-hero-inner { padding-top: clamp(7rem, 16vh, 10rem); }
 .rd-hero-avatar { position: absolute; right: max(4%, calc((100vw - 1120px) / 2)); bottom: calc(var(--px-ground) - 10px); margin: 0; }
-.idea-block.rd-hero-idea { position: absolute; z-index: 2; }
-.rd-hero-idea-1 { right: calc(max(4%, calc((100vw - 1120px) / 2)) + 340px); bottom: 290px; }
-.rd-hero-idea-2 { right: calc(max(4%, calc((100vw - 1120px) / 2)) + 280px); bottom: 290px; }
 
 /* -- about frame -- */
 .rd-about-art { background: #A5D7F4; overflow: visible; }
@@ -458,91 +428,27 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
 .rd-outro::before { display: none; }
 .rd-outro-copy { padding-top: 5.5rem; }
 .rd-outro-copy h2 { margin-bottom: 0.75rem; max-width: none; }
-.rd-outro-score { font-family: var(--sb-pixel); font-size: 1.05rem; color: var(--sb-ink); max-width: 34rem; margin-bottom: 1.5rem; }
 .rd-foot { position: relative; z-index: 1; }
 
-/* -- idea blocks -- */
-.idea-block {
-  position: relative;
-  flex: none;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  animation: ideaFloat 2.6s ease-in-out infinite;
-}
-.idea-block svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.idea-block:hover svg { transform: translateY(-3px); }
-.idea-block:focus-visible { outline: 3px solid var(--sb-rust); outline-offset: 4px; }
-.idea-block.is-lit svg { filter: drop-shadow(0 0 10px rgba(246, 199, 68, 0.85)); }
-.idea-bump { animation: ideaBump 0.32s steps(4) both; }
-@keyframes ideaBump { 0% { transform: translateY(0); } 50% { transform: translateY(-14px); } 100% { transform: translateY(0); } }
-@keyframes ideaFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
-.idea-pop {
-  position: absolute;
-  left: 50%;
-  bottom: 110%;
-  translate: -50% 0;
-  white-space: nowrap;
-  font-family: var(--sb-pixel);
-  font-size: 0.95rem;
-  color: var(--sb-ink);
-  text-shadow: 2px 2px 0 #fff;
-  pointer-events: none;
-  animation: ideaPop 1.1s steps(8) forwards;
-}
-@keyframes ideaPop { 0% { opacity: 0; transform: translateY(8px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-36px); } }
-
-.idea-counter {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.35rem 0.65rem;
-  background: #fff;
-  border: 2px solid var(--sb-ink);
-  box-shadow: 3px 3px 0 var(--sb-ink);
-  font-family: var(--sb-pixel);
-  font-size: 0.85rem;
-  color: var(--sb-ink);
-  white-space: nowrap;
-}
-.idea-counter.is-all { background: #FFF1BF; }
-.rd-counter { margin-left: 0.5rem; }
-
-/* town: svg idea blocks */
-.town-idea { cursor: pointer; outline: none; }
-.town-idea .idea-float { animation: ideaFloat 2.6s ease-in-out infinite; }
-.town-idea:focus-visible { outline: 3px solid var(--sb-rust); }
-.town-idea .idea-glow { animation: ideaGlow 1.2s steps(2) infinite; }
-@keyframes ideaGlow { 50% { opacity: 0.2; } }
 
 @media (max-width: 900px) {
-  .rd-counter { margin-left: auto; }
-  .rd-nav .rd-btn-sm { margin-left: 0.5rem; }
+  .rd-nav .rd-btn-sm { margin-left: auto; }
   .rd-hero-inner { padding-bottom: 20rem; }
   .rd-hero-avatar { height: 240px !important; width: 126px !important; }
-  .rd-hero-idea-1 { right: 170px; bottom: 280px; }
-  .rd-hero-idea-2 { right: 116px; bottom: 280px; }
 }
 @media (max-width: 760px) {
   :root { --px-ground: 64px; }
-  .rd-counter span { font-size: 0.75rem; }
   .rd-outro-copy { padding-top: 4rem; }
 }
 @media (max-width: 420px) {
   .rd-brand { font-size: 0.9rem; }
-  .idea-counter { padding: 0.3rem 0.45rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ls-drift, .idea-block, .idea-bump, .idea-pop, .town-idea .idea-float, .town-idea .idea-glow { animation: none !important; }
+  .ls-drift { animation: none !important; }
 }
 .rd-btn-sm { white-space: nowrap; }
 @media (max-width: 520px) {
   .rd-nav { gap: 0.6rem; padding-left: 1rem; padding-right: 1rem; }
-  .rd-counter { padding: 0.25rem 0.4rem; gap: 0.3rem; }
-  .rd-counter span { font-size: 0.7rem; }
   .rd-nav .rd-btn-sm { padding: 0.4rem 0.6rem; font-size: 0.72rem; }
 }
 
@@ -554,11 +460,7 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
 .rd-brand { font-size: 1.45rem; }
 .rd-stage { font-size: 1.15rem; letter-spacing: 0.08em; }
 .av-bubble { font-size: 1.2rem; line-height: 1.15; }
-.idea-counter { font-size: 1.1rem; }
-.idea-pop { font-size: 1.3rem; }
-.rd-outro-score { font-size: 1.4rem; line-height: 1.2; }
 @media (max-width: 760px) { .av-bubble { font-size: 1.05rem; } }
-@media (max-width: 520px) { .rd-counter span { font-size: 0.95rem; } }
 
 /* soft contact shadow so she stands on the ground instead of floating */
 .av-wave::after, .av-proud::after, .av-sketch::after {
@@ -586,16 +488,6 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
   animation: avShadow 1.6s cubic-bezier(.5, 0, .5, 1) infinite;
 }
 @keyframes avShadow { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(0.7); opacity: 0.6; } }
-.rd-walker::after {
-  content: "";
-  position: absolute;
-  left: 14%;
-  right: 14%;
-  bottom: -4px;
-  height: 10px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(31, 26, 20, 0.28) 0%, rgba(31, 26, 20, 0) 70%);
-}
 
 /* hero stays clean: open sky behind the words, the land starts below the buttons */
 .rd-hero-scene .ls-land { height: 50%; }
@@ -652,20 +544,17 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
   .ls-sail-cloud { scale: 0.62; transform-origin: 0 0; }
 }
 
-/* ---- 3D avatar walk: one step as 7 in-between frames ---- */
+/* ---- 3D avatar walk: a full cycle (two steps) in 8 frames:
+        contact, down, passing, reach — then the same with the other leg ---- */
 .walk-cycle {
   display: block;
-  aspect-ratio: 285 / 404;
-  background: url(/avatar/v3/walk-step.webp) 0 0 / 700% 100% no-repeat;
+  aspect-ratio: 284 / 405;
+  background: url(/avatar/v4/walk-cycle.webp) 0 0 / 800% 100% no-repeat;
 }
-.walk-cycle.walk-play { animation: walkCycle 0.42s steps(7) infinite; }
-/* 7 frames: positions 0%, 16.67% … 100% (step k = k/6) */
-@keyframes walkCycle { from { background-position: 0 0; } to { background-position: 116.6667% 0; } }
+.walk-cycle.walk-play { animation: walkCycle 0.9s steps(8) infinite; }
+/* 8 frames: positions 0%, 14.29% … 100% (step k = k/7) */
+@keyframes walkCycle { from { background-position: 0 0; } to { background-position: 114.2857% 0; } }
 @media (prefers-reduced-motion: reduce) { .walk-cycle.walk-play { animation: none; } }
-.rd-walker .walk-cycle { position: absolute; bottom: 0; left: 50%; height: 100%; transform: translateX(-50%); opacity: 0; filter: drop-shadow(0 6px 6px rgba(31, 26, 20, 0.15)); }
-.rd-walker.is-walking .walk-cycle { opacity: 1; }
-.rd-walker.is-walking .rd-walker-img { opacity: 0; }
-.rd-walker.face-up .walk-cycle { transform: translateX(-50%) scaleX(-1); }
 /* the 3D sprites are slimmer: keep bubbles clear of her raised hands */
 .av-bubble-left { right: 96%; }
 .av-bubble-right { left: 94%; }
@@ -804,4 +693,255 @@ html, body { background: #EEF8FD; }
   .cs-skin .cs-hero { gap: 2.25rem; }
   .cs-skin .cs-hero-title { gap: 1.1rem; }
   .cs-skin .cs-meta { padding: 1.4rem 1.75rem; gap: 1.4rem 2.25rem; }
+}
+
+/* =========================================================================
+ * JOURNEY: a road trip through a little landscape. The road runs across the
+ * whole section, with one station per company (the first job on the left,
+ * today on the right). The chosen station's signboard stands beside the road.
+ * ========================================================================= */
+#journey.rd-section { padding-bottom: 0; }
+.rd-journey-road .rd-head { margin-bottom: 0.6rem; }
+.rd-stairs-hint { margin: 0 0 0.5rem; font-family: var(--sb-mono); font-size: 0.82rem; color: var(--sb-muted); }
+.rd-stairs-hint kbd {
+  display: inline-block;
+  padding: 0 0.35rem;
+  border: 1.5px solid var(--sb-ink);
+  border-radius: 4px;
+  background: #FFFFFF;
+  font-family: var(--sb-mono);
+  font-size: 0.75rem;
+  color: var(--sb-ink);
+}
+.rd-roadscene {
+  position: relative;
+  height: 680px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #EEF8FD 0%, #CDEAFB 35%, #B5E0F7 62%, #DDF1E0 72%);
+}
+
+/* clouds drifting across the sky */
+.rd-rs-clouds { position: absolute; inset: 0 0 auto; height: 45%; pointer-events: none; }
+.rd-rs-cloud { position: absolute; left: 0; width: 180px; height: auto; overflow: visible; animation: rdCloud 90s linear infinite; }
+.rd-rs-cloud.c0 { top: 6%; width: 200px; animation-delay: -10s; }
+.rd-rs-cloud.c1 { top: 30%; width: 130px; animation-duration: 120s; animation-delay: -70s; }
+.rd-rs-cloud.c2 { top: 12%; width: 160px; animation-duration: 105s; animation-delay: -45s; }
+.rd-rs-cloud.c3 { top: 38%; width: 110px; animation-duration: 140s; animation-delay: -100s; }
+@keyframes rdCloud { from { transform: translateX(-25vw); } to { transform: translateX(105vw); } }
+
+.rd-rs-hills { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rd-rs-road { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rd-road-verge { fill: none; stroke: #5FAE48; stroke-width: 78; stroke-linecap: round; }
+.rd-road-curb { fill: none; stroke: #FFFFFF; stroke-width: 64; stroke-linecap: round; }
+.rd-road-tarmac { fill: none; stroke: #5B6470; stroke-width: 56; stroke-linecap: round; }
+.rd-road-line { fill: none; stroke: #F7F4EA; stroke-width: 3.5; stroke-dasharray: 18 16; stroke-linecap: round; }
+
+/* street lamps along the far side of the road */
+.rd-rs-lamp {
+  position: absolute;
+  width: 6px;
+  height: 92px;
+  translate: -50% -100%;
+  border-radius: 3px;
+  background: #3A3F46;
+  pointer-events: none;
+}
+.rd-rs-lamp::before {
+  /* the lamp head */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  width: 22px;
+  height: 14px;
+  translate: -50% 0;
+  border-radius: 6px 6px 3px 3px;
+  background: #3A3F46;
+  box-shadow: 0 8px 0 -3px #FFE7A0;
+}
+.rd-rs-next {
+  position: absolute;
+  translate: -50% -100%;
+  padding: 0.2rem 0.5rem;
+  border: 2px dashed rgba(31, 26, 20, 0.55);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.85);
+  font-family: var(--sb-pixel);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  color: #3F372F;
+  pointer-events: none;
+}
+
+/* a station: a round stop sign on a pole, its year and company below the road */
+.rd-stop {
+  position: absolute;
+  z-index: 2;
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: var(--sb-ink);
+}
+.rd-stop-sign {
+  position: absolute;
+  left: 0;
+  bottom: 40px;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 3px solid var(--sb-ink);
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 4px 0 var(--sb-ink);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.rd-stop-sign::after {
+  /* the pole, down to the roadside */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 3px);
+  width: 5px;
+  height: 14px;
+  translate: -50% 0;
+  border-radius: 2px;
+  background: var(--sb-ink);
+}
+.rd-stop-num { font-family: var(--sb-pixel); font-size: 1.4rem; line-height: 1; }
+.rd-stop-label {
+  position: absolute;
+  left: 0;
+  top: 42px;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  padding: 0.25rem 0.55rem;
+  border: 2px solid var(--sb-ink);
+  border-radius: 6px;
+  background: #FFFFFF;
+  box-shadow: 2px 2px 0 var(--sb-ink);
+  white-space: nowrap;
+}
+.rd-stop-year { font-family: var(--sb-pixel); font-size: 1rem; line-height: 1; }
+.rd-stop-org { font-family: var(--sb-mono); font-size: 0.66rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--sb-muted); }
+.rd-stop:hover .rd-stop-sign { transform: translateY(-3px); }
+/* today's station is always the active one */
+.rd-stop.is-now .rd-stop-sign { background: var(--sb-ink); color: #FFFFFF; }
+.rd-stop.is-now .rd-stop-label { background: var(--sb-ink); }
+.rd-stop.is-now .rd-stop-year { color: #FFFFFF; }
+.rd-stop.is-now .rd-stop-org { color: #E2F1FA; }
+/* the station being looked at lifts up, with a ring around its sign */
+.rd-stop.is-sel .rd-stop-sign { transform: translateY(-4px) scale(1.1); box-shadow: 0 4px 0 var(--sb-ink), 0 0 0 4px #FFFFFF, 0 0 0 6px var(--sb-ink); }
+.rd-stop.is-sel:not(.is-now) .rd-stop-label { border-width: 3px; box-shadow: 3px 3px 0 var(--sb-ink); }
+.rd-stop:focus-visible { outline: none; }
+.rd-stop:focus-visible .rd-stop-sign { outline: 3px solid var(--sb-rust); outline-offset: 3px; }
+
+/* her, standing at today's station */
+.rd-road-her {
+  position: absolute;
+  z-index: 3;
+  width: 56px;
+  height: 152px;
+  margin-left: 34px;
+  translate: 0 -100%;
+  margin-top: 4px;
+  pointer-events: none;
+}
+.rd-road-her img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 5px 4px rgba(31, 26, 20, 0.2)); }
+.rd-road-here {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  translate: -50% 0;
+  padding: 0.15rem 0.5rem;
+  border: 2px solid var(--sb-ink);
+  border-radius: 4px;
+  background: #FFFFFF;
+  box-shadow: 2px 2px 0 var(--sb-ink);
+  font-family: var(--sb-pixel);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  color: var(--sb-ink);
+}
+
+/* the chosen station's signboard: a board on two wooden posts beside the road */
+.rd-board {
+  position: absolute;
+  z-index: 4;
+  width: min(340px, calc(100% - 2rem));
+  translate: -50% 0;
+  animation: rdBoardUp 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  transform-origin: 50% 100%;
+}
+.rd-board.is-start { translate: -18% 0; }
+.rd-board.is-end { translate: calc(-100% + 6px) 0; } /* fully left of the station, clear of her */
+@keyframes rdBoardUp { from { opacity: 0; transform: translateY(18px) scale(0.96); } }
+.rd-board-face {
+  position: relative;
+  z-index: 1;
+  padding: 0.9rem 1.05rem 1rem;
+  border: 2.5px solid var(--sb-ink);
+  border-radius: 8px;
+  background: #FFFFFF;
+  box-shadow: 5px 5px 0 var(--sb-ink);
+}
+.rd-board-face small { display: block; margin: 0.45rem 0 0.15rem; font-family: var(--sb-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sb-muted); }
+.rd-board-face strong { display: block; font-family: var(--sb-mono); font-size: 1.08rem; color: var(--sb-ink); letter-spacing: -0.02em; }
+.rd-board-face .rd-role { margin: 0.05rem 0 0.5rem; font-size: 0.8rem; }
+.rd-board-face p { font-size: 0.86rem; line-height: 1.55; margin-bottom: 0.6rem; }
+.rd-board-post {
+  position: absolute;
+  top: calc(100% - 6px);
+  width: 8px;
+  height: 98px;
+  border: 2px solid var(--sb-ink);
+  border-top: 0;
+  background: linear-gradient(90deg, #A66B3A, #7A4B26);
+}
+.rd-board-post.l { left: 22%; }
+.rd-board-post.r { right: 22%; }
+.rd-step-tag {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border: 1.5px solid var(--sb-ink);
+  border-radius: 4px;
+  font-family: var(--sb-pixel);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--sb-ink);
+}
+.rd-step-tag.is-now { background: var(--sb-ink); color: #FFFFFF; }
+.rd-step-says {
+  display: block;
+  padding-top: 0.55rem;
+  border-top: 1.5px dashed rgba(31, 26, 20, 0.2);
+  font-family: var(--sb-pixel);
+  font-style: normal;
+  font-size: 1.02rem;
+  line-height: 1.2;
+  color: #5E554C;
+}
+
+/* phones: smaller signs; the board spans the screen above the road */
+@media (max-width: 640px) {
+  .rd-stop-sign { width: 36px; height: 36px; bottom: 34px; }
+  .rd-stop-num { font-size: 1.1rem; }
+  .rd-stop-label { top: 38px; padding: 0.2rem 0.35rem; }
+  .rd-stop-org { display: none; }
+  .rd-rs-lamp, .rd-rs-next { display: none; }
+  .rd-road-her { width: 42px; height: 112px; margin-left: -56px; } /* just before today's sign, so she stays on screen */
+  .rd-road-here { font-size: 0.75rem; }
+  .rd-board, .rd-board.is-start, .rd-board.is-end { left: 50% !important; translate: -50% 0; width: calc(100% - 1.5rem); margin-bottom: 44px; } /* clear of her tag */
+  .rd-board-post { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-rs-cloud, .rd-board { animation: none; }
+  .rd-stop-sign { transition: none; }
 }

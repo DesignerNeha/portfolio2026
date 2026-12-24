@@ -14,17 +14,33 @@ import { useEffect, useRef, useState } from "react";
  */
 
 /** Bump the folder when the sprites are re-cut, so cached copies refresh. */
-export const AVATAR_DIR = "/avatar/v3";
+export const AVATAR_DIR = "/avatar/v4";
 
-export type Pose = "wave" | "proud" | "laptop" | "walk" | "sketch" | "jump";
+export type Pose = "wave" | "proud" | "laptop" | "walk" | "sketch" | "jump" | "think";
+
+/** what each pose shows, for its alt text */
+const POSE_ALT: Record<Pose, string> = {
+  wave: "Illustration of Neha, waving",
+  proud: "Illustration of Neha, pointing proudly at herself",
+  laptop: "Illustration of Neha, working on a laptop",
+  walk: "Illustration of Neha, walking",
+  sketch: "Illustration of Neha, sketching in a notebook",
+  jump: "Illustration of Neha, jumping with joy",
+  think: "Illustration of Neha, sitting and sketching her next idea",
+};
+
+/** each pose's image file (a new name when an image changes, so no stale copy is served) */
+const POSE_FILE: Partial<Record<Pose, string>> = { wave: "wave-smile" };
+export const poseSrc = (pose: Pose) => `${AVATAR_DIR}/${POSE_FILE[pose] ?? pose}.webp`;
 
 export const POSES: Record<Pose, { w: number; h: number }> = {
-  wave: { w: 207, h: 481 },
-  proud: { w: 261, h: 483 },
-  laptop: { w: 283, h: 472 },
-  walk: { w: 302, h: 470 },
-  sketch: { w: 320, h: 421 },
-  jump: { w: 301, h: 435 },
+  wave: { w: 229, h: 501 },
+  proud: { w: 249, h: 504 },
+  laptop: { w: 289, h: 501 },
+  walk: { w: 250, h: 398 },
+  sketch: { w: 349, h: 416 },
+  jump: { w: 270, h: 458 },
+  think: { w: 249, h: 460 },
 };
 
 /**
@@ -32,7 +48,7 @@ export const POSES: Record<Pose, { w: number; h: number }> = {
  * (aligned on the head and the feet, with a natural rise and fall), so it
  * loops smoothly. Faces right; flip it to walk left. Frame size: WALK_FRAME.
  */
-export const WALK_FRAME = { w: 285, h: 404, frames: 7 };
+export const WALK_FRAME = { w: 284, h: 405, frames: 8 }; // one full cycle: two steps, legs passing
 export function WalkCycle({ className = "" }: { className?: string }) {
   return <span className={`walk-cycle ${className}`} aria-hidden="true" />;
 }
@@ -142,8 +158,8 @@ export default function Avatar({
       >
         <Image
           key={hop}
-          src={`${AVATAR_DIR}/${pose}.webp`}
-          alt=""
+          src={poseSrc(pose)}
+          alt={POSE_ALT[pose]}
           width={w}
           height={h}
           sizes={`${width}px`}

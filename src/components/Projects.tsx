@@ -37,11 +37,11 @@ const officeProjects: ProjectCardData[] = [
     num: "02",
     title: "Honda PDI Automation",
     caseId: "hondaCase",
-    tags: ["Automotive PDI", "Field Inspection App", "2024–25"],
+    tags: ["Automotive PDI", "Field Inspection App", "2025"],
     gradient: "linear-gradient(135deg, #131713, #223322)",
     image: "/project_honda.png",
     mobileImages: ["/honda_pdi_2.png", "/honda_pdi_1.png", "/honda_pdi_3.png"],
-    description: "5 interconnected apps with global dashboards for real-time data across regions with one consistent design system.",
+    description: "A Pre-Delivery Inspection (PDI) module inside Honda's My Honda mobile app, where supervisors assign vehicles and technicians complete the inspection checklist. Designed end to end as the only designer.",
   },
   {
     id: "seva",

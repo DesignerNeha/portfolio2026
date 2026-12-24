@@ -44,17 +44,26 @@ const pixelify = Jersey_10({
   weight: "400",
 });
 
+const SITE_TITLE = "Neha Sharma | Senior UI/UX Designer";
+const SITE_DESCRIPTION =
+  "Portfolio of Neha Sharma, Senior UI/UX Designer in Gurugram, India. Role-based dashboards, GovTech portals and B2B commerce for automotive and enterprise teams.";
+
 export const metadata: Metadata = {
-  title: "Neha Sharma | Creative Frontend Engineer & UX Architect",
-  description: "Portfolio of Neha Sharma, Senior Frontend Engineer and UX Architect showcasing beautiful, immersive interfaces built with Next.js, Tailwind CSS, and Framer Motion.",
-  keywords: ["Neha Sharma", "Frontend Engineer", "Creative Developer", "Next.js Portfolio", "Framer Motion", "Tailwind CSS"],
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  keywords: ["Neha Sharma", "UI/UX Designer", "Senior UI/UX Designer", "Product Designer", "Enterprise UX", "Dashboard Design", "GovTech UX", "Portfolio", "Gurugram"],
   authors: [{ name: "Neha Sharma" }],
   creator: "Neha Sharma",
   openGraph: {
-    title: "Neha Sharma | Creative Frontend Engineer & UX Architect",
-    description: "Immersive frontend portfolio displaying advanced interactive web design, clean UI components, and premium animation work.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     type: "website",
     locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
 };
 
