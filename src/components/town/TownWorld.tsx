@@ -34,19 +34,19 @@ const PARALLAX = { clouds: 0.04, peaks: 0.07, mountains: 0.14, hillsFar: 0.28, h
 const DEPTH_K = 0.06;
 const DEPTH_MAX = 46;
 const EXTRA = 2800; // background layers are this much wider than they travel
-const CHAR_H = 196; // world units
+const CHAR_H = 280; // world units
 /**
  * Walking, tuned like a hand-animated game walk: 7 in-between frames make one
  * step (~0.75 of her height), she walks at a steady capped pace and eases to
  * a stop, and the legs never cycle faster than LEGS_MAX_FPS.
  */
-const STRIDE_PER_FRAME = 30; // world units per frame: 8 frames make one full cycle (two steps, ~240 units), so the feet stay planted
-const WALK_SPEED = 1.25; // her heights per second: an unhurried stroll, about two steps a second
-const EASE_T = 0.175; // s: the soft stop at the end of a walk
-const CATCH_UP = 1.2; // s: long jumps (menu buttons) still arrive within about this
-const LEGS_MAX_FPS = 10; // at most ~2.5 steps a second (4 frames a step)
+const STRIDE_PER_FRAME = 17; // world units per frame: 7 frames make one step (~0.42 of her height), so the feet stay planted
+const WALK_SPEED = 0.85; // her heights per second: an easy stroll, about two steps a second
+const EASE_T = 0.3; // s: the soft stop at the end of a walk
+const CATCH_UP = 2.5; // s: long jumps (menu buttons) glide there in about this, no rushing
+const LEGS_MAX_FPS = 18; // at most ~2.5 steps a second (7 frames a step)
 /** the page scrolls further than she walks, so normal scrolling ≈ walking pace */
-const SCROLL_K = 0.6;
+const SCROLL_K = 0.4; // each scroll notch moves her a short, readable distance
 
 /** What Neha says when she reaches each stop (same bubble as read mode). */
 const SAYS: Record<string, string> = {
@@ -535,12 +535,30 @@ export default function TownWorld() {
         window.scrollBy(0, e.deltaX);
       }
     };
+    // arrow keys: hold to walk at her steady pace, let go to stop (like a game)
+    let keyDir = 0;
+    let keyRaf = 0;
+    let keyT = 0;
+    const keyWalk = (now: number) => {
+      if (!keyDir) { keyRaf = 0; return; }
+      const dt = keyT ? Math.min(0.05, (now - keyT) / 1000) : 1 / 60;
+      keyT = now;
+      // scroll at exactly her walking pace, so the camera never runs ahead of her
+      const rate = (WALK_SPEED * CHAR_H * geo.current.s) / SCROLL_K;
+      window.scrollBy(0, keyDir * rate * dt);
+      keyRaf = requestAnimationFrame(keyWalk);
+    };
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLElement && e.target.closest("input, textarea")) return;
-      const step = Math.round((window.innerWidth * 0.45) / SCROLL_K);
-      if (e.key === "ArrowRight") { e.preventDefault(); window.scrollBy({ top: step, behavior: "smooth" }); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); window.scrollBy({ top: -step, behavior: "smooth" }); }
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      keyDir = e.key === "ArrowRight" ? 1 : -1;
+      if (!keyRaf) { keyT = 0; keyRaf = requestAnimationFrame(keyWalk); }
     };
+    const onKeyUp = (e: KeyboardEvent) => {
+      if ((e.key === "ArrowRight" && keyDir === 1) || (e.key === "ArrowLeft" && keyDir === -1)) keyDir = 0;
+    };
+    const stopKeys = () => { keyDir = 0; };
     const save = () => {
       try {
         const t = geo.current.scrollMax;
@@ -552,6 +570,8 @@ export default function TownWorld() {
     window.addEventListener("resize", onResize);
     window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("keydown", onKey);
+    window.addEventListener("keyup", onKeyUp);
+    window.addEventListener("blur", stopKeys);
     window.addEventListener("pagehide", save);
     return () => {
       save();
@@ -562,6 +582,9 @@ export default function TownWorld() {
       window.removeEventListener("resize", onResize);
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keyup", onKeyUp);
+      window.removeEventListener("blur", stopKeys);
+      cancelAnimationFrame(keyRaf);
       window.removeEventListener("pagehide", save);
     };
   }, [measure, snap, render]);

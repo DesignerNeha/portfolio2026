@@ -30,7 +30,6 @@ export default function Landing() {
           Hello, wanderer!
           <span>Where shall we begin?</span>
         </h1>
-        <p className="landing-proof">Honda · Mitsubishi FUSO · Digital Seva · NONA</p>
 
         <nav className="landing-cards" aria-label="Choose how to explore">
           <Link href="/read" className="landing-card">

@@ -141,8 +141,8 @@ function Knoll() {
 
 /** grass blades in front of her shoes and the squirrel's feet, so they sit in the meadow */
 const FRINGE: [number, number, number][] = [
-  [628, 880, 1], [662, 883, 0.8], [716, 881, 1.1], [766, 884, 0.9], [800, 880, 1], [836, 882, 0.8],
-  [866, 883, 0.9], [900, 885, 1], [932, 883, 0.8],
+  [614, 892, 1], [652, 895, 0.8], [712, 893, 1.1], [770, 896, 0.9], [812, 892, 1], [842, 884, 0.8],
+  [870, 885, 0.9], [902, 887, 1], [934, 885, 0.8],
 ];
 function GrassFringe() {
   return (
@@ -200,7 +200,7 @@ function Layer({ className, children }: { className: string; children: React.Rea
 }
 
 /** sitting with knees up, thinking, glancing at the squirrel */
-const NEHA = { x: 622, y: 524, w: 195, h: 360 }; // think pose is 249×460; her seat (80% down) sits in the grass
+const NEHA = { x: 603, y: 468, w: 233, h: 430 }; // think pose is 249×460; her seat (80% down) sits in the grass
 /** the squirrel by the tree, turned to face her (243×260) */
 const SQUIRREL = { x: 830, y: 770, w: 100, h: 107 };
 
