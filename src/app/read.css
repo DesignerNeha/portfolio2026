@@ -238,7 +238,7 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
 /* she sits on top of the second card */
 /* she sits on the top-right corner of the last card: her seat (64% down the
    image) rests on the card edge, her legs hang over its empty right strip */
-.rd-perch { position: absolute; z-index: 4; right: -4px; top: calc(-0.64 * 210px + 3px); }
+.rd-perch { position: absolute; z-index: 4; right: -4px; top: calc(-0.64 * 260px + 3px); }
 
 /* about */
 .rd-about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3.5rem; align-items: start; }
@@ -269,16 +269,14 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
 }
 .rd-tags li:hover { transform: translate(-2px, -2px) rotate(-1deg); box-shadow: 5px 5px 0 var(--sb-ink); background: #FFF3E3; }
 .rd-tags-tools li { background: #EEF5FB; }
-.rd-tools-col { position: relative; padding-bottom: 210px; }
+.rd-tools-col { position: relative; padding-bottom: 270px; } /* room under the chips for her (250px) and her bubble */
 .rd-craft-avatar { position: absolute; right: 0; bottom: -20px; }
 
 /* contact */
-.rd-contact-inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
 .rd-contact .rd-lead { margin: -1rem 0 2rem; }
 .rd-contact-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 290px)); gap: 1.25rem; }
 .rd-contact-card { padding: 1rem 1.15rem; cursor: pointer; font: inherit; }
 .rd-contact-card strong { display: block; font-family: var(--sb-mono); font-size: 0.92rem; color: var(--sb-ink); overflow-wrap: anywhere; }
-.rd-contact-avatar { margin-right: 4%; }
 
 /* outro meadow */
 .rd-outro { position: relative; min-height: 640px; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; }
@@ -315,16 +313,14 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
   .rd-nav nav { display: none; }
   .rd-nav .rd-btn-sm { margin-left: auto; }
   .rd-hero-inner { flex-direction: column; align-items: flex-start; padding-top: 6.5rem; }
-  .rd-hero-avatar { align-self: flex-end; margin: -1rem -0.5rem 0 0; height: 260px !important; width: 137px !important; }
+  .rd-hero-avatar { align-self: flex-end; margin: -1rem -0.5rem 0 0; height: 330px !important; width: 151px !important; }
   .rd-about, .rd-craft { grid-template-columns: 1fr; }
   .rd-about-art { max-width: 460px; }
-  .rd-contact-inner { flex-direction: column; align-items: stretch; }
-  .rd-contact-avatar { align-self: flex-end; height: 220px !important; width: 155px !important; }
 }
 @media (max-width: 760px) {
   .rd-work-grid { grid-template-columns: 1fr; gap: 1.6rem; }
   .rd-has-perch { margin-top: 5.5rem; }
-  .rd-perch { top: calc(-0.64 * 140px + 2px); right: -22px; height: 140px !important; width: 81px !important; } /* legs hang mostly over the margin, off the screenshot */
+  .rd-perch { top: calc(-0.64 * 170px + 2px); right: -22px; height: 170px !important; width: 98px !important; } /* legs hang mostly over the margin, off the screenshot */
   .rd-contact-cards { grid-template-columns: 1fr; }
   .av-bubble { max-width: 180px; font-size: 0.76rem; }
   .rd-outro { min-height: 560px; }
@@ -429,12 +425,22 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
 .rd-outro-copy { padding-top: 5.5rem; }
 .rd-outro-copy h2 { margin-bottom: 0.75rem; max-width: none; }
 .rd-foot { position: relative; z-index: 1; }
+/* the last screen: contact over the landscape, her jumping on the ground at the right */
+.rd-outro.rd-contact { min-height: 880px; }
+.rd-outro.rd-contact .rd-outro-copy { position: relative; z-index: 1; }
+.rd-outro-avatar {
+  position: absolute;
+  z-index: 1;
+  right: max(4%, calc((100vw - 1120px) / 2));
+  bottom: calc(var(--px-ground) - 10px);
+  margin: 0;
+}
 
 
 @media (max-width: 900px) {
   .rd-nav .rd-btn-sm { margin-left: auto; }
-  .rd-hero-inner { padding-bottom: 20rem; }
-  .rd-hero-avatar { height: 240px !important; width: 126px !important; }
+  .rd-hero-inner { padding-bottom: 24rem; }
+  .rd-hero-avatar { height: 300px !important; width: 137px !important; }
 }
 @media (max-width: 760px) {
   :root { --px-ground: 64px; }
@@ -544,16 +550,16 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
   .ls-sail-cloud { scale: 0.62; transform-origin: 0 0; }
 }
 
-/* ---- 3D avatar walk: a full cycle (two steps) in 8 frames:
-        contact, down, passing, reach — then the same with the other leg ---- */
+/* ---- 3D avatar walk: one step in 7 smooth in-betweens, looped
+        (contact, loading, push-off, passing, knee up, reach, landing) ---- */
 .walk-cycle {
   display: block;
-  aspect-ratio: 284 / 405;
-  background: url(/avatar/v4/walk-cycle.webp) 0 0 / 800% 100% no-repeat;
+  aspect-ratio: 279 / 416;
+  background: url(/avatar/v4/walk-step7b.webp) 0 0 / 700% 100% no-repeat;
 }
-.walk-cycle.walk-play { animation: walkCycle 0.9s steps(8) infinite; }
-/* 8 frames: positions 0%, 14.29% … 100% (step k = k/7) */
-@keyframes walkCycle { from { background-position: 0 0; } to { background-position: 114.2857% 0; } }
+.walk-cycle.walk-play { animation: walkCycle 0.48s steps(7) infinite; }
+/* 7 frames: positions 0%, 16.67% … 100% (step k = k/6) */
+@keyframes walkCycle { from { background-position: 0 0; } to { background-position: 116.6667% 0; } }
 @media (prefers-reduced-motion: reduce) { .walk-cycle.walk-play { animation: none; } }
 /* the 3D sprites are slimmer: keep bubbles clear of her raised hands */
 .av-bubble-left { right: 96%; }
@@ -847,8 +853,8 @@ html, body { background: #EEF8FD; }
 .rd-road-her {
   position: absolute;
   z-index: 3;
-  width: 56px;
-  height: 152px;
+  width: 72px;
+  height: 196px;
   margin-left: 34px;
   translate: 0 -100%;
   margin-top: 4px;
@@ -936,12 +942,18 @@ html, body { background: #EEF8FD; }
   .rd-stop-label { top: 38px; padding: 0.2rem 0.35rem; }
   .rd-stop-org { display: none; }
   .rd-rs-lamp, .rd-rs-next { display: none; }
-  .rd-road-her { width: 42px; height: 112px; margin-left: -56px; } /* just before today's sign, so she stays on screen */
+  .rd-road-her { width: 54px; height: 146px; margin-left: -70px; } /* just before today's sign, so she stays on screen */
   .rd-road-here { font-size: 0.75rem; }
-  .rd-board, .rd-board.is-start, .rd-board.is-end { left: 50% !important; translate: -50% 0; width: calc(100% - 1.5rem); margin-bottom: 44px; } /* clear of her tag */
+  .rd-board, .rd-board.is-start, .rd-board.is-end { left: 50% !important; translate: -50% 0; width: calc(100% - 1.5rem); margin-bottom: 72px; } /* clear of her tag */
   .rd-board-post { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rd-rs-cloud, .rd-board { animation: none; }
   .rd-stop-sign { transition: none; }
+}
+/* phones: the cards stack, so she stands on the ground below them */
+@media (max-width: 760px) {
+  .rd-outro.rd-contact { min-height: 0; }
+  .rd-outro.rd-contact .rd-outro-copy { padding-bottom: 340px; }
+  .rd-outro-avatar { height: 270px !important; width: 159px !important; right: 6%; }
 }

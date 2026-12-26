@@ -150,17 +150,6 @@
   margin-bottom: 1.9rem;
   animation: lpTitle 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
 }
-/* one line of proof under the title: who she has designed for */
-.landing-proof {
-  margin: -1.1rem 0 1.6rem;
-  font-family: var(--font-spec), ui-monospace, monospace;
-  font-size: 0.86rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  line-height: 1.5;
-  color: #1F1A14;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85), 0 0 14px rgba(255, 255, 255, 0.8);
-}
 .landing-content h1 span {
   display: block;
   margin-top: 0.45rem;
@@ -315,7 +304,6 @@
   .landing-name-break { display: block; order: 2; flex-basis: 100%; height: 0; }
   .landing-name > span:not(.landing-name-break) { order: 3; }
   .landing-name-sep-resume { display: none; }
-  .landing-proof { font-size: 0.74rem; letter-spacing: 0.01em; }
   .landing-name-sep:first-of-type { display: none; }
 }
 
@@ -748,7 +736,7 @@
 /* ---- 3D avatar walk cycle (frames are stepped by distance walked) ---- */
 .town-neha .walk-cycle {
   position: absolute;
-  bottom: 0;
+  bottom: -2.2%; /* the strip keeps 9px under the ground line for the frames that dip */
   left: 50%;
   height: 100%;
   transform: translateX(-50%);
@@ -764,4 +752,8 @@
    (the ground layers run on below their edge, so no gap opens up) */
 @media (max-width: 640px) {
   .lp-layer { bottom: 32px; }
+}
+/* short laptop screens: the scene a touch smaller, so she clears the cards */
+@media (max-height: 760px) and (min-aspect-ratio: 3/2) {
+  .lp-layer { height: calc(100% - 90px); bottom: 16px; }
 }

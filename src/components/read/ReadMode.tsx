@@ -178,7 +178,7 @@ function Hero() {
         </div>
         <Avatar
           pose="wave"
-          height={380}
+          height={460}
           entrance="peek"
           bubbleSide="left"
           className="rd-hero-avatar"
@@ -230,7 +230,7 @@ function WorkSection() {
         <div className="rd-work-grid rd-has-perch">
           <Avatar
             pose="laptop"
-            height={210}
+            height={260}
             entrance="drop"
             bubbleSide="left"
             className="rd-perch"
@@ -260,7 +260,7 @@ function AboutSection() {
             <Landscape seed={11} className="rd-about-scene" />
             <Avatar
               pose="proud"
-              height={300}
+              height={350}
               entrance="pop"
               bubbleSide="top"
               className="rd-about-avatar"
@@ -476,7 +476,7 @@ function CraftSection() {
           </ul>
           <Avatar
             pose="sketch"
-            height={200}
+            height={250}
             entrance="hop"
             bubbleSide="left"
             className="rd-craft-avatar"
@@ -489,64 +489,51 @@ function CraftSection() {
   );
 }
 
-function ContactSection() {
+/** The last screen: contact details over the landscape, with her jumping on the ground. */
+function ContactOutro() {
   const [copied, setCopied] = useState(false);
   return (
-    <section className="rd-section rd-contact" id="contact">
-      <div className="rd-wrap rd-contact-inner">
-        <div>
-          <StageHead n="05" name="CONTACT" title="Let's talk." />
-          <p className="rd-lead">Got a messy workflow? I&apos;d love to untangle it.</p>
-          <div className="rd-contact-cards">
-            <a className="rd-card rd-contact-card" href={`mailto:${EMAIL}`}>
-              <small>Email</small>
-              <strong>{EMAIL}</strong>
-            </a>
-            <button
-              type="button"
-              className="rd-card rd-contact-card"
-              onClick={() => {
-                navigator.clipboard?.writeText(EMAIL).then(() => {
-                  setCopied(true);
-                  setTimeout(() => setCopied(false), 1800);
-                });
-              }}
-            >
-              <small>Quick</small>
-              <strong>{copied ? "Copied! ✓" : "Copy email"}</strong>
-            </button>
-            <a className="rd-card rd-contact-card" href={LINKEDIN} target="_blank" rel="noreferrer">
-              <small>LinkedIn</small>
-              <strong>Say hi ↗</strong>
-            </a>
-            <a className="rd-card rd-contact-card" href={RESUME} target="_blank" rel="noreferrer">
-              <small>Résumé</small>
-              <strong>Download PDF ↗</strong>
-            </a>
-          </div>
-        </div>
-        <Avatar
-          pose="jump"
-          height={300}
-          entrance="hop"
-          bubbleSide="left"
-          className="rd-contact-avatar"
-          lines={["Let's build something people enjoy!", "My inbox is always open ✉️"]}
-        />
-      </div>
-    </section>
-  );
-}
-
-function Outro() {
-  return (
-    <footer className="rd-outro">
+    <footer className="rd-outro rd-contact" id="contact">
       <Landscape seed={21} className="rd-outro-scene" />
       <div className="rd-wrap rd-outro-copy">
-        <p className="rd-stage">STAGE CLEAR</p>
-        <h2>Thanks for playing!</h2>
-        <Link href="/town" className="rd-btn">Walk through my town →</Link>
+        <StageHead n="05" name="CONTACT" title="Let's talk." />
+        <p className="rd-lead">Got a messy workflow? I&apos;d love to untangle it.</p>
+        <div className="rd-contact-cards">
+          <a className="rd-card rd-contact-card" href={`mailto:${EMAIL}`}>
+            <small>Email</small>
+            <strong>{EMAIL}</strong>
+          </a>
+          <button
+            type="button"
+            className="rd-card rd-contact-card"
+            onClick={() => {
+              navigator.clipboard?.writeText(EMAIL).then(() => {
+                setCopied(true);
+                setTimeout(() => setCopied(false), 1800);
+              });
+            }}
+          >
+            <small>Quick</small>
+            <strong>{copied ? "Copied! ✓" : "Copy email"}</strong>
+          </button>
+          <a className="rd-card rd-contact-card" href={LINKEDIN} target="_blank" rel="noreferrer">
+            <small>LinkedIn</small>
+            <strong>Say hi ↗</strong>
+          </a>
+          <a className="rd-card rd-contact-card" href={RESUME} target="_blank" rel="noreferrer">
+            <small>Résumé</small>
+            <strong>Download PDF ↗</strong>
+          </a>
+        </div>
       </div>
+      <Avatar
+        pose="jump"
+        height={370}
+        entrance="hop"
+        bubbleSide="left"
+        className="rd-outro-avatar"
+        lines={["Let's build something people enjoy!", "My inbox is always open ✉️"]}
+      />
       <p className="rd-foot">© 2026 Neha Sharma · Gurugram, India</p>
     </footer>
   );
@@ -587,9 +574,8 @@ export default function ReadMode() {
         <AboutSection />
         <JourneySection />
         <CraftSection />
-        <ContactSection />
       </main>
-      <Outro />
+      <ContactOutro />
       {toast && <div className="rd-toast" role="status">{toast}</div>}
     </div>
   );

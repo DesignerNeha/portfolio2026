@@ -48,7 +48,7 @@ export const POSES: Record<Pose, { w: number; h: number }> = {
  * (aligned on the head and the feet, with a natural rise and fall), so it
  * loops smoothly. Faces right; flip it to walk left. Frame size: WALK_FRAME.
  */
-export const WALK_FRAME = { w: 284, h: 405, frames: 8 }; // one full cycle: two steps, legs passing
+export const WALK_FRAME = { w: 279, h: 416, frames: 7 }; // one step in 7 in-betweens: contact, loading, push-off, passing, knee up, reach, landing
 export function WalkCycle({ className = "" }: { className?: string }) {
   return <span className={`walk-cycle ${className}`} aria-hidden="true" />;
 }
