@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { JOB_TITLE } from "@/lib/profile";
 
 export default function Experience() {
   const [hoveredCard, setHoveredCard] = useState<string | null>(null);
@@ -77,7 +78,7 @@ export default function Experience() {
             
             <div className="flex justify-between items-baseline flex-wrap gap-2 mb-4">
               <h3 className="font-serif text-[1.4rem] sm:text-[1.9rem] font-normal leading-snug">
-                Cubastion Consulting <span className="text-[var(--color-primary)] italic block sm:inline">— Senior UI/UX Designer</span>
+                Cubastion Consulting <span className="text-[var(--color-primary)] italic block sm:inline">— {JOB_TITLE}</span>
               </h3>
               <span className="text-[0.8rem] sm:text-[0.85rem] text-[var(--color-secondary)] uppercase tracking-[1.5px] font-medium">
                 03/2025 – Present · Gurugram

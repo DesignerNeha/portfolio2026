@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
-import Avatar, { POSES, poseSrc } from "./Avatar";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import Avatar, { LiveImg } from "./Avatar";
+import ToolLogo from "./ToolLogo";
 import { Landscape } from "../pixel/Scenes";
 import { Cloud, CloudDefs, Hills } from "../town/world";
 import { rememberPortfolioMode } from "../case-studies/PortfolioLink";
+import { JOB_TITLE } from "@/lib/profile";
 
 /* ------------------------------------------------------------------ data */
 
@@ -82,13 +84,34 @@ const PLAY: Work[] = [
   },
 ];
 
-const JOURNEY = [
+type Station = {
+  /** "MM/YYYY – MM/YYYY", or "MM/YYYY – now" for the current job */
+  when: string;
+  where: string;
+  org: string;
+  role: string;
+  /** 2–3 short lines for the signboard */
+  points: string[];
+  /** case studies from this job */
+  links?: { label: string; href: string }[];
+  says: string;
+};
+
+const JOURNEY: Station[] = [
   {
     when: "03/2025 – now",
     where: "Gurugram",
     org: "Cubastion Consulting",
-    role: "Senior UI/UX Designer",
-    text: "Mitsubishi FUSO's Field Fix Portal (Osprey) and HAWK NXT, a warranty audit system; chatbot flows for an HR admin portal; and five connected Honda dealer and mobility apps, including PDI Automation in My Honda.",
+    role: JOB_TITLE,
+    points: [
+      "Osprey and HAWK NXT: Mitsubishi FUSO's Field Fix Portal and a warranty audit system.",
+      "Chatbot flows for an HR admin portal.",
+      "PDI Automation: a new module in Honda's My Honda app, where I was the only designer.",
+    ],
+    links: [
+      { label: "Osprey", href: "/case-studies/fuso-hawk" },
+      { label: "Honda PDI", href: "/case-studies/honda-booking" },
+    ],
     says: "Now: Honda, FUSO and a lot of RBAC!",
   },
   {
@@ -96,7 +119,11 @@ const JOURNEY = [
     where: "Delhi",
     org: "CSC E-Governance",
     role: "UI/UX Designer",
-    text: "Designed the screens for the Digital Seva Portal, a live national services portal for rural, first-time digital users. IIT Delhi's design team tested them in day, night and sunlight.",
+    points: [
+      "Screens for the Digital Seva Portal, a live national services portal for rural, first-time digital users.",
+      "IIT Delhi's design team tested them in day, night and sunlight.",
+    ],
+    links: [{ label: "Digital Seva", href: "/case-studies/seva" }],
     says: "Designing for first-time users. So humbling.",
   },
   {
@@ -104,7 +131,11 @@ const JOURNEY = [
     where: "Jaipur",
     org: "Softworld India",
     role: "UI/UX Designer",
-    text: "NONA Lifestyle: the B2B portal, admin panel and responsive screens for bulk ordering, with MOQ and tiered pricing, RFQ and order milestone tracking.",
+    points: [
+      "NONA Lifestyle: the B2B portal, admin panel and responsive screens for bulk ordering.",
+      "MOQ and tiered pricing, RFQ and order milestone tracking.",
+    ],
+    links: [{ label: "NONA", href: "/case-studies/nona-lifestyle" }],
     says: "Jaipur days: commerce at scale!",
   },
   {
@@ -112,10 +143,54 @@ const JOURNEY = [
     where: "Jaipur",
     org: "Softrow IT Solutions",
     role: "UI/UX Design Intern",
-    text: "WowTalent, a short-video platform: uploading, interactions and content discovery.",
+    points: ["WowTalent, a short-video platform.", "Uploading, interactions and content discovery."],
     says: "2022: where it all started.",
   },
 ];
+
+type YM = { y: number; m: number };
+/** "03/2025 – now" → its start and end months (end = `today`, for the current job) */
+function parseWhen(when: string, today: YM = { y: 0, m: 0 }): { start: YM; end: YM; current: boolean } {
+  const [a, b] = when.split("–").map((t) => t.trim());
+  const ym = (t: string): YM => {
+    const [m, y] = t.split("/").map(Number);
+    return { y, m };
+  };
+  const current = /now/i.test(b);
+  return { start: ym(a), end: current ? today : ym(b), current };
+}
+/** the station label: "2022", "2022–24", "2025–now" */
+function yearRange(when: string) {
+  const { start, end, current } = parseWhen(when);
+  if (current) return `${start.y}–now`;
+  if (start.y === end.y) return `${start.y}`;
+  return `${start.y}–${String(end.y).slice(2)}`;
+}
+/** how long a job lasted, in whole months: "4 mo", "1 yr 10 mo". The current job counts up to `today`
+ *  (null while the page is still the pre-built HTML, so it never shows a stale count). */
+function duration(when: string, today: YM | null) {
+  const { start, end, current } = parseWhen(when, today ?? undefined);
+  if (current && !today) return "";
+  const months = Math.max(0, (end.y - start.y) * 12 + (end.m - start.m));
+  const y = Math.floor(months / 12);
+  const m = months % 12;
+  if (!y) return `${m} mo`;
+  return m ? `${y} yr ${m} mo` : `${y} yr`;
+}
+
+/** this month, read in the browser (null on the server, so the pre-built page and the first render agree) */
+const noSubscribe = () => () => {};
+function useThisMonth(): YM | null {
+  const key = useSyncExternalStore(
+    noSubscribe,
+    () => {
+      const d = new Date();
+      return d.getFullYear() * 12 + d.getMonth();
+    },
+    () => null
+  );
+  return key === null ? null : { y: Math.floor(key / 12), m: (key % 12) + 1 };
+}
 
 const SKILLS = [
   "User research", "User flows", "Information architecture", "Journey mapping", "Wireframing",
@@ -169,7 +244,7 @@ function Hero() {
           <h1>Hi, I&apos;m Neha.</h1>
           <p>
             A senior UI/UX designer who turns messy enterprise, automotive and GovTech workflows into
-            interfaces people actually enjoy using. Four-plus years in, based in Gurugram.
+            interfaces people actually enjoy using. Five years in, based in Gurugram.
           </p>
           <div className="rd-actions">
             <a href="#work" className="rd-btn">See my work</a>
@@ -177,7 +252,7 @@ function Hero() {
           </div>
         </div>
         <Avatar
-          pose="wave"
+          pose="hello"
           height={460}
           entrance="peek"
           bubbleSide="left"
@@ -230,7 +305,7 @@ function WorkSection() {
         <div className="rd-work-grid rd-has-perch">
           <Avatar
             pose="laptop"
-            height={260}
+            height={226}
             entrance="drop"
             bubbleSide="left"
             className="rd-perch"
@@ -239,7 +314,7 @@ function WorkSection() {
           {WORK.map((w) => <WorkCard key={w.title} w={w} />)}
         </div>
 
-        <div className="rd-sub-row">
+        <div className="rd-sub-row" id="side-projects">
           <h3 className="rd-sub">Side projects, for the joy of it</h3>
         </div>
         <div className="rd-work-grid">
@@ -265,7 +340,7 @@ function AboutSection() {
               bubbleSide="top"
               className="rd-about-avatar"
               loop
-              lines={["Yep, that's me!", "Four-plus years of untangling messy workflows.", "Powered by chai ☕"]}
+              lines={["Yep, that's me!", "Five years of untangling messy workflows.", "Powered by chai ☕"]}
             />
           </div>
           <div className="rd-about-copy">
@@ -286,7 +361,7 @@ function AboutSection() {
               that didn&apos;t need reorganising.
             </p>
             <dl className="rd-stats">
-              <div><dt>4+</dt><dd>years</dd></div>
+              <div><dt>5</dt><dd>years</dd></div>
               <div><dt>10+</dt><dd>products</dd></div>
               <div><dt>5</dt><dd>domains</dd></div>
             </dl>
@@ -303,7 +378,7 @@ function AboutSection() {
  *  today (right). Tap a station (or use the arrow keys) and its signboard goes
  *  up beside the road. */
 const ROAD_W = 1000; // viewBox units across
-const SCENE_H = 680; // px tall, so station heights match the drawing exactly
+const SCENE_H = 680; // the drawing's height; the scene stretches it to its CSS height (720px, 820px on phones)
 const roadY = (x: number) => 530 + 42 * Math.sin((x / ROAD_W) * Math.PI * 2 * 1.05 + 0.5);
 const ROAD_PATH = (() => {
   let d = `M-20 ${roadY(-20).toFixed(1)}`;
@@ -312,20 +387,44 @@ const ROAD_PATH = (() => {
 })();
 const STATION_X = [120, 375, 630, 870];
 const LAMP_X = [248, 503, 752];
-const at = (x: number, dy = 0): CSSProperties => ({ left: `${(x / ROAD_W) * 100}%`, top: `${roadY(x) + dy}px` });
+/** a spot on the road; heights are a share of the scene, so the scene can be taller on phones */
+const at = (x: number, dy = 0): CSSProperties => ({ left: `${(x / ROAD_W) * 100}%`, top: `calc(${((roadY(x) / SCENE_H) * 100).toFixed(2)}% + ${dy}px)` });
 
 function JourneySection() {
   const stations = [...JOURNEY].reverse(); // the first job first, today last
   const last = stations.length - 1;
   const [sel, setSel] = useState(last);
   const stopRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const thisMonth = useThisMonth();
+  // the other stations pulse a few times when the road first comes into view (until one is opened)
+  const [seen, setSeen] = useState(false);
+  const [touched, setTouched] = useState(false);
+  useEffect(() => {
+    const el = sceneRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setSeen(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.4 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const choose = (i: number, focus = false) => {
     const next = Math.max(0, Math.min(last, i));
     setSel(next);
+    setTouched(true);
     if (focus) stopRefs.current[next]?.focus();
   };
   const onKey = (e: ReactKeyboardEvent) => {
+    // arrows move between the stations only; links on the board keep their own keys
+    if ((e.target as HTMLElement).getAttribute("role") !== "tab") return;
     if (e.key === "ArrowRight" || e.key === "ArrowDown") {
       e.preventDefault();
       choose(sel + 1, true);
@@ -337,8 +436,6 @@ function JourneySection() {
 
   const j = stations[sel];
   const num = (i: number) => String(i + 1).padStart(2, "0");
-  const year = (when: string) => when.split(" ")[0].split("/")[1];
-  const wave = POSES.wave;
   const boardAlign = sel === 0 ? "is-start" : sel === last ? "is-end" : "";
   return (
     <section className="rd-section rd-journey-road" id="journey">
@@ -349,7 +446,13 @@ function JourneySection() {
         </p>
       </div>
 
-      <div className="rd-roadscene" role="tablist" aria-label="Stations of my journey" onKeyDown={onKey}>
+      <div
+        ref={sceneRef}
+        className={`rd-roadscene ${seen && !touched ? "is-seen" : ""}`}
+        role="tablist"
+        aria-label="Stations of my journey"
+        onKeyDown={onKey}
+      >
         {/* sky and drifting clouds */}
         <div className="rd-rs-clouds" aria-hidden="true">
           {[0, 1, 2, 3].map((k) => (
@@ -391,10 +494,10 @@ function JourneySection() {
           <span key={x} className="rd-rs-lamp" style={at(x, -30)} aria-hidden="true" />
         ))}
 
-        {/* what comes next */}
-        <span className="rd-rs-next" style={at(965, -34)} aria-hidden="true">
-          Next stop: ?
-        </span>
+        {/* a turn-off on the verge at the end of the road (below it, clear of her), to the self-initiated projects */}
+        <a className="rd-rs-next" href="#side-projects" style={{ top: at(962, 132).top }}>
+          Side quests <span aria-hidden="true">→</span>
+        </a>
 
         {stations.map((st, i) => (
           <button
@@ -410,13 +513,15 @@ function JourneySection() {
             }}
             className={`rd-stop ${i === sel ? "is-sel" : ""} ${i === last ? "is-now" : ""}`}
             style={at(STATION_X[i])}
+            title={`${st.org} · ${st.role} · ${yearRange(st.when)}`}
+            aria-label={`Station ${num(i)}: ${st.org}, ${st.role}, ${yearRange(st.when)}`}
             onClick={() => choose(i)}
           >
             <span className="rd-stop-sign" aria-hidden="true">
               <span className="rd-stop-num">{num(i)}</span>
             </span>
-            <span className="rd-stop-label">
-              <span className="rd-stop-year">{year(st.when)}</span>
+            <span className="rd-stop-label" aria-hidden="true">
+              <span className="rd-stop-year">{yearRange(st.when)}</span>
               <span className="rd-stop-org">{st.org.split(" ")[0]}</span>
             </span>
           </button>
@@ -425,7 +530,7 @@ function JourneySection() {
         {/* her, at today's station */}
         <span className="rd-road-her" style={at(STATION_X[last])} aria-hidden="true">
           <span className="rd-road-here">I&apos;m here now!</span>
-          <Image src={poseSrc("wave")} alt="" width={wave.w} height={wave.h} sizes="60px" />
+          <LiveImg pose="stand" alt="" />
         </span>
 
         {/* the chosen station's signboard, up beside the road */}
@@ -435,17 +540,36 @@ function JourneySection() {
           role="tabpanel"
           aria-labelledby={`rd-stop-${sel}`}
           className={`rd-board ${boardAlign}`}
-          style={{ left: `${(STATION_X[sel] / ROAD_W) * 100}%`, bottom: `${SCENE_H - roadY(STATION_X[sel]) + 122}px` }}
+          style={{
+            left: `${(STATION_X[sel] / ROAD_W) * 100}%`,
+            bottom: `calc(${(((SCENE_H - roadY(STATION_X[sel])) / SCENE_H) * 100).toFixed(2)}% + 134px)`,
+          }}
         >
           <div className="rd-board-face">
             <span className={`rd-step-tag ${sel === last ? "is-now" : ""}`}>
               Station {num(sel)}
               {sel === last ? " · Now" : ""}
             </span>
-            <small>{j.when} · {j.where}</small>
+            <small className="rd-board-meta">
+              <span>{j.when} · {j.where}</span>
+              {duration(j.when, thisMonth) && <span className="rd-board-dur">{duration(j.when, thisMonth)}</span>}
+            </small>
             <strong>{j.org}</strong>
             <span className="rd-role">{j.role}</span>
-            <p>{j.text}</p>
+            <ul className="rd-board-points">
+              {j.points.map((pt) => (
+                <li key={pt}>{pt}</li>
+              ))}
+            </ul>
+            {j.links && (
+              <div className="rd-board-links">
+                {j.links.map((l) => (
+                  <Link key={l.href} href={l.href} className="rd-board-link">
+                    {l.label} <span aria-hidden="true">→</span>
+                  </Link>
+                ))}
+              </div>
+            )}
             <em className="rd-step-says">“{j.says}”</em>
           </div>
           <span className="rd-board-post l" aria-hidden="true" />
@@ -472,7 +596,12 @@ function CraftSection() {
             <h2>Tools I use</h2>
           </div>
           <ul className="rd-tags rd-tags-tools">
-            {TOOLS.map((s) => <li key={s}>{s}</li>)}
+            {TOOLS.map((s) => (
+              <li key={s}>
+                <ToolLogo tool={s} />
+                {s}
+              </li>
+            ))}
           </ul>
           <Avatar
             pose="sketch"
@@ -528,7 +657,7 @@ function ContactOutro() {
       </div>
       <Avatar
         pose="jump"
-        height={370}
+        height={420}
         entrance="hop"
         bubbleSide="left"
         className="rd-outro-avatar"

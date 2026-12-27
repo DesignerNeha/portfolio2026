@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LandingScene } from "@/components/landing/LandingScene";
+import { JOB_TITLE } from "@/lib/profile";
 
 /**
  * Landing: a calm, game-like title screen in the town's 3D style.
@@ -69,7 +70,7 @@ export default function Landing() {
         <p className="landing-name">
           <strong>Neha Sharma</strong>
           <span className="landing-name-sep" aria-hidden="true">·</span>
-          <span>Senior UI/UX Designer</span>
+          <span>{JOB_TITLE}</span>
           <span className="landing-name-sep" aria-hidden="true">·</span>
           <span>Gurugram, India</span>
           <span className="landing-name-sep landing-name-sep-resume" aria-hidden="true">·</span>
