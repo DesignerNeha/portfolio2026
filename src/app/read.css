@@ -52,8 +52,8 @@
 /* idle life once she's in */
 .av.is-entered .av-body { animation: avBreathe 3.6s ease-in-out infinite; transform-origin: 50% 100%; }
 @keyframes avBreathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.012, 0.99); } }
-.av-jump.is-entered .av-body { animation: avBounce 1.6s cubic-bezier(.5, 0, .5, 1) infinite; }
-@keyframes avBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+/* the jump art floats on its own, with its own shadow drawn on the ground: keep the body still */
+.av-jump.is-entered .av-body { animation: none; }
 .av-wave.is-entered .av-body { animation: avSway 2.8s ease-in-out infinite; }
 @keyframes avSway { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-2deg); } }
 
@@ -203,6 +203,7 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
 
 /* sections */
 .rd section[id] { scroll-margin-top: 64px; }
+#side-projects { scroll-margin-top: 80px; } /* the journey's "Side quests" sign lands here, clear of the nav */
 .rd-section { padding: clamp(4rem, 9vw, 7rem) 0; border-top: 1px solid var(--sb-line); }
 .rd-section:first-of-type { border-top: 0; }
 #work { border-top: 0; }
@@ -238,7 +239,20 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
 /* she sits on top of the second card */
 /* she sits on the top-right corner of the last card: her seat (64% down the
    image) rests on the card edge, her legs hang over its empty right strip */
-.rd-perch { position: absolute; z-index: 4; right: -4px; top: calc(-0.64 * 260px + 3px); }
+/* she sits on the card's top-right corner facing right, her legs out in the margin beside the card.
+   Her seat is 76% down her image and her legs leave the seat 44% across, so that point meets the corner.
+   She scales to the margin there is; on narrow screens her feet rest on the card's corner. */
+.rd-perch {
+  --perch-m: max(24px, calc((100vw - 1120px) / 2 + 24px));
+  --perch-w: clamp(116px, calc((var(--perch-m) - 20px) / 0.56), 174px);
+  --perch-h: calc(var(--perch-w) * 460 / 355);
+  position: absolute;
+  z-index: 4;
+  width: var(--perch-w) !important;
+  height: var(--perch-h) !important;
+  left: min(calc(100% - 0.44 * var(--perch-w)), calc(100% + var(--perch-m) - 20px - var(--perch-w)));
+  top: calc(-0.762 * var(--perch-h) + 3px);
+}
 
 /* about */
 .rd-about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3.5rem; align-items: start; }
@@ -268,7 +282,11 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 .rd-tags li:hover { transform: translate(-2px, -2px) rotate(-1deg); box-shadow: 5px 5px 0 var(--sb-ink); background: #FFF3E3; }
-.rd-tags-tools li { background: #EEF5FB; }
+.rd-tags-tools li { display: inline-flex; align-items: center; gap: 0.5rem; background: #EEF5FB; }
+/* each tool's logo, in its brand colours, before its name */
+.rd-tool-logos { display: inline-flex; gap: 0.25rem; }
+.rd-tool-logo { display: inline-grid; place-items: center; width: 18px; height: 18px; flex: none; }
+.rd-tool-logo svg, .rd-tool-logo img { width: 100%; height: 100%; display: block; object-fit: contain; }
 .rd-tools-col { position: relative; padding-bottom: 270px; } /* room under the chips for her (250px) and her bubble */
 .rd-craft-avatar { position: absolute; right: 0; bottom: -20px; }
 
@@ -313,14 +331,14 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
   .rd-nav nav { display: none; }
   .rd-nav .rd-btn-sm { margin-left: auto; }
   .rd-hero-inner { flex-direction: column; align-items: flex-start; padding-top: 6.5rem; }
-  .rd-hero-avatar { align-self: flex-end; margin: -1rem -0.5rem 0 0; height: 330px !important; width: 151px !important; }
+  .rd-hero-avatar { align-self: flex-end; margin: -1rem -0.5rem 0 0; height: 330px !important; width: 143px !important; }
   .rd-about, .rd-craft { grid-template-columns: 1fr; }
   .rd-about-art { max-width: 460px; }
 }
 @media (max-width: 760px) {
   .rd-work-grid { grid-template-columns: 1fr; gap: 1.6rem; }
   .rd-has-perch { margin-top: 5.5rem; }
-  .rd-perch { top: calc(-0.64 * 170px + 2px); right: -22px; height: 170px !important; width: 98px !important; } /* legs hang mostly over the margin, off the screenshot */
+  .rd-perch .av-bubble-left { top: 32px; } /* below the heading, in the gap above the card */
   .rd-contact-cards { grid-template-columns: 1fr; }
   .av-bubble { max-width: 180px; font-size: 0.76rem; }
   .rd-outro { min-height: 560px; }
@@ -440,7 +458,7 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
 @media (max-width: 900px) {
   .rd-nav .rd-btn-sm { margin-left: auto; }
   .rd-hero-inner { padding-bottom: 24rem; }
-  .rd-hero-avatar { height: 300px !important; width: 137px !important; }
+  .rd-hero-avatar { height: 300px !important; width: 130px !important; }
 }
 @media (max-width: 760px) {
   :root { --px-ground: 64px; }
@@ -469,7 +487,7 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
 @media (max-width: 760px) { .av-bubble { font-size: 1.05rem; } }
 
 /* soft contact shadow so she stands on the ground instead of floating */
-.av-wave::after, .av-proud::after, .av-sketch::after {
+.av-hello::after, .av-wave::after, .av-proud::after, .av-sketch::after {
   content: "";
   position: absolute;
   left: 16%;
@@ -481,19 +499,6 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
   background: radial-gradient(ellipse at center, rgba(31, 26, 20, 0.32) 0%, rgba(31, 26, 20, 0) 70%);
 }
 .av-sketch::after { left: 6%; right: 6%; }
-.av-jump::after {
-  content: "";
-  position: absolute;
-  left: 28%;
-  right: 28%;
-  bottom: -26px;
-  height: 10px;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(31, 26, 20, 0.22) 0%, rgba(31, 26, 20, 0) 70%);
-  animation: avShadow 1.6s cubic-bezier(.5, 0, .5, 1) infinite;
-}
-@keyframes avShadow { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(0.7); opacity: 0.6; } }
 
 /* hero stays clean: open sky behind the words, the land starts below the buttons */
 .rd-hero-scene .ls-land { height: 50%; }
@@ -550,12 +555,11 @@ a.rd-card:active, button.rd-card:active { transform: translate(4px, 4px); box-sh
   .ls-sail-cloud { scale: 0.62; transform-origin: 0 0; }
 }
 
-/* ---- 3D avatar walk: one step in 7 smooth in-betweens, looped
-        (contact, loading, push-off, passing, knee up, reach, landing) ---- */
+/* ---- avatar walk: one full stride (two steps) in 7 frames, looped ---- */
 .walk-cycle {
   display: block;
-  aspect-ratio: 279 / 416;
-  background: url(/avatar/v4/walk-step7b.webp) 0 0 / 700% 100% no-repeat;
+  aspect-ratio: 232 / 420;
+  background: url(/avatar/v5/town-walk.webp) 0 0 / 700% 100% no-repeat;
 }
 .walk-cycle.walk-play { animation: walkCycle 0.48s steps(7) infinite; }
 /* 7 frames: positions 0%, 16.67% … 100% (step k = k/6) */
@@ -721,7 +725,7 @@ html, body { background: #EEF8FD; }
 }
 .rd-roadscene {
   position: relative;
-  height: 680px;
+  height: 720px;
   overflow: hidden;
   background: linear-gradient(180deg, #EEF8FD 0%, #CDEAFB 35%, #B5E0F7 62%, #DDF1E0 72%);
 }
@@ -765,9 +769,12 @@ html, body { background: #EEF8FD; }
   background: #3A3F46;
   box-shadow: 0 8px 0 -3px #FFE7A0;
 }
+/* the turn-off at the end of the road: a dashed sign that links to the side projects */
 .rd-rs-next {
   position: absolute;
-  translate: -50% -100%;
+  right: 14px;
+  z-index: 2;
+  translate: 0 -100%;
   padding: 0.2rem 0.5rem;
   border: 2px dashed rgba(31, 26, 20, 0.55);
   border-radius: 4px;
@@ -776,8 +783,11 @@ html, body { background: #EEF8FD; }
   font-size: 0.9rem;
   white-space: nowrap;
   color: #3F372F;
-  pointer-events: none;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
+.rd-rs-next:hover { background: #FFFFFF; border-color: var(--sb-ink); color: var(--sb-ink); transform: translateY(-2px); }
+.rd-rs-next:focus-visible { outline: 3px solid var(--sb-rust); outline-offset: 3px; background: #FFFFFF; }
 
 /* a station: a round stop sign on a pole, its year and company below the road */
 .rd-stop {
@@ -848,6 +858,24 @@ html, body { background: #EEF8FD; }
 .rd-stop.is-sel:not(.is-now) .rd-stop-label { border-width: 3px; box-shadow: 3px 3px 0 var(--sb-ink); }
 .rd-stop:focus-visible { outline: none; }
 .rd-stop:focus-visible .rd-stop-sign { outline: 3px solid var(--sb-rust); outline-offset: 3px; }
+.rd-stop:focus-visible .rd-stop-label { outline: 2px solid var(--sb-rust); outline-offset: 2px; }
+/* a ring that pulses (three times) around the other stations when the road comes into view */
+.rd-stop-sign::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 3px solid var(--sb-rust);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rd-roadscene.is-seen .rd-stop:not(.is-sel) .rd-stop-sign::before { animation: rdStopPulse 1.4s ease-out 0.4s 3; }
+}
+@keyframes rdStopPulse {
+  0% { opacity: 0.85; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.7); }
+}
 
 /* her, standing at today's station */
 .rd-road-her {
@@ -881,12 +909,12 @@ html, body { background: #EEF8FD; }
 .rd-board {
   position: absolute;
   z-index: 4;
-  width: min(340px, calc(100% - 2rem));
+  width: min(370px, calc(100% - 2rem));
   translate: -50% 0;
   animation: rdBoardUp 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
   transform-origin: 50% 100%;
 }
-.rd-board.is-start { translate: -18% 0; }
+.rd-board.is-start { translate: -10% 0; } /* the first station's sign stands just left of the left post */
 .rd-board.is-end { translate: calc(-100% + 6px) 0; } /* fully left of the station, clear of her */
 @keyframes rdBoardUp { from { opacity: 0; transform: translateY(18px) scale(0.96); } }
 .rd-board-face {
@@ -898,10 +926,46 @@ html, body { background: #EEF8FD; }
   background: #FFFFFF;
   box-shadow: 5px 5px 0 var(--sb-ink);
 }
-.rd-board-face small { display: block; margin: 0.45rem 0 0.15rem; font-family: var(--sb-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sb-muted); }
+.rd-board-face small { display: block; margin: 0.45rem 0 0.15rem; font-family: var(--sb-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sb-muted); }
+.rd-board-face .rd-board-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; }
+.rd-board-dur {
+  padding: 0.05rem 0.4rem;
+  border: 1px solid rgba(31, 26, 20, 0.25);
+  border-radius: 999px;
+  background: #F3F6F8;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+/* what I did there: short lines with small rust markers */
+.rd-board-points { display: grid; gap: 8px; margin: 0 0 0.75rem; padding: 0; list-style: none; }
+.rd-board-points li { position: relative; padding-left: 1rem; font-size: 0.9375rem; line-height: 1.5; color: var(--sb-ink); }
+.rd-board-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--sb-rust);
+}
+/* the case studies from this job */
+.rd-board-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.75rem; }
+.rd-board-link {
+  padding: 0.25rem 0.6rem;
+  border: 2px solid var(--sb-ink);
+  background: var(--sb-paper);
+  box-shadow: 2px 2px 0 var(--sb-ink);
+  font-family: var(--sb-mono);
+  font-size: 0.8rem;
+  color: var(--sb-ink);
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.rd-board-link:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--sb-ink); background: #FFF3E3; }
+.rd-board-link:focus-visible { outline: 3px solid var(--sb-rust); outline-offset: 2px; }
 .rd-board-face strong { display: block; font-family: var(--sb-mono); font-size: 1.08rem; color: var(--sb-ink); letter-spacing: -0.02em; }
 .rd-board-face .rd-role { margin: 0.05rem 0 0.5rem; font-size: 0.8rem; }
-.rd-board-face p { font-size: 0.86rem; line-height: 1.55; margin-bottom: 0.6rem; }
 .rd-board-post {
   position: absolute;
   top: calc(100% - 6px);
@@ -944,7 +1008,9 @@ html, body { background: #EEF8FD; }
   .rd-rs-lamp, .rd-rs-next { display: none; }
   .rd-road-her { width: 54px; height: 146px; margin-left: -70px; } /* just before today's sign, so she stays on screen */
   .rd-road-here { font-size: 0.75rem; }
-  .rd-board, .rd-board.is-start, .rd-board.is-end { left: 50% !important; translate: -50% 0; width: calc(100% - 1.5rem); margin-bottom: 72px; } /* clear of her tag */
+  .rd-roadscene { height: 820px; } /* taller, so the board fits in the sky above the road */
+  /* the board spans the screen at the top of the sky, the same spot for every station, clear of her tag */
+  .rd-board, .rd-board.is-start, .rd-board.is-end { left: 50% !important; top: 12px; bottom: auto !important; translate: -50% 0; width: calc(100% - 1.5rem); }
   .rd-board-post { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -955,5 +1021,8 @@ html, body { background: #EEF8FD; }
 @media (max-width: 760px) {
   .rd-outro.rd-contact { min-height: 0; }
   .rd-outro.rd-contact .rd-outro-copy { padding-bottom: 340px; }
-  .rd-outro-avatar { height: 270px !important; width: 159px !important; right: 6%; }
+  .rd-outro-avatar { height: 290px !important; width: 153px !important; right: 6%; }
 }
+
+/* the animated pose wrapper adds no box of its own */
+.live-pic { display: contents; }

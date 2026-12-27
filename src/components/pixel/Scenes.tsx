@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { Cloud, CloudDefs, CloudLayer, Mountains, FAR_RANGE, NEAR_RANGE, Hills } from "@/components/town/world";
+import { Birds, Cloud, CloudDefs, CloudLayer, Mountains, FAR_RANGE, NEAR_RANGE, Hills, Wisps } from "@/components/town/world";
 
 /**
  * Read-mode backdrop in the town's 2.5D style, back to front:
@@ -50,6 +50,7 @@ export function Landscape({
   return (
     <div className={`ls-scene ${className}`} aria-hidden="true">
       <div className="ls-sky" />
+      <Birds className="ls-birds" flocks={1} />
       {clouds === "side" && <SailingClouds p={`${p}s`} />}
       {clouds === true && (
         <svg className="ls-clouds" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMin slice">
@@ -80,6 +81,7 @@ export function Landscape({
           <circle cx="860" cy="600" r="96" fill={`url(#${p}sun)`} />
         </g>
         <g transform="translate(-1600 0)">
+        {clouds !== true && <Wisps width={4640} p={`${p}w`} seed={seed + 5} y0={30} y1={190} count={6} />}
         <Mountains width={4640} p={`${p}f`} seed={seed + 7} base={710} minH={140} maxH={270} gap={380} range={FAR_RANGE} />
         <Mountains width={4640} p={`${p}n`} seed={seed + 13} base={775} minH={90} maxH={190} gap={300} range={NEAR_RANGE} snowAbove={160} />
         <Hills width={4640} p={`${p}h`} seed={seed + 3} top={800} amp={34} colors={["#A6D98C", "#86C273"]} trees={7} treeScale={0.4} />

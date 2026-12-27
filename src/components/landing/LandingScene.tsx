@@ -1,15 +1,15 @@
 "use client";
 
 import React, { type CSSProperties } from "react";
-import { Cloud, CloudDefs, Mountains, FAR_RANGE, Hills, Tree, TreeDefs } from "@/components/town/world";
+import { Birds, Cloud, CloudDefs, Mountains, FAR_RANGE, Hills, Texture, TextureDefs, Tree, TreeDefs, Wisps } from "@/components/town/world";
 import { DepthBox, DepthRoof, type Pt } from "@/components/town/depth";
 import { rng } from "@/components/pixel/pixel";
-import { AVATAR_DIR } from "@/components/read/Avatar";
+import { poseSrc } from "@/components/read/Avatar";
 
 /**
  * The landing's 3D title scene, in the town's 2.5D style, back to front:
  * sky → sun → a few clouds → soft mountains → hills with a little village
- * → Neha thinking on a grassy knoll under a tree, watching a squirrel.
+ * → Neha thinking up an idea on a grassy knoll under a tree, by a squirrel.
  *
  * Each layer is a 1440×1000 SVG sized by the screen height and pinned to
  * the right edge (so Neha always stays in view); its art runs on past both
@@ -88,6 +88,12 @@ function Village() {
 // ---------------------------------------------------------------- the knoll
 
 const KNOLL_CREST = "M-200 1000 C100 920 330 812 560 790 C650 781 790 781 880 790 C1110 812 1340 920 1640 1000";
+/** the crest's height at x, roughly (a smooth fit of KNOLL_CREST) */
+function crestY(x: number) {
+  if (x < 560) return 790 + Math.pow(Math.max(0, 560 - x) / 760, 1.6) * 210;
+  if (x < 880) return 784 + Math.abs(x - 720) * 0.04;
+  return 790 + Math.pow(Math.max(0, x - 880) / 760, 1.6) * 210;
+}
 
 function Knoll() {
   const r = rng(41);
@@ -110,7 +116,21 @@ function Knoll() {
   for (let i = 0; i < 8; i++) {
     const x = 360 + r() * 720;
     const y = 830 + r() * 160;
-    tufts.push(<path key={i} d={`M${x.toFixed(1)} ${y.toFixed(1)} q3 -14 6 0 q3 -18 7 0 q3 -12 6 0`} fill="#4E9A3C" opacity="0.7" />);
+    tufts.push(
+      <path key={i} className="lp-sway" style={{ animationDelay: `${(-r() * 3).toFixed(2)}s` }} d={`M${x.toFixed(1)} ${y.toFixed(1)} q3 -14 6 0 q3 -18 7 0 q3 -12 6 0`} fill="#4E9A3C" opacity="0.7" />
+    );
+  }
+  // grass texture over the whole knoll: short blades, denser and larger toward the front
+  let blades = "";
+  let flecks = "";
+  for (let i = 0; i < 520; i++) {
+    const x = -160 + r() * 1760;
+    const y = 800 + Math.pow(r(), 0.8) * 200;
+    if (y < crestY(x) + 8) continue;
+    const sz = 5 + ((y - 790) / 210) * 9;
+    const m = `M${x.toFixed(1)} ${y.toFixed(1)} l${(-sz * 0.35).toFixed(1)} ${(-sz * 0.8).toFixed(1)} M${x.toFixed(1)} ${y.toFixed(1)} l${(sz * 0.05).toFixed(1)} ${(-sz).toFixed(1)} M${x.toFixed(1)} ${y.toFixed(1)} l${(sz * 0.38).toFixed(1)} ${(-sz * 0.75).toFixed(1)} `;
+    if (r() > 0.35) blades += m;
+    else flecks += m;
   }
   return (
     <>
@@ -130,7 +150,16 @@ function Knoll() {
           <stop offset="1" stopColor="#1F3A10" stopOpacity="0" />
         </radialGradient>
       </defs>
+      <TextureDefs p="lpkn" />
+      <defs>
+        <clipPath id="lpkn-clip">
+          <path d={`${KNOLL_CREST} L1640 1200 L-200 1200 Z`} />
+        </clipPath>
+      </defs>
       <path d={`${KNOLL_CREST} L1640 1200 L-200 1200 Z`} fill="url(#lp-knoll)" />
+      <Texture p="lpkn" clip="lpkn-clip" x={-200} y={770} w={1840} h={430} grain={0.24} wash={0.36} />
+      <path d={blades} fill="none" stroke="#2E6B22" strokeOpacity="0.3" strokeWidth="1.8" strokeLinecap="round" />
+      <path d={flecks} fill="none" stroke="#E6FFC2" strokeOpacity="0.42" strokeWidth="1.8" strokeLinecap="round" />
       <path d={`${KNOLL_CREST} L1640 1200 L-200 1200 Z`} fill="url(#lp-knollShade)" />
       <path d={KNOLL_CREST} fill="none" stroke="#E9FFD0" strokeOpacity="0.55" strokeWidth="5" transform="translate(0 4)" />
       {tufts}
@@ -151,6 +180,8 @@ function GrassFringe() {
         <path
           key={i}
           d="M-14 0 q3 -16 6 -2 q2 -20 6 -1 q3 -15 6 0 q3 -18 7 0 q2 -12 5 3 Z"
+          className="lp-sway"
+          style={{ animationDelay: `${(-i * 0.37).toFixed(2)}s` }}
           fill={i % 2 ? "#6DB653" : "#83C962"}
           transform={`translate(${x} ${y}) scale(${s})`}
         />
@@ -199,8 +230,8 @@ function Layer({ className, children }: { className: string; children: React.Rea
   );
 }
 
-/** sitting with knees up, thinking, glancing at the squirrel */
-const NEHA = { x: 603, y: 468, w: 233, h: 430 }; // think pose is 249×460; her seat (80% down) sits in the grass
+/** sitting with knees up, pen to her chin, thinking up an idea */
+const NEHA = { x: 612, y: 468, w: 215, h: 430 }; // think pose is 429×860; her seat (~88% down) sits in the grass, shoes centred 67% across
 /** the squirrel by the tree, turned to face her (243×260) */
 const SQUIRREL = { x: 830, y: 770, w: 100, h: 107 };
 
@@ -210,8 +241,12 @@ export function LandingScene() {
       <div className="lp-sky" />
       <Layer className="lp-l0">
         <Sun />
+        <g transform={`translate(${OFFSET} 0)`}>
+          <Wisps width={WIDE} p="lpw" seed={6} y0={90} y1={360} count={6} />
+        </g>
       </Layer>
       <SailingClouds />
+      <Birds className="lp-birds" />
       <Layer className="lp-l1">
         <g transform={`translate(${OFFSET} 0)`}>
           <Mountains width={WIDE} p="lpf" seed={8} base={760} minH={90} maxH={180} gap={420} range={FAR_RANGE} snowAbove={150} />
@@ -231,12 +266,14 @@ export function LandingScene() {
         </g>
         <rect x={OFFSET} y="995" width={WIDE} height="200" fill="#5FAE48" />
         <Knoll />
-        <Tree x={892} y={836} s={2.3} tone={1} p="lpt" />
+        <g className="lp-tree-sway">
+          <Tree x={892} y={836} s={2.3} tone={1} p="lpt" />
+        </g>
         {/* she sits in the grass: a soft shadow under her seat and a tighter one at her shoes */}
-        <ellipse cx={NEHA.x + NEHA.w * 0.5} cy={NEHA.y + NEHA.h * 0.81} rx="132" ry="26" fill="url(#lp-contact)" />
-        <ellipse cx={NEHA.x + NEHA.w * 0.56} cy={NEHA.y + NEHA.h - 4} rx="96" ry="13" fill="url(#lp-contact)" />
+        <ellipse cx={NEHA.x + NEHA.w * 0.42} cy={NEHA.y + NEHA.h * 0.88} rx="118" ry="22" fill="url(#lp-contact)" />
+        <ellipse cx={NEHA.x + NEHA.w * 0.67} cy={NEHA.y + NEHA.h - 4} rx="90" ry="12" fill="url(#lp-contact)" />
         <g className="lp-neha">
-          <image href={`${AVATAR_DIR}/think.webp`} x={NEHA.x} y={NEHA.y} width={NEHA.w} height={NEHA.h} />
+          <image href={poseSrc("think")} x={NEHA.x} y={NEHA.y} width={NEHA.w} height={NEHA.h} />
         </g>
         <ellipse cx={SQUIRREL.x + SQUIRREL.w / 2} cy={SQUIRREL.y + SQUIRREL.h - 2} rx="40" ry="7" fill="url(#lp-contact)" />
         <g className="lp-squirrel">

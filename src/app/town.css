@@ -736,7 +736,7 @@
 /* ---- 3D avatar walk cycle (frames are stepped by distance walked) ---- */
 .town-neha .walk-cycle {
   position: absolute;
-  bottom: -2.2%; /* the strip keeps 9px under the ground line for the frames that dip */
+  bottom: -0.6%; /* the strip keeps a sliver under her ground line */
   left: 50%;
   height: 100%;
   transform: translateX(-50%);
@@ -756,4 +756,46 @@
 /* short laptop screens: the scene a touch smaller, so she clears the cards */
 @media (max-height: 760px) and (min-aspect-ratio: 3/2) {
   .lp-layer { height: calc(100% - 90px); bottom: 16px; }
+}
+
+/* =========================================================================
+ * TEXTURE & LIFE: a painted wash over every sky, birds crossing it,
+ * grass and the big landing tree stirring in a breeze
+ * (scenery textures themselves live in components/town/world.tsx)
+ * ========================================================================= */
+.ls-sky::after, .lp-sky::after, .town-sky::after, .ls-ground::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url(/textures/wash.png) 0 0 / 1300px repeat, url(/textures/grain.png) 0 0 / 260px repeat;
+  mix-blend-mode: soft-light;
+  opacity: 0.4;
+}
+.ls-ground::after { mix-blend-mode: normal; opacity: 0.3; }
+
+.birds { position: absolute; left: 0; right: 0; top: 7%; height: 24%; pointer-events: none; container-type: inline-size; overflow: hidden; }
+.birds-flock { position: absolute; top: 20%; left: 0; width: 80px; height: 40px; animation: birdsCross 46s linear infinite; }
+.birds-flock-1 { top: 62%; animation-duration: 64s; animation-delay: -38s; scale: 0.75; }
+.bird { position: absolute; height: auto; overflow: visible; transform-origin: 50% 70%; animation: birdFlap 0.5s ease-in-out infinite alternate; }
+@keyframes birdsCross {
+  0% { transform: translate(-120px, 0); }
+  50% { transform: translate(50cqw, -14px); }
+  100% { transform: translate(calc(100cqw + 120px), 6px); }
+}
+@keyframes birdFlap { from { transform: scaleY(1); } to { transform: scaleY(-0.55); } }
+.town-night .town-birds { opacity: 0; }
+.town-birds { transition: opacity 0.8s ease; top: 9%; height: 22%; }
+.lp-birds { top: 5%; height: 20%; }
+.ls-birds { top: 4%; height: 22%; }
+
+/* a breeze: grass blades lean and the big tree on the knoll sways a touch */
+.lp-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: grassSway 3.2s ease-in-out infinite alternate; }
+@keyframes grassSway { from { transform: skewX(-5deg); } to { transform: skewX(6deg); } }
+.lp-tree-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: treeSway 6s ease-in-out infinite alternate; }
+@keyframes treeSway { from { transform: rotate(-0.7deg); } to { transform: rotate(0.8deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .birds-flock, .bird, .lp-sway, .lp-tree-sway { animation: none !important; }
+  .birds { display: none; }
 }

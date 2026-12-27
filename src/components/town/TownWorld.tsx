@@ -5,10 +5,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { GROUND, Fence, Lamp, Signpost } from "./scenery";
-import { CloudLayer, Mountains, FAR_RANGE, NEAR_RANGE, Hills, Street, Foreground, TreeDefs, Tree, Pine } from "./world";
+import { Birds, CloudLayer, Mountains, FAR_RANGE, NEAR_RANGE, Hills, Street, Foreground, TreeDefs, Tree, Pine } from "./world";
 import { DepthDefs, RoofSign } from "./depth";
 import { rememberPortfolioMode } from "@/components/case-studies/PortfolioLink";
-import { Bubble, WalkCycle, WALK_FRAME, poseSrc } from "@/components/read/Avatar";
+import { JOB_TITLE } from "@/lib/profile";
+import { Bubble, LiveImg, WalkCycle, WALK_FRAME } from "@/components/read/Avatar";
 import {
   type Rect,
   type SignAt,
@@ -36,15 +37,15 @@ const DEPTH_MAX = 46;
 const EXTRA = 2800; // background layers are this much wider than they travel
 const CHAR_H = 280; // world units
 /**
- * Walking, tuned like a hand-animated game walk: 7 in-between frames make one
- * step (~0.75 of her height), she walks at a steady capped pace and eases to
- * a stop, and the legs never cycle faster than LEGS_MAX_FPS.
+ * Walking, tuned like a hand-animated game walk: 7 frames make one full stride
+ * (two steps, each ~0.3 of her height), she walks at a steady capped pace and
+ * eases to a stop, and the legs never cycle faster than LEGS_MAX_FPS.
  */
-const STRIDE_PER_FRAME = 17; // world units per frame: 7 frames make one step (~0.42 of her height), so the feet stay planted
+const STRIDE_PER_FRAME = 26; // world units per frame: her planted foot moves back ~0.09 of her height a frame, so the feet stay put
 const WALK_SPEED = 0.85; // her heights per second: an easy stroll, about two steps a second
 const EASE_T = 0.3; // s: the soft stop at the end of a walk
 const CATCH_UP = 2.5; // s: long jumps (menu buttons) glide there in about this, no rushing
-const LEGS_MAX_FPS = 18; // at most ~2.5 steps a second (7 frames a step)
+const LEGS_MAX_FPS = 12; // at most ~3.4 steps a second (7 frames a stride of two steps)
 /** the page scrolls further than she walks, so normal scrolling ≈ walking pace */
 const SCROLL_K = 0.4; // each scroll notch moves her a short, readable distance
 
@@ -90,7 +91,7 @@ const STOPS: Stop[] = [
   {
     id: "welcome", group: "welcome", x: 520, w: 440, h: 340,
     title: "Hi, I’m Neha",
-    meta: "Senior UI/UX Designer · Gurugram",
+    meta: `${JOB_TITLE} · Gurugram`,
     body: "I turn complex workflows into interfaces people actually enjoy using. Walk along with me: every building in this town is something I designed.",
     art: <WelcomeBoard />,
   },
@@ -165,7 +166,7 @@ const STOPS: Stop[] = [
   {
     id: "cubastion", group: "journey", reach: 170, x: 7460, w: STONE_W, h: 214,
     title: "Cubastion Consulting",
-    meta: "Senior UI/UX Designer · 03/2025 – Present · Gurugram",
+    meta: `${JOB_TITLE} · 03/2025 – Present · Gurugram`,
     body: "Mitsubishi FUSO’s Field Fix Portal (Osprey) and HAWK NXT, a warranty audit system; chatbot flows for an HR admin portal; and five connected Honda dealer and mobility apps.",
     art: <Milestone year="2025" name="CUBASTION" city="GURUGRAM" />,
   },
@@ -181,7 +182,7 @@ const STOPS: Stop[] = [
     sign: { label: "NEHA'S HOME", badge: "♥", at: HOME_SIGN },
     title: "Home, sweet home",
     meta: "Neha Sharma · Gurugram, India",
-    body: "4+ years, 10+ products, 5 domains. I care less about how a screen looks in isolation and more about whether it holds up with real stakeholders, real data and real edge cases. Come say hello.",
+    body: "5 years, 10+ products, 5 domains. I care less about how a screen looks in isolation and more about whether it holds up with real stakeholders, real data and real edge cases. Come say hello.",
     ctas: [
       { label: "Email me", href: `mailto:${EMAIL}` },
       { label: "LinkedIn ↗", href: "https://linkedin.com/in/neha-sharma-ns15021997/", external: true },
@@ -667,13 +668,13 @@ export default function TownWorld() {
         <div className="town-sky" />
         <Stars />
         <div className="town-sun" aria-hidden="true" />
+        <Birds className="town-birds" />
 
         {backLayers}
 
         <div ref={nehaRef} className="town-neha layer-dim-soft">
-          {/* same 3D avatar as read mode: waves when you stop, walks when you scroll */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={poseSrc("wave")} alt="Illustration of Neha, waving" className="town-neha-idle" draggable={false} />
+          {/* same avatar as read mode: stands when you stop, walks when you scroll */}
+          <LiveImg pose="stand" className="town-neha-idle" />
           {/* a real 8-frame walk cycle while you scroll */}
           <WalkCycle className="town-neha-walk" />
           <Bubble text={(near && SAYS[near.id]) || ""} side="right" on={started && !!near && !!SAYS[near.id]} />

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 /**
@@ -13,42 +12,91 @@ import { useEffect, useRef, useState } from "react";
  * coming back gets a fresh hello.
  */
 
-/** Bump the folder when the sprites are re-cut, so cached copies refresh. */
-export const AVATAR_DIR = "/avatar/v4";
-
-export type Pose = "wave" | "proud" | "laptop" | "walk" | "sketch" | "jump" | "think";
+export type Pose = "hello" | "stand" | "proud" | "laptop" | "sketch" | "jump" | "think";
 
 /** what each pose shows, for its alt text */
 const POSE_ALT: Record<Pose, string> = {
-  wave: "Illustration of Neha, waving",
-  proud: "Illustration of Neha, pointing proudly at herself",
+  hello: "Illustration of Neha, smiling and waving hello",
+  stand: "Illustration of Neha, standing with a hand in her pocket",
+  proud: "Illustration of Neha, smiling and pointing at herself",
   laptop: "Illustration of Neha, working on a laptop",
-  walk: "Illustration of Neha, walking",
-  sketch: "Illustration of Neha, sketching in a notebook",
-  jump: "Illustration of Neha, jumping with joy",
-  think: "Illustration of Neha, sitting and sketching her next idea",
+  sketch: "Illustration of Neha, sitting cross-legged and sketching in a notebook",
+  jump: "Illustration of Neha, jumping for joy with both fists in the air",
+  think: "Illustration of Neha, sitting with her sketchbook, pen to her chin, thinking up an idea",
 };
 
-/** each pose's image file (a new name when an image changes, so no stale copy is served) */
-const POSE_FILE: Partial<Record<Pose, string>> = { wave: "wave-smile" };
-export const poseSrc = (pose: Pose) => `${AVATAR_DIR}/${POSE_FILE[pose] ?? pose}.webp`;
+/** each pose's still image (give a changed image a new file name, so no stale copy is served) */
+const STILL_PATH: Record<Pose, string> = {
+  hello: "/avatar/v5/hero-wave-still.webp",
+  stand: "/avatar/v5/journey-stand.webp",
+  laptop: "/avatar/v5/work-laptop-r-still.webp",
+  proud: "/avatar/v5/about-proud-still.webp",
+  sketch: "/avatar/v5/craft-sketch-still.webp",
+  jump: "/avatar/v5/contact-jump-still.webp",
+  think: "/avatar/v5/landing-think.webp",
+};
+/** the poses that also come as a looping animation */
+const LIVE_PATH: Partial<Record<Pose, string>> = {
+  hello: "/avatar/v5/hero-wave.webp",
+  laptop: "/avatar/v5/work-laptop-r.webp",
+  proud: "/avatar/v5/about-proud.webp",
+  sketch: "/avatar/v5/craft-sketch.webp",
+  jump: "/avatar/v5/contact-jump.webp",
+};
+export const poseSrc = (pose: Pose) => STILL_PATH[pose];
+export const liveSrc = (pose: Pose) => LIVE_PATH[pose] ?? poseSrc(pose);
+/** big animations: show the still first, and swap in the animation once it has downloaded */
+const DEFER_LIVE: Partial<Record<Pose, true>> = { hello: true, laptop: true, proud: true, sketch: true, jump: true };
+
+/** her pose, animated; visitors who ask for reduced motion get the still image */
+export function LiveImg({
+  pose,
+  alt = POSE_ALT[pose],
+  className = "",
+}: {
+  pose: Pose;
+  alt?: string;
+  className?: string;
+}) {
+  const { w, h } = POSES[pose];
+  const defer = !!DEFER_LIVE[pose];
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (!defer || prefersReducedMotion()) return;
+    let done = false;
+    const pre = new window.Image();
+    const go = () => { pre.src = liveSrc(pose); };
+    pre.onload = () => { if (!done) setReady(true); };
+    // wait for the page itself to finish loading before fetching the animation
+    if (document.readyState === "complete") go();
+    else window.addEventListener("load", go, { once: true });
+    return () => { done = true; window.removeEventListener("load", go); };
+  }, [defer, pose]);
+  const src = defer && !ready ? poseSrc(pose) : liveSrc(pose);
+  return (
+    <picture className="live-pic">
+      <source media="(prefers-reduced-motion: reduce)" srcSet={poseSrc(pose)} />
+      <img src={src} alt={alt} width={w} height={h} className={className} draggable={false} decoding="async" />
+    </picture>
+  );
+}
 
 export const POSES: Record<Pose, { w: number; h: number }> = {
-  wave: { w: 229, h: 501 },
-  proud: { w: 249, h: 504 },
-  laptop: { w: 289, h: 501 },
-  walk: { w: 250, h: 398 },
-  sketch: { w: 349, h: 416 },
-  jump: { w: 270, h: 458 },
+  hello: { w: 313, h: 720 },
+  stand: { w: 171, h: 480 },
+  proud: { w: 323, h: 700 },
+  laptop: { w: 355, h: 460 },
+  sketch: { w: 344, h: 500 },
+  jump: { w: 337, h: 640 },
   think: { w: 249, h: 460 },
 };
 
 /**
- * Side-view walk: one step drawn as 7 in-between frames in a single strip
- * (aligned on the head and the feet, with a natural rise and fall), so it
- * loops smoothly. Faces right; flip it to walk left. Frame size: WALK_FRAME.
+ * Side-view walk: one full stride drawn as 7 frames in a single strip
+ * (aligned on her body and her planted foot, with a natural rise and fall),
+ * so it loops smoothly. Faces right; flip it to walk left. Frame size: WALK_FRAME.
  */
-export const WALK_FRAME = { w: 279, h: 416, frames: 7 }; // one step in 7 in-betweens: contact, loading, push-off, passing, knee up, reach, landing
+export const WALK_FRAME = { w: 232, h: 420, frames: 7 }; // one full stride (two steps) in 7 frames
 export function WalkCycle({ className = "" }: { className?: string }) {
   return <span className={`walk-cycle ${className}`} aria-hidden="true" />;
 }
@@ -156,16 +204,7 @@ export default function Avatar({
           setHop((n) => n + 1);
         }}
       >
-        <Image
-          key={hop}
-          src={poseSrc(pose)}
-          alt={POSE_ALT[pose]}
-          width={w}
-          height={h}
-          sizes={`${width}px`}
-          className={`av-img ${hop ? "is-hop" : ""}`}
-          draggable={false}
-        />
+        <LiveImg key={hop} pose={pose} className={`av-img ${hop ? "is-hop" : ""}`} />
       </button>
     </div>
   );
